@@ -1,0 +1,10 @@
+{
+  "processors": [
+    {
+      "blocks": "minecraft:stripped_oak_log",
+      "pillar": "minecraft:oak_log",
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable"
+    }
+  ]
+}

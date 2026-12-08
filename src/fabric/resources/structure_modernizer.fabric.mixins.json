@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "com.ewanhowell.structuremodernizer.mixin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [${fabric_mixins}],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

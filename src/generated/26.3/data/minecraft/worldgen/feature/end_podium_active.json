@@ -1,0 +1,21 @@
+{
+  "type": "structure_modernizer:anchored_template",
+  "anchor": [
+    4,
+    1,
+    4
+  ],
+  "layers": [
+    {
+      "drop_replaced": [
+        "minecraft:air",
+        "minecraft:end_portal",
+        "minecraft:end_stone"
+      ],
+      "template": "structure_modernizer:end_podium/active"
+    },
+    {
+      "template": "structure_modernizer:end_podium/pillar"
+    }
+  ]
+}

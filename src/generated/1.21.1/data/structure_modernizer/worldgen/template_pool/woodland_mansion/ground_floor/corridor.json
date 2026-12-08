@@ -1,0 +1,14 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/ground_floor/corridor_floor",
+        "processors": "structure_modernizer:woodland_mansion/foundation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

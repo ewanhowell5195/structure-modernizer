@@ -1,0 +1,104 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/with_mast",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/sideways_full",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/sideways_fronthalf",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/sideways_backhalf",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/rightsideup_full",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/rightsideup_fronthalf",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/rightsideup_backhalf",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/with_mast_degraded",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/rightsideup_full_degraded",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/rightsideup_fronthalf_degraded",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:shipwreck/rightsideup_backhalf_degraded",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

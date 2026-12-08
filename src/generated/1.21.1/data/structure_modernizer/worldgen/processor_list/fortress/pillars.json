@@ -1,0 +1,29 @@
+{
+  "processors": [
+    {
+      "blocks": "minecraft:red_nether_bricks",
+      "cap": {
+        "Name": "minecraft:nether_bricks"
+      },
+      "pillar": {
+        "Name": "minecraft:nether_bricks"
+      },
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable",
+      "start_below": true
+    },
+    {
+      "blocks": "minecraft:cracked_nether_bricks",
+      "pillar": {
+        "Name": "minecraft:nether_bricks"
+      },
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable",
+      "start_below": true
+    },
+    {
+      "processor_type": "structure_modernizer:post_process",
+      "update_shapes": "#structure_modernizer:shape_check"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "structure_modernizer:settled_template",
+  "biomes": "#minecraft:has_structure/ruined_portal_jungle",
+  "mirror_chance": 0.5,
+  "setups": [
+    {
+      "placement": {
+        "corners_on_ground": 3,
+        "floor": {
+          "above_bottom": 15
+        },
+        "heightmap": "WORLD_SURFACE_WG"
+      },
+      "start_pool": "structure_modernizer:ruined_portal/jungle",
+      "weight": 1
+    }
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

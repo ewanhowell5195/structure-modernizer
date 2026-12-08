@@ -1,0 +1,105 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_31",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_32",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_33",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_34",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_35",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_36",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_37",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_38",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_39",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_40",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

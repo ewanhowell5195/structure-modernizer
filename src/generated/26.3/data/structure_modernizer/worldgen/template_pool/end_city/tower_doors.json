@@ -1,0 +1,146 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_east",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_east",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_west",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_west",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_east_west",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_east_west",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_east_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_east_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_west_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_west_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_east_west_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/doors_north_east_west_south",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

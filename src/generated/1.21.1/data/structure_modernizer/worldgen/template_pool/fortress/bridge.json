@@ -1,0 +1,115 @@
+{
+  "elements": [
+    {
+      "element": {
+        "allow_in_row": true,
+        "available_while_below": {
+          "bridge_crossing": 4,
+          "castle_entrance": 1,
+          "monster_throne": 2,
+          "room_crossing": 4,
+          "stairs_room": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "location": "structure_modernizer:fortress/bridge_straight",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 60
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "bridge_crossing": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "bridge_crossing",
+        "location": "structure_modernizer:fortress/bridge_crossing",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 20
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "location": "structure_modernizer:fortress/room_crossing",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 20
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "stairs_room": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "stairs_room",
+        "location": "structure_modernizer:fortress/stairs_room",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "clockwise_90"
+        ]
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "stairs_room": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "stairs_room",
+        "location": "structure_modernizer:fortress/stairs_room",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "monster_throne": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "monster_throne",
+        "location": "structure_modernizer:fortress/monster_throne",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_entrance": 1
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_entrance",
+        "location": "structure_modernizer:fortress/castle_entrance",
+        "processors": "structure_modernizer:fortress/pillars_and_lava",
+        "projection": "rigid"
+      },
+      "weight": 10
+    }
+  ],
+  "fallback": "structure_modernizer:fortress/end"
+}

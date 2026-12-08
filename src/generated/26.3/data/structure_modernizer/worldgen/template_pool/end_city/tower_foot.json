@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "element": {
+        "branch": true,
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/foot",
+        "max_depth": 7,
+        "min_depth": 0,
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 18
+    },
+    {
+      "element": {
+        "branch": true,
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/foot_last",
+        "max_depth": 8,
+        "min_depth": 8,
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 11
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/tower/no_foot",
+        "max_depth": 7,
+        "min_depth": 7,
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 7
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

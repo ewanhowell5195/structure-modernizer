@@ -1,0 +1,15 @@
+{
+  "processors": [
+    {
+      "blocks": "minecraft:cobbled_deepslate",
+      "pillar": {
+        "Name": "minecraft:cobblestone"
+      },
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable"
+    },
+    {
+      "processor_type": "structure_modernizer:update_shapes"
+    }
+  ]
+}

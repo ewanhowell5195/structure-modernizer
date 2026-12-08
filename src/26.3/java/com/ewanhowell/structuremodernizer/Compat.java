@@ -1,0 +1,96 @@
+package com.ewanhowell.structuremodernizer;
+
+import com.mojang.serialization.Codec;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.Vec3;
+
+public final class Compat {
+  public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProviders.CODEC;
+
+  private Compat() {}
+
+  public static int minY(LevelHeightAccessor level) {
+    return level.getMinY();
+  }
+
+  public static int maxY(LevelHeightAccessor level) {
+    return level.getMaxY();
+  }
+
+  public static boolean couldBiomeExist(Structure.GenerationContext context, int x, int z) {
+    return context.couldValidBiomeExistInTerrainColumn(x, z);
+  }
+
+  public static boolean couldBiomeExistAtChunkCenter(Structure.GenerationContext context) {
+    return context.couldValidBiomeExistOnTopOfChunkCenter();
+  }
+
+  public static String string(CompoundTag tag, String key) {
+    return tag.getStringOr(key, "");
+  }
+
+  public static int integer(CompoundTag tag, String key) {
+    return tag.getIntOr(key, 0);
+  }
+
+  public static boolean bool(CompoundTag tag, String key) {
+    return tag.getBooleanOr(key, false);
+  }
+
+  public static Optional<CompoundTag> compound(CompoundTag tag, String key) {
+    return tag.getCompound(key);
+  }
+
+  public static List<CompoundTag> compounds(CompoundTag tag, String key) {
+    return tag.getListOrEmpty(key).compoundStream().toList();
+  }
+
+  public static BlockPos blockPos(CompoundTag tag, String key) {
+    ListTag list = tag.getListOrEmpty(key);
+    return new BlockPos(list.getIntOr(0, 0), list.getIntOr(1, 0), list.getIntOr(2, 0));
+  }
+
+  public static Vec3 vec3(CompoundTag tag, String key) {
+    ListTag list = tag.getListOrEmpty(key);
+    return new Vec3(list.getDoubleOr(0, 0), list.getDoubleOr(1, 0), list.getDoubleOr(2, 0));
+  }
+
+  public static BlockState blockState(CompoundTag tag) {
+    return NbtUtils.readBlockState(BuiltInRegistries.BLOCK, tag);
+  }
+
+  public static int dataVersion() {
+    return SharedConstants.getCurrentVersion().dataVersion().version();
+  }
+
+  public static Block stainedGlass(DyeColor color) {
+    return Blocks.STAINED_GLASS.pick(color);
+  }
+
+  public static <T> Optional<Holder.Reference<T>> holder(Registry<T> registry, ResourceKey<T> key) {
+    return registry.get(key);
+  }
+
+  public static <T> Holder<T> directHolder(T value) {
+    return new Holder.Direct<>(value, DataComponentMap.EMPTY);
+  }
+}

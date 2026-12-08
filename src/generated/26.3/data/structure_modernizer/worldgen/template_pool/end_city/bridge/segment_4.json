@@ -1,0 +1,32 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/piece_last",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/steep_stairs_last",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/gentle_stairs_last",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

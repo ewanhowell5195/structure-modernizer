@@ -1,0 +1,14 @@
+{
+	"schemaVersion": 1,
+	"id": "structure_modernizer_harness",
+	"version": "1.0.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.ewanhowell.structuremodernizer.harness.WorldHarness"
+		]
+	},
+	"depends": {
+		"structure_modernizer": "*"
+	}
+}

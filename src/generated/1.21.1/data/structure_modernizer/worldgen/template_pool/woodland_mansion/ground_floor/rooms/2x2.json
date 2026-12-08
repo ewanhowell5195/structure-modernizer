@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/ground_floor/2x2_a1",
+        "processors": "structure_modernizer:woodland_mansion/foundation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/ground_floor/2x2_a2",
+        "processors": "structure_modernizer:woodland_mansion/foundation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/ground_floor/2x2_a3",
+        "processors": "structure_modernizer:woodland_mansion/foundation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/ground_floor/2x2_a4",
+        "processors": "structure_modernizer:woodland_mansion/foundation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

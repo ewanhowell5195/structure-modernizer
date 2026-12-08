@@ -1,0 +1,18 @@
+{
+  "type": "structure_modernizer:anchored_template",
+  "config": {
+    "anchor": [
+      4,
+      1,
+      4
+    ],
+    "layers": [
+      {
+        "template": "structure_modernizer:end_podium/active"
+      },
+      {
+        "template": "structure_modernizer:end_podium/pillar"
+      }
+    ]
+  }
+}

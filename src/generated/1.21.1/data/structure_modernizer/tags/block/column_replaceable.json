@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:air",
+    "minecraft:water",
+    "minecraft:lava",
+    "minecraft:void_air",
+    "minecraft:cave_air",
+    "minecraft:bubble_column",
+    "minecraft:glow_lichen",
+    "minecraft:seagrass",
+    "minecraft:tall_seagrass"
+  ]
+}

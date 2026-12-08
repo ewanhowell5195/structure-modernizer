@@ -1,0 +1,18 @@
+{
+  "type": "structure_modernizer:branching_jigsaw",
+  "biomes": "#minecraft:has_structure/end_city",
+  "chunk_offset": {
+    "x": 7,
+    "z": 7
+  },
+  "footprint": {
+    "min_height": 60,
+    "size_x": 5,
+    "size_z": 5
+  },
+  "size": 8,
+  "spawn_overrides": {},
+  "start_jigsaw_name": "structure_modernizer:end_city/anchor",
+  "start_pool": "structure_modernizer:end_city/start",
+  "step": "surface_structures"
+}

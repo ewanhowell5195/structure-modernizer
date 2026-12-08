@@ -1,0 +1,130 @@
+package com.ewanhowell.structuremodernizer.world;
+
+import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.MapCodec;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.PositionalRandomFactory;
+import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+//? if <26.3 {
+/*import net.minecraft.core.registries.BuiltInRegistries;
+*///?}
+
+//? if >=26.3 {
+public abstract class ModProcessor implements StructureProcessor {
+//?} else {
+/*public abstract class ModProcessor extends StructureProcessor {
+  public boolean evaluatesEntirePieceState() {
+    return false;
+  }
+
+  @Override
+  protected StructureProcessorType<?> getType() {
+    return BuiltInRegistries.STRUCTURE_PROCESSOR.stream().filter(type -> type.codec() == codec()).findFirst().orElseThrow(() -> new IllegalStateException(getClass().getName() + " has no registered processor type"));
+  }
+*///?}
+
+  private final MapCodec<? extends StructureProcessor> codec;
+  private volatile Seeded seeded;
+
+  protected ModProcessor(MapCodec<? extends StructureProcessor> codec) {
+    this.codec = codec;
+  }
+
+  public MapCodec<? extends StructureProcessor> codec() {
+    return codec;
+  }
+
+  private record Seeded(long seed, PositionalRandomFactory factory) {}
+
+  protected RandomSource random(LevelReader level, BlockPos position) {
+    if (!(level instanceof ServerLevelAccessor server)) throw new IllegalStateException(this + " needs a server level, got " + level);
+    long seed = server.getLevel().getSeed();
+    Seeded current = seeded;
+    if (current == null || current.seed() != seed) seeded = current = new Seeded(seed, new XoroshiroRandomSource(seed).forkPositional().fromHashOf(identity(level)).forkPositional());
+    return new XoroshiroRandomSource(current.factory().at(position).nextLong());
+  }
+
+  private String identity(LevelReader level) {
+    Set<Map.Entry<ResourceKey<StructureProcessorList>, StructureProcessorList>> lists = level.registryAccess().lookupOrThrow(Registries.PROCESSOR_LIST).entrySet();
+    for (Map.Entry<ResourceKey<StructureProcessorList>, StructureProcessorList> entry : lists) {
+      String path = pathIn(entry.getValue().list(), entry.getKey().identifier() + "#", false);
+      if (path != null) return path;
+    }
+    for (Map.Entry<ResourceKey<StructureProcessorList>, StructureProcessorList> entry : lists) {
+      String path = pathIn(entry.getValue().list(), entry.getKey().identifier() + "#", true);
+      if (path != null) return path;
+    }
+    return StructureProcessorType.SINGLE_CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE, level.registryAccess()), this).getOrThrow(error -> new IllegalStateException("cannot encode " + this + ": " + error)).toString();
+  }
+
+  private String pathIn(List<StructureProcessor> processors, String prefix, boolean nested) {
+    for (int i = 0; i < processors.size(); i++) {
+      if (processors.get(i) == this) return prefix + i;
+      if (nested && processors.get(i) instanceof DelegatingProcessor delegating) {
+        String path = pathIn(delegating.allProcessors(), prefix + i + "/", true);
+        if (path != null) return path;
+      }
+    }
+    return null;
+  }
+
+  protected static List<StructureTemplate.StructureBlockInfo> replaceMatching(List<StructureTemplate.StructureBlockInfo> blockInfoList, HolderSet<Block> blocks, BiConsumer<StructureTemplate.StructureBlockInfo, List<StructureTemplate.StructureBlockInfo>> replace) {
+    List<StructureTemplate.StructureBlockInfo> out = new ArrayList<>(blockInfoList.size());
+    for (StructureTemplate.StructureBlockInfo info : blockInfoList) {
+      if (info.state().is(blocks)) replace.accept(info, out);
+      else out.add(info);
+    }
+    return out;
+  }
+
+  protected StructureTemplate.StructureBlockInfo processBlock(Placement placement, StructureTemplate.StructureBlockInfo processedBlockInfo) {
+    return processedBlockInfo;
+  }
+
+  //? if neoforge {
+  /*@Override
+  public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, StructureTemplate template) {
+    return processBlock(new Placement(level, targetPosition, referencePos, originalBlockInfo.pos(), originalBlockInfo, settings, template), processedBlockInfo);
+  }
+  *///?} else if >=26.3 {
+  @Override
+  public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings) {
+    return processBlock(new Placement(level, targetPosition, referencePos, templateRelativePos, null, settings, null), processedBlockInfo);
+  }
+  //?} else {
+  /*@Override
+  public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings) {
+    return processBlock(new Placement(level, targetPosition, referencePos, originalBlockInfo.pos(), originalBlockInfo, settings, null), processedBlockInfo);
+  }
+  *///?}
+
+  public record Placement(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructurePlaceSettings settings, StructureTemplate template) {
+    public StructureTemplate.StructureBlockInfo apply(StructureProcessor processor, StructureTemplate.StructureBlockInfo processedBlockInfo) {
+      //? if neoforge {
+      /*return processor.process(level, targetPosition, referencePos, originalBlockInfo, processedBlockInfo, settings, template);
+      *///?} else if >=26.3 {
+      return processor.processBlock(level, targetPosition, referencePos, templateRelativePos, processedBlockInfo, settings);
+      //?} else {
+      /*return processor.processBlock(level, targetPosition, referencePos, originalBlockInfo, processedBlockInfo, settings);
+      *///?}
+    }
+  }
+}

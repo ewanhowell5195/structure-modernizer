@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "structure_modernizer",
+	"version": "${version}",
+	"name": "Structure Modernizer",
+	"description": "Rebuilds the game's hardcoded structures as structure block templates and jigsaw data.",
+	"authors": [
+		"ewanhowell5195"
+	],
+	"license": "All Rights Reserved",
+	"icon": "assets/structure_modernizer/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.ewanhowell.structuremodernizer.StructureModernizerFabric"
+		],
+		"fabric-datagen": [
+			"com.ewanhowell.structuremodernizer.datagen.StructureModernizerDataGen"
+		]
+	},
+	"mixins": [
+		"structure_modernizer.mixins.json",
+		"structure_modernizer.fabric.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader}",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	}
+}

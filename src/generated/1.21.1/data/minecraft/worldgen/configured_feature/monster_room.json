@@ -1,0 +1,8 @@
+{
+  "type": "structure_modernizer:enclosed_room",
+  "config": {
+    "max_openings": 5,
+    "min_openings": 1,
+    "rooms": "structure_modernizer:dungeon"
+  }
+}

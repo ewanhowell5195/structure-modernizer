@@ -1,0 +1,44 @@
+{
+  "type": "structure_modernizer:jigsaw",
+  "biomes": "#minecraft:has_structure/igloo",
+  "legacy_placement": {
+    "biome_check_heightmap": "WORLD_SURFACE_WG",
+    "height": {
+      "column": {
+        "x": 3,
+        "z": 0
+      },
+      "heightmap": "WORLD_SURFACE_WG",
+      "sampling": "column"
+    },
+    "orientations": [
+      {
+        "rotation": "none"
+      },
+      {
+        "rotation": "clockwise_90"
+      },
+      {
+        "rotation": "180"
+      },
+      {
+        "rotation": "counterclockwise_90"
+      }
+    ],
+    "origin_y": 1,
+    "pivot": {
+      "x": 3,
+      "z": 5
+    }
+  },
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 80,
+  "size": 2,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "structure_modernizer:igloo/top",
+  "step": "surface_structures",
+  "use_expansion_hack": false
+}

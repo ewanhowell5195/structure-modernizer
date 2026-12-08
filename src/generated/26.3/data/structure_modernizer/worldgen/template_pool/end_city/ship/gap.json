@@ -1,0 +1,105 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_31",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_32",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_33",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_34",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_35",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_36",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_37",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_38",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_39",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "intangible": true,
+        "location": "structure_modernizer:end_city/ship/gap_40",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

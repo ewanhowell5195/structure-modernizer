@@ -1,0 +1,329 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_0",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_1",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_2",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_3",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_4",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_5",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_6",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_7",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_8",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_9",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_10",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_11",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_12",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_13",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_14",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_15",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_16",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_17",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_18",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_19",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_20",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_21",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_22",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_23",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_24",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_25",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_26",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_27",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_28",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_29",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_30",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_31",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_32",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_33",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_34",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/room_35",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

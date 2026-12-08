@@ -1,0 +1,15 @@
+{
+  "processors": [
+    {
+      "blocks": [
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "processor_type": "minecraft:block_ignore"
+    },
+    {
+      "processor_type": "structure_modernizer:update_shapes"
+    }
+  ]
+}

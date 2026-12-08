@@ -1,0 +1,348 @@
+{
+  "elements": [
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "chest_corridor": 4,
+          "five_crossing": 4,
+          "library": 2,
+          "portal_room": 1,
+          "prison_hall": 5,
+          "room_crossing": 6,
+          "stairs_down": 5,
+          "straight_stairs_down": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "straight",
+        "location": "structure_modernizer:stronghold/straight",
+        "processors": "structure_modernizer:stronghold/straight",
+        "projection": "rigid"
+      },
+      "weight": 80
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "prison_hall": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "prison_hall",
+        "location": "structure_modernizer:stronghold/prison_hall",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "prison_hall": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "prison_hall",
+        "location": "structure_modernizer:stronghold/prison_hall",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "chest_corridor": 4,
+          "five_crossing": 4,
+          "library": 2,
+          "portal_room": 1,
+          "prison_hall": 5,
+          "room_crossing": 6,
+          "stairs_down": 5,
+          "straight_stairs_down": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "left_turn",
+        "location": "structure_modernizer:stronghold/left_turn",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 40
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "chest_corridor": 4,
+          "five_crossing": 4,
+          "library": 2,
+          "portal_room": 1,
+          "prison_hall": 5,
+          "room_crossing": 6,
+          "stairs_down": 5,
+          "straight_stairs_down": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "right_turn",
+        "location": "structure_modernizer:stronghold/right_turn",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 40
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 6
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "location": "structure_modernizer:stronghold/room_crossing_empty",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 8
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 6
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "location": "structure_modernizer:stronghold/room_crossing_pillar",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 6
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "location": "structure_modernizer:stronghold/room_crossing_fountain",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 6
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "location": "structure_modernizer:stronghold/room_crossing_storeroom",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 6
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "location": "structure_modernizer:stronghold/room_crossing_storeroom",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "straight_stairs_down": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "straight_stairs_down",
+        "location": "structure_modernizer:stronghold/straight_stairs_down",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "stairs_down": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "stairs_down",
+        "location": "structure_modernizer:stronghold/stairs_down",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "stairs_down": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "stairs_down",
+        "location": "structure_modernizer:stronghold/stairs_down",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "five_crossing": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "five_crossing",
+        "location": "structure_modernizer:stronghold/five_crossing",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "five_crossing": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "five_crossing",
+        "location": "structure_modernizer:stronghold/five_crossing",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "chest_corridor": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "chest_corridor",
+        "location": "structure_modernizer:stronghold/chest_corridor",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "chest_corridor": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "chest_corridor",
+        "location": "structure_modernizer:stronghold/chest_corridor",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/piece",
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "library": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "library",
+        "location": "structure_modernizer:stronghold/library_tall",
+        "min_depth": 5,
+        "processors": "structure_modernizer:stronghold/library",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "library": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "library",
+        "location": "structure_modernizer:stronghold/library_tall",
+        "min_depth": 5,
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/library",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "library": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "library",
+        "location": "structure_modernizer:stronghold/library_short",
+        "min_depth": 5,
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:stronghold/library",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "library": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "library",
+        "location": "structure_modernizer:stronghold/library_short",
+        "min_depth": 5,
+        "mirror": "front_back",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:stronghold/library",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "portal_room": 1
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "portal_room",
+        "location": "structure_modernizer:stronghold/portal_room",
+        "min_depth": 6,
+        "processors": "structure_modernizer:stronghold/portal_room",
+        "projection": "rigid"
+      },
+      "weight": 40
+    }
+  ],
+  "fallback": "structure_modernizer:stronghold/dead_end"
+}

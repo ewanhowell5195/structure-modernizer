@@ -1,0 +1,10 @@
+{
+  "processors": [
+    {
+      "blocks": "minecraft:chiseled_red_sandstone",
+      "pillar": "minecraft:sandstone",
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable"
+    }
+  ]
+}

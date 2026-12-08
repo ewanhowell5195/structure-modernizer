@@ -1,0 +1,330 @@
+{
+  "processors": [
+    {
+      "blocks": [
+        "minecraft:magenta_stained_glass"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "otherwise": "minecraft:cyan_stained_glass",
+      "processor_type": "structure_modernizer:first_below_terrain",
+      "step": [
+        0,
+        0,
+        5
+      ]
+    },
+    {
+      "processor_type": "structure_modernizer:seeded_rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "block": "minecraft:yellow_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cobweb"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:light_gray_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.7200000000000001
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:light_gray_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6428571428571431
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:white_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:gray_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.76
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:gray_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.7916666666666667
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:white_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:wall_torch",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.76
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:wall_torch",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.7916666666666667
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:white_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:white_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.8
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:orange_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.2
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:green_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:orange_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.0625
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:light_blue_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:orange_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:dark_oak_planks"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:yellow_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.99
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:yellow_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.5
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:lime_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:pink_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.99
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:pink_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.5
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:lime_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:pink_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:yellow_stained_glass"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:blue_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "block_entity_modifier": {
+            "type": "minecraft:append_static",
+            "data": {
+              "Delay": 20,
+              "MaxNearbyEntities": 6,
+              "MaxSpawnDelay": 800,
+              "MinSpawnDelay": 200,
+              "RequiredPlayerRange": 16,
+              "SpawnCount": 4,
+              "SpawnData": {
+                "entity": {
+                  "id": "minecraft:cave_spider"
+                }
+              },
+              "SpawnPotentials": [],
+              "SpawnRange": 4,
+              "components": {}
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:magenta_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:spawner"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:cave_air",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cobweb"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:cyan_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cobweb"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:cyan_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:red_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cobweb"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:red_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:magenta_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cobweb"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:magenta_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:purple_stained_glass",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cobweb"
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:purple_stained_glass",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:cave_air"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "type": "structure_modernizer:jigsaw",
+  "biomes": "#minecraft:has_structure/swamp_hut",
+  "legacy_placement": {
+    "biome_check_heightmap": "WORLD_SURFACE_WG",
+    "height": {
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES",
+      "sampling": "average"
+    },
+    "orientations": [
+      {
+        "mirror": "none",
+        "rotation": "none"
+      },
+      {
+        "mirror": "none",
+        "rotation": "clockwise_90"
+      },
+      {
+        "mirror": "left_right",
+        "rotation": "none"
+      },
+      {
+        "mirror": "left_right",
+        "rotation": "clockwise_90"
+      }
+    ],
+    "origin_y": 1,
+    "post_process": "#structure_modernizer:shape_check"
+  },
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 80,
+  "size": 1,
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "minecraft:cat",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "minecraft:witch",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "structure_modernizer:swamp_hut",
+  "step": "surface_structures",
+  "use_expansion_hack": false
+}

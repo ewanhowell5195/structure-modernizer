@@ -1,0 +1,190 @@
+{
+  "type": "structure_modernizer:overlay",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "structure_modernizer:template",
+          "config": {
+            "liquid_settings": "ignore_waterlogging",
+            "templates": [
+              {
+                "data": {
+                  "id": "structure_modernizer:desert_well/well"
+                },
+                "weight": 1
+              }
+            ],
+            "update_shapes": false
+          }
+        },
+        "placement": [
+          {
+            "type": "structure_modernizer:offset",
+            "x": 0,
+            "y": -2,
+            "z": 0
+          }
+        ]
+      },
+      {
+        "feature": {
+          "type": "structure_modernizer:template",
+          "config": {
+            "liquid_settings": "ignore_waterlogging",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "block_entity_modifier": {
+                        "type": "minecraft:append_loot",
+                        "loot_table": "minecraft:archaeology/desert_well"
+                      },
+                      "input_predicate": {
+                        "block": "minecraft:suspicious_sand",
+                        "predicate_type": "minecraft:block_match"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": {
+                        "Name": "minecraft:suspicious_sand"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "templates": [
+              {
+                "data": {
+                  "id": "structure_modernizer:desert_well/suspicious_sand"
+                },
+                "weight": 1
+              }
+            ],
+            "update_shapes": false
+          }
+        },
+        "placement": [
+          {
+            "type": "structure_modernizer:randomly_selected",
+            "placements": [
+              {
+                "type": "structure_modernizer:offset",
+                "x": 0,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": 1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": 0,
+                "y": -1,
+                "z": 1
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": -1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": 0,
+                "y": -1,
+                "z": -1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "feature": {
+          "type": "structure_modernizer:template",
+          "config": {
+            "liquid_settings": "ignore_waterlogging",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "block_entity_modifier": {
+                        "type": "minecraft:append_loot",
+                        "loot_table": "minecraft:archaeology/desert_well"
+                      },
+                      "input_predicate": {
+                        "block": "minecraft:suspicious_sand",
+                        "predicate_type": "minecraft:block_match"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": {
+                        "Name": "minecraft:suspicious_sand"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "templates": [
+              {
+                "data": {
+                  "id": "structure_modernizer:desert_well/suspicious_sand"
+                },
+                "weight": 1
+              }
+            ],
+            "update_shapes": false
+          }
+        },
+        "placement": [
+          {
+            "type": "structure_modernizer:randomly_selected",
+            "placements": [
+              {
+                "type": "structure_modernizer:offset",
+                "x": 0,
+                "y": -2,
+                "z": 0
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": 1,
+                "y": -2,
+                "z": 0
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": 0,
+                "y": -2,
+                "z": 1
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": -1,
+                "y": -2,
+                "z": 0
+              },
+              {
+                "type": "structure_modernizer:offset",
+                "x": 0,
+                "y": -2,
+                "z": -1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

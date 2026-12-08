@@ -1,0 +1,30 @@
+{
+  "type": "structure_modernizer:depth_first_jigsaw",
+  "alternative_exits": true,
+  "biome_check_offset": {
+    "x": 8,
+    "z": 0
+  },
+  "biomes": "#minecraft:has_structure/mineshaft_mesa",
+  "chunk_offset": {
+    "x": 2,
+    "z": 2
+  },
+  "floor_depth": 1,
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 80,
+  "pool_depth": {
+    "structure_modernizer:mineshaft_mesa/side_pieces": 2
+  },
+  "size": 9,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 50
+  },
+  "start_pool": "structure_modernizer:mineshaft_mesa/rooms",
+  "step": "underground_structures",
+  "vertical_placement": {
+    "type": "sea_level_to_surface",
+    "offset": 0
+  }
+}

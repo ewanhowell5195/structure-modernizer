@@ -1,0 +1,15 @@
+{
+  "type": "structure_modernizer:end_spikes",
+  "pillars": [
+    "structure_modernizer:end_spike/pillar_0",
+    "structure_modernizer:end_spike/pillar_1",
+    "structure_modernizer:end_spike/pillar_2",
+    "structure_modernizer:end_spike/pillar_3",
+    "structure_modernizer:end_spike/pillar_4",
+    "structure_modernizer:end_spike/pillar_5",
+    "structure_modernizer:end_spike/pillar_6",
+    "structure_modernizer:end_spike/pillar_7",
+    "structure_modernizer:end_spike/pillar_8",
+    "structure_modernizer:end_spike/pillar_9"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "elements": [
+    {
+      "element": {
+        "branch": true,
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/fat_tower/no_door_levels",
+        "max_depth": 7,
+        "min_depth": 0,
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid",
+        "required": true
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "branch": true,
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/fat_tower/one_door_level",
+        "max_depth": 7,
+        "min_depth": 0,
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid",
+        "required": true
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "branch": true,
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/fat_tower/two_door_levels",
+        "max_depth": 7,
+        "min_depth": 0,
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid",
+        "required": true
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/top",
+        "max_depth": 7,
+        "min_depth": 7,
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

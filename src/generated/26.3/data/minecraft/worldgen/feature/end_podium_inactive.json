@@ -1,0 +1,16 @@
+{
+  "type": "structure_modernizer:anchored_template",
+  "anchor": [
+    4,
+    1,
+    4
+  ],
+  "layers": [
+    {
+      "template": "structure_modernizer:end_podium/inactive"
+    },
+    {
+      "template": "structure_modernizer:end_podium/pillar"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "com.ewanhowell.structuremodernizer.mixin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [
+		"EndGatewayFeatureMixin",
+		"EndPodiumFeatureMixin",
+		"EndSpikeFeatureMixin",
+		"FallbackResourceManagerAccessor",
+		"JigsawPlacementInvoker",
+		"JigsawPlacerMixin",
+		"JigsawStructureAccessor",
+		"ListPoolElementAccessor",
+		"MultiPackResourceManagerMixin",
+		"SinglePoolElementAccessor",
+		"StructureTemplateAccessor",
+		"StructureTemplatePlaceMixin",
+		"StructureTemplatePoolAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

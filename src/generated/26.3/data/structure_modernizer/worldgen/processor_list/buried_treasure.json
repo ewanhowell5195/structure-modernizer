@@ -1,0 +1,16 @@
+{
+  "processors": [
+    {
+      "blocks": "minecraft:sand",
+      "open": [
+        "minecraft:air",
+        "minecraft:cave_air",
+        "minecraft:void_air",
+        "minecraft:water",
+        "minecraft:lava"
+      ],
+      "otherwise": "minecraft:sand",
+      "processor_type": "structure_modernizer:bury"
+    }
+  ]
+}

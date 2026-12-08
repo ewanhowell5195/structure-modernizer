@@ -1,0 +1,42 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "block_entity_modifier": {
+            "type": "minecraft:clear"
+          },
+          "input_predicate": {
+            "block": "minecraft:chest",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.6666666666666667
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": "minecraft:air"
+        }
+      ]
+    },
+    {
+      "blocks": "minecraft:red_nether_bricks",
+      "cap": "minecraft:nether_bricks",
+      "pillar": "minecraft:nether_bricks",
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable",
+      "start_below": true
+    },
+    {
+      "blocks": "minecraft:cracked_nether_bricks",
+      "pillar": "minecraft:nether_bricks",
+      "processor_type": "structure_modernizer:fill_column",
+      "replaceable": "#structure_modernizer:column_replaceable",
+      "start_below": true
+    },
+    {
+      "processor_type": "structure_modernizer:post_process",
+      "update_shapes": "#structure_modernizer:shape_check"
+    }
+  ]
+}

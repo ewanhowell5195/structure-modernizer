@@ -1,0 +1,117 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_1",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_2",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_3",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_4",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_5",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_6",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_7",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:ocean_ruin/warm_8",
+        "processors": "structure_modernizer:ocean_ruin/warm_small",
+        "projection": "rigid"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "large",
+        "location": "structure_modernizer:ocean_ruin/big_warm_4",
+        "processors": "structure_modernizer:ocean_ruin/warm_big",
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "large",
+        "location": "structure_modernizer:ocean_ruin/big_warm_5",
+        "processors": "structure_modernizer:ocean_ruin/warm_big",
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "large",
+        "location": "structure_modernizer:ocean_ruin/big_warm_6",
+        "processors": "structure_modernizer:ocean_ruin/warm_big",
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "large",
+        "location": "structure_modernizer:ocean_ruin/big_warm_7",
+        "processors": "structure_modernizer:ocean_ruin/warm_big",
+        "projection": "rigid"
+      },
+      "weight": 6
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

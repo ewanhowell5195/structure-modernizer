@@ -1,0 +1,90 @@
+{
+  "processors": [
+    {
+      "integrity": 0.9,
+      "processor_type": "minecraft:block_rot",
+      "rottable_blocks": [
+        "minecraft:bricks",
+        "minecraft:chiseled_sandstone",
+        "minecraft:chiseled_stone_bricks",
+        "minecraft:cobblestone",
+        "minecraft:cracked_stone_bricks",
+        "minecraft:cut_sandstone",
+        "minecraft:dark_oak_planks",
+        "minecraft:gravel",
+        "minecraft:light_blue_terracotta",
+        "minecraft:magma_block",
+        "minecraft:mossy_cobblestone",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:obsidian",
+        "minecraft:polished_diorite",
+        "minecraft:polished_granite",
+        "minecraft:prismarine",
+        "minecraft:purple_glazed_terracotta",
+        "minecraft:sand",
+        "minecraft:sandstone",
+        "minecraft:sandstone_stairs",
+        "minecraft:sea_lantern",
+        "minecraft:spruce_planks",
+        "minecraft:stone_brick_stairs",
+        "minecraft:stone_bricks"
+      ]
+    },
+    {
+      "blocks": [
+        "minecraft:air"
+      ],
+      "processor_type": "minecraft:block_ignore"
+    },
+    {
+      "delegate": {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "block_entity_modifier": {
+              "type": "minecraft:append_loot",
+              "loot_table": "minecraft:archaeology/ocean_ruin_warm"
+            },
+            "input_predicate": {
+              "block": "minecraft:sand",
+              "predicate_type": "minecraft:block_match"
+            },
+            "location_predicate": {
+              "predicate_type": "minecraft:always_true"
+            },
+            "output_state": "minecraft:suspicious_sand"
+          }
+        ]
+      },
+      "limit": 5,
+      "processor_type": "minecraft:capped"
+    },
+    {
+      "blocks": "minecraft:structure_void",
+      "entity": {
+        "PersistenceRequired": true,
+        "id": "minecraft:drowned"
+      },
+      "processor_type": "structure_modernizer:spawn_entity"
+    },
+    {
+      "block_ticks": {
+        "blocks": [
+          "minecraft:sand",
+          "minecraft:gravel",
+          "minecraft:suspicious_sand"
+        ],
+        "delay": 2
+      },
+      "processor_type": "structure_modernizer:post_process"
+    },
+    {
+      "processor_type": "structure_modernizer:update_shapes",
+      "skip": [
+        "minecraft:chest",
+        "minecraft:water",
+        "minecraft:air"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:protected_blocks",
+      "value": "#structure_modernizer:mineshaft_mesa/supports"
+    },
+    {
+      "blocks": [
+        "minecraft:brown_stained_glass"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "processor_type": "structure_modernizer:below_surface"
+    },
+    {
+      "biomes": "#minecraft:mineshaft_blocking",
+      "depth": 0,
+      "processor_type": "structure_modernizer:avoid_liquid"
+    },
+    {
+      "blocks": [
+        "minecraft:dark_oak_planks"
+      ],
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:require_ceiling"
+    },
+    {
+      "blocks": [
+        "minecraft:brown_stained_glass"
+      ],
+      "processor_type": "structure_modernizer:require",
+      "state": {
+        "Name": "minecraft:dark_oak_planks"
+      },
+      "test": {
+        "type": "not",
+        "test": {
+          "type": "face_sturdy",
+          "face": "up"
+        }
+      }
+    }
+  ]
+}

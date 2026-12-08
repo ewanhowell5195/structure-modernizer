@@ -1,0 +1,11 @@
+data/minecraft/worldgen/configured_feature/desert_well.json
+data/minecraft/worldgen/configured_feature/end_gateway_delayed.json
+data/minecraft/worldgen/configured_feature/end_gateway_return.json
+data/minecraft/worldgen/configured_feature/end_spike.json
+data/minecraft/worldgen/configured_feature/monster_room.json
+data/minecraft/worldgen/placed_feature/desert_well.json
+data/structure_modernizer/structure/desert_well/suspicious_sand.nbt
+data/structure_modernizer/structure/desert_well/well.nbt
+data/structure_modernizer/worldgen/configured_feature/end_podium_active.json
+data/structure_modernizer/worldgen/configured_feature/end_podium_inactive.json
+data/structure_modernizer/worldgen/processor_list/end_city.json

@@ -1,0 +1,49 @@
+{
+  "type": "structure_modernizer:settled_template",
+  "biomes": "#minecraft:has_structure/ruined_portal_nether",
+  "mirror_chance": 0.5,
+  "setups": [
+    {
+      "placement": {
+        "corners_on_ground": 3,
+        "floor": {
+          "above_bottom": 15
+        },
+        "height": {
+          "type": "minecraft:weighted_list",
+          "distribution": [
+            {
+              "data": {
+                "type": "minecraft:uniform",
+                "max_inclusive": {
+                  "absolute": 29
+                },
+                "min_inclusive": {
+                  "absolute": 27
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "type": "minecraft:uniform",
+                "max_inclusive": {
+                  "absolute": 100
+                },
+                "min_inclusive": {
+                  "absolute": 29
+                }
+              },
+              "weight": 1
+            }
+          ]
+        },
+        "heightmap": "WORLD_SURFACE_WG"
+      },
+      "start_pool": "structure_modernizer:ruined_portal/nether",
+      "weight": 1
+    }
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

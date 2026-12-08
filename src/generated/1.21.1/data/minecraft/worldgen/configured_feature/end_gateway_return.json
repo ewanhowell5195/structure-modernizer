@@ -1,0 +1,21 @@
+{
+  "type": "structure_modernizer:anchored_template",
+  "config": {
+    "anchor": [
+      1,
+      2,
+      1
+    ],
+    "exact": true,
+    "exit": [
+      100,
+      50,
+      0
+    ],
+    "layers": [
+      {
+        "template": "structure_modernizer:end_gateway/gateway"
+      }
+    ]
+  }
+}

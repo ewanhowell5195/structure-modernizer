@@ -1,0 +1,22 @@
+mod.id = "structure_modernizer"
+mod.version = "1.0.0"
+loomx.loom_version = "1.18.4"
+
+[fabric."26.3"]
+mod.minecraft = "~26.3"
+deps.fabric_loader = "0.19.5"
+deps.fabric_api = "0.160.6+26.3"
+
+[fabric."1.21.1"]
+mod.minecraft = "1.21.1"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.116.19+1.21.1"
+
+[neoforge."26.3"]
+mod.minecraft = "[26.3]"
+deps.neoforge = "26.3.0.119"
+
+[neoforge."1.21.1"]
+mod.minecraft = "[1.21.1]"
+deps.neoforge = "21.1.268"
+deps.parchment = "2024.11.17"

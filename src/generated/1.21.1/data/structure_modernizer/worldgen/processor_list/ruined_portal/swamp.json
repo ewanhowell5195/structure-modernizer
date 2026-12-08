@@ -1,0 +1,120 @@
+{
+  "processors": [
+    {
+      "blocks": [
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "processor_type": "minecraft:block_ignore"
+    },
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "block": "minecraft:gold_block",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.3
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:lava",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:magma_block"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:netherrack",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.07
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:magma_block"
+          }
+        }
+      ]
+    },
+    {
+      "mossiness": 0.5,
+      "processor_type": "minecraft:block_age"
+    },
+    {
+      "processor_type": "minecraft:protected_blocks",
+      "value": "#minecraft:features_cannot_replace"
+    },
+    {
+      "processor_type": "minecraft:lava_submerged_block"
+    },
+    {
+      "chance_by_distance": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.9,
+        0.9,
+        0.8,
+        0.7,
+        0.6,
+        0.4,
+        0.2
+      ],
+      "follow_surface": true,
+      "full_width": 16,
+      "heightmap": "OCEAN_FLOOR_WG",
+      "immune": "#structure_modernizer:ruined_portal/spread_immune",
+      "max_height_difference": 3,
+      "processor_type": "structure_modernizer:ground_spread",
+      "roots": {
+        "chance": 0.5,
+        "from": "minecraft:netherrack",
+        "max_depth": 8,
+        "replace_all": true
+      },
+      "state": {
+        "type": "minecraft:weighted_state_provider",
+        "entries": [
+          {
+            "data": {
+              "Name": "minecraft:netherrack"
+            },
+            "weight": 93
+          },
+          {
+            "data": {
+              "Name": "minecraft:magma_block"
+            },
+            "weight": 7
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "structure_modernizer:vines",
+      "vine": "minecraft:vine"
+    },
+    {
+      "processor_type": "structure_modernizer:update_shapes"
+    }
+  ]
+}
