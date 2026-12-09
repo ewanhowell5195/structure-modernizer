@@ -1,5 +1,10 @@
 <p align="center"><img src="logo.png" width="600" alt="Structure Modernizer"></p>
 
+<p align="center">
+  <a href="https://modrinth.com/mod/structure-modernizer"><img src="https://img.shields.io/modrinth/dt/structure-modernizer?logo=modrinth&label=Modrinth&color=00AF5C" alt="Modrinth"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/structure-modernizer"><img src="https://img.shields.io/curseforge/dt/1863625?logo=curseforge&label=CurseForge&color=F16436" alt="CurseForge"></a>
+</p>
+
 # Structure Modernizer
 
 This mod turns Minecraft's hardcoded structures into datapack files, so you can edit them like any other jigsaw structure!
