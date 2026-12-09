@@ -1,4 +1,4 @@
-<p align="center"><img src="icon.svg" width="160" alt="Structure Modernizer icon"></p>
+<p align="center"><img src="logo.png" width="600" alt="Structure Modernizer"></p>
 
 # Structure Modernizer
 
