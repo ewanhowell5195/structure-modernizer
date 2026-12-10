@@ -18,7 +18,7 @@
 		"SinglePoolElementMixin",
 		"StructureTemplateAccessor",
 		"StructureTemplatePlaceMixin",
-		"StructureTemplatePoolAccessor"
+		"StructureTemplatePoolAccessor"${legacy_mixins}
 	],
 	"injectors": {
 		"defaultRequire": 1

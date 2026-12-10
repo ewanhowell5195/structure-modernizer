@@ -15,9 +15,19 @@ stonecutter parameters {
 		disable(current.parsed >= "26.3", "**/StructureTemplateMixin.java", "**/AttachEntitiesProcessor.java", "**/OffsetPlacement.java", "**/OverlayFeature.java", "**/RandomlySelectedPlacement.java", "**/world/TemplateFeature.java", "**/DesertWell.java")
 		disable(current.parsed >= "1.21", "**/world/LiquidSettings.java")
 		disable(current.parsed >= "1.20.3", "**/world/PoolAliasLookup.java")
+		disable(current.parsed >= "1.20", "**/StructureTemplateFinalizeMixin.java", "**/RuleProcessorMixin.java")
 	}
 
 	replacements {
+		string(current.parsed < "1.20") {
+			replace(".liquid()", ".getMaterial().isLiquid()")
+			replace(".isSolid()", ".getMaterial().isSolid()")
+			replace("processor.finalizeProcessing(", "ModProcessor.finalizeProcessing(processor, ")
+			replace("StructureTemplate.StructureBlockInfo::pos, StructureTemplate.StructureBlockInfo::state", "block -> block.pos, block -> block.state")
+		}
+		regex(current.parsed < "1.20") {
+			replace("(\\b(?:info|processedBlockInfo|originalBlockInfo|jigsaw)|processedBlockInfoList\\.get\\(\\w+\\))\\.(pos|state|nbt)\\(\\)", "\$1.\$2", "(\\b(?:info|processedBlockInfo|originalBlockInfo|jigsaw)|processedBlockInfoList\\.get\\(\\w+\\))\\.(pos|state|nbt)\\b(?![(\\w])", "\$1.\$2()")
+		}
 		string(current.parsed < "1.20.3") {
 			replace("NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap())", "NbtIo.readCompressed(in)")
 			replace("Util.shuffle(", "com.ewanhowell.structuremodernizer.Compat.shuffle(")

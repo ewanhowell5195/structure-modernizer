@@ -164,6 +164,8 @@ Used by: desert well (`minecraft:desert_well`).
 }
 ```
 
+On 1.19.4 the list holds only the well.
+
 The placed feature `minecraft:desert_well` finds the spot. After vanilla's rarity, square and heightmap placement, it:
 
 1. Moves up one block.

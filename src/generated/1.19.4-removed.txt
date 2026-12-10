@@ -1,0 +1,6 @@
+data/structure_modernizer/structure/desert_pyramid/collapsed_roof.nbt
+data/structure_modernizer/structure/desert_pyramid/pyramid_2.nbt
+data/structure_modernizer/structure/desert_pyramid/sand_room.nbt
+data/structure_modernizer/structure/desert_well/suspicious_sand.nbt
+data/structure_modernizer/worldgen/processor_list/desert_pyramid/collapsed_roof.json
+data/structure_modernizer/worldgen/processor_list/desert_pyramid/sand_room.json

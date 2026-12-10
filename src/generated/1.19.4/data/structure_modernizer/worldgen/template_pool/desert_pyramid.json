@@ -1,0 +1,24 @@
+{
+  "elements": [{
+    "element": {
+      "element_type": "minecraft:list_pool_element",
+      "elements": [
+        {
+          "element_type": "minecraft:single_pool_element",
+          "location": "structure_modernizer:desert_pyramid/foundation",
+          "processors": "structure_modernizer:desert_pyramid/foundation",
+          "projection": "rigid"
+        },
+        {
+          "element_type": "minecraft:single_pool_element",
+          "location": "structure_modernizer:desert_pyramid/pyramid_1",
+          "processors": "minecraft:empty",
+          "projection": "rigid"
+        }
+      ],
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
+  "fallback": "minecraft:empty"
+}

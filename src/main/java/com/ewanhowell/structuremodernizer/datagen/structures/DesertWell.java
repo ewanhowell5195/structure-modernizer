@@ -43,6 +43,7 @@ public final class DesertWell {
     if (well.blocks.values().stream().anyMatch(BlockState::isAir)) throw new IllegalStateException("air in the desert well capture");
     gen.template(WELL_TEMPLATE, well.inBox(new BoundingBox(WELL.getX() - RADIUS, WELL.getY() - 2, WELL.getZ() - RADIUS, WELL.getX() + RADIUS, WELL.getY() + 4, WELL.getZ() + RADIUS)));
 
+    //? if >=1.20 {
     List<List<BlockPos>> offsets = List.of(new ArrayList<>(), new ArrayList<>());
     Template sand = null;
     for (Capture capture : captures) {
@@ -66,6 +67,9 @@ public final class DesertWell {
       }
     }
     gen.template(SAND_TEMPLATE, sand);
+    String sandFeatures = ", " + sandFeature(offsets.get(0)) + ", " + sandFeature(offsets.get(1));
+    //?} else
+    /*String sandFeatures = "";*/
 
     gen.json("worldgen/configured_feature", "minecraft:desert_well", """
       {
@@ -82,13 +86,11 @@ public final class DesertWell {
                 }
               },
               "placement": [%s]
-            },
-            %s,
-            %s
+            }%s
           ]
         }
       }
-      """.formatted(WELL_TEMPLATE, offset(new BlockPos(0, -2, 0)), sandFeature(offsets.get(0)), sandFeature(offsets.get(1))));
+      """.formatted(WELL_TEMPLATE, offset(new BlockPos(0, -2, 0)), sandFeatures));
 
     List<String> corners = new ArrayList<>();
     for (int x = -RADIUS; x <= RADIUS; x++) {

@@ -1,6 +1,11 @@
 package com.ewanhowell.structuremodernizer.datagen;
 
 import java.util.List;
+//? if <1.20 {
+/*import com.ewanhowell.structuremodernizer.world.SeededRuleProcessor;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+*///?}
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -48,11 +53,24 @@ public final class Processors {
   }
 
   public static String rule(String input, String location, BlockState output) {
+    //? if >=1.20 {
     return "{ \"input_predicate\": " + input + ", \"location_predicate\": " + location + ", \"output_state\": " + Pieces.stateJson(output) + " }";
+    //?} else
+    /*return "{ \"input_predicate\": " + input + ", \"location_predicate\": " + location + ", \"output_state\": " + Pieces.stateJson(output) + ", \"output_nbt\": { \"" + SeededRuleProcessor.KEEP_NBT + "\": true } }";*/
   }
 
   public static String rule(String input, BlockState output, String blockEntityModifier) {
+    //? if >=1.20 {
     return "{ \"input_predicate\": " + input + ", \"location_predicate\": " + ALWAYS_TRUE + ", \"output_state\": " + Pieces.stateJson(output) + ", \"block_entity_modifier\": " + blockEntityModifier + " }";
+    //?} else {
+    /*JsonObject modifier = JsonParser.parseString(blockEntityModifier).getAsJsonObject();
+    String rule = "{ \"input_predicate\": " + input + ", \"location_predicate\": " + ALWAYS_TRUE + ", \"output_state\": " + Pieces.stateJson(output);
+    return switch (modifier.get("type").getAsString()) {
+      case "minecraft:clear" -> rule + " }";
+      case "minecraft:append_static" -> rule + ", \"output_nbt\": { \"" + SeededRuleProcessor.APPEND_NBT + "\": " + modifier.get("data") + " } }";
+      default -> throw new IllegalStateException("no pre-1.20 form for the block entity modifier " + blockEntityModifier);
+    };
+    *///?}
   }
 
   public static String blockMatch(Block block) {

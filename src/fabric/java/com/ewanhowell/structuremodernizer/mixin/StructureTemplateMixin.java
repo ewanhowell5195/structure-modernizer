@@ -65,8 +65,8 @@ public abstract class StructureTemplateMixin {
 
   @Unique
   private CompoundTag process(ServerLevelAccessor level, CompoundTag nbt, StructureTemplate.StructureEntityInfo raw, BlockPos offset, Mirror mirror, Rotation rotation, BlockPos pivot, StructurePlaceSettings settings) {
-    StructureTemplate.StructureEntityInfo info = new StructureTemplate.StructureEntityInfo(StructureTemplate.transform(raw.pos, mirror, rotation, pivot).add(offset.getX(), offset.getY(), offset.getZ()), StructureTemplate.transform(raw.blockPos, mirror, rotation, pivot).offset(offset), nbt);
-    for (StructureProcessor processor : settings.getProcessors()) if (processor instanceof AttachEntitiesProcessor attach) info = attach.processEntity(level, offset, raw, info, settings, (StructureTemplate) (Object) this);
-    return info.nbt;
+    StructureTemplate.StructureEntityInfo entityInfo = new StructureTemplate.StructureEntityInfo(StructureTemplate.transform(raw.pos, mirror, rotation, pivot).add(offset.getX(), offset.getY(), offset.getZ()), StructureTemplate.transform(raw.blockPos, mirror, rotation, pivot).offset(offset), nbt);
+    for (StructureProcessor processor : settings.getProcessors()) if (processor instanceof AttachEntitiesProcessor attach) entityInfo = attach.processEntity(level, offset, raw, entityInfo, settings, (StructureTemplate) (Object) this);
+    return entityInfo.nbt;
   }
 }

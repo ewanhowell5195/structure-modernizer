@@ -56,12 +56,21 @@ public final class OceanRuin {
       ));
     }
 
+    //? if >=1.20 {
     processors(gen, "warm_small", 0.8f, Blocks.SAND, Blocks.SUSPICIOUS_SAND, BuiltInLootTables.OCEAN_RUIN_WARM_ARCHAEOLOGY, rottable);
     processors(gen, "warm_big", 0.9f, Blocks.SAND, Blocks.SUSPICIOUS_SAND, BuiltInLootTables.OCEAN_RUIN_WARM_ARCHAEOLOGY, rottable);
     processors(gen, "cold_small", 0.8f, Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL, BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY, rottable);
     processors(gen, "cold_big", 0.9f, Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL, BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY, rottable);
     processors(gen, "cold_cracked", 0.7f, Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL, BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY, rottable);
     processors(gen, "cold_mossy", 0.5f, Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL, BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY, rottable);
+    //?} else {
+    /*processors(gen, "warm_small", 0.8f, null, null, null, rottable);
+    processors(gen, "warm_big", 0.9f, null, null, null, rottable);
+    processors(gen, "cold_small", 0.8f, null, null, null, rottable);
+    processors(gen, "cold_big", 0.9f, null, null, null, rottable);
+    processors(gen, "cold_cracked", 0.7f, null, null, null, rottable);
+    processors(gen, "cold_mossy", 0.5f, null, null, null, rottable);
+    *///?}
 
     structure(gen, "warm", warmSmall, warmBig);
     structure(gen, "cold", coldSmall, coldBig);
@@ -95,14 +104,14 @@ public final class OceanRuin {
   }
 
   private static void processors(Gen gen, String name, float integrity, Block candidate, Block suspicious, ResourceKey<LootTable> loot, Set<String> rottable) {
-    gen.json("worldgen/processor_list", "structure_modernizer:ocean_ruin/" + name, Processors.list(
-      "{ \"processor_type\": \"minecraft:block_rot\", \"integrity\": " + integrity + ", \"rottable_blocks\": [" + rottable.stream().map(block -> "\"" + block + "\"").collect(Collectors.joining(", ")) + "] }",
-      Processors.IGNORE_AIR,
-      Processors.capped("5", Processors.rules(Processors.rule(Processors.blockMatch(candidate), suspicious.defaultBlockState(), Processors.appendLoot(Compat.lootTable(loot))))),
-      "{ \"processor_type\": \"structure_modernizer:spawn_entity\", \"blocks\": " + Pieces.block(DROWNED_MARKER) + ", \"entity\": { \"id\": \"minecraft:drowned\", \"PersistenceRequired\": true } }",
-      "{ \"processor_type\": \"structure_modernizer:post_process\", \"block_ticks\": { \"blocks\": [\"minecraft:sand\", \"minecraft:gravel\", \"" + BuiltInRegistries.BLOCK.getKey(suspicious) + "\"], \"delay\": 2 } }",
-      "{ \"processor_type\": \"structure_modernizer:update_shapes\", \"skip\": [\"minecraft:chest\", \"minecraft:water\", \"minecraft:air\"] }"
-    ));
+    List<String> processors = new ArrayList<>();
+    processors.add("{ \"processor_type\": \"minecraft:block_rot\", \"integrity\": " + integrity + ", \"rottable_blocks\": [" + rottable.stream().map(block -> "\"" + block + "\"").collect(Collectors.joining(", ")) + "] }");
+    processors.add(Processors.IGNORE_AIR);
+    if (suspicious != null) processors.add(Processors.capped("5", Processors.rules(Processors.rule(Processors.blockMatch(candidate), suspicious.defaultBlockState(), Processors.appendLoot(Compat.lootTable(loot))))));
+    processors.add("{ \"processor_type\": \"structure_modernizer:spawn_entity\", \"blocks\": " + Pieces.block(DROWNED_MARKER) + ", \"entity\": { \"id\": \"minecraft:drowned\", \"PersistenceRequired\": true } }");
+    processors.add("{ \"processor_type\": \"structure_modernizer:post_process\", \"block_ticks\": { \"blocks\": [\"minecraft:sand\", \"minecraft:gravel\"" + (suspicious == null ? "" : ", \"" + BuiltInRegistries.BLOCK.getKey(suspicious) + "\"") + "], \"delay\": 2 } }");
+    processors.add("{ \"processor_type\": \"structure_modernizer:update_shapes\", \"skip\": [\"minecraft:chest\", \"minecraft:water\", \"minecraft:air\"] }");
+    gen.json("worldgen/processor_list", "structure_modernizer:ocean_ruin/" + name, Processors.list(processors));
   }
 
   private static void structure(Gen gen, String temperature, List<String> small, List<String> big) {

@@ -1,0 +1,174 @@
+{
+  "processors": [
+    {
+      "processor_type": "structure_modernizer:seeded_rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "block": "minecraft:wall_torch",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.9
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:cave_air"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:chiseled_stone_bricks",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:air"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:cave_air"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:chiseled_stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.2
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:cracked_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:chiseled_stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.375
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:mossy_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:chiseled_stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.1
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:infested_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:chiseled_stone_bricks",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:polished_andesite",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.2
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:cracked_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:polished_andesite",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.375
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:mossy_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:polished_andesite",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.1
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:infested_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:polished_andesite",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_nbt": {
+            "structure_modernizer:keep": true
+          },
+          "output_state": {
+            "Name": "minecraft:stone_bricks"
+          }
+        }
+      ]
+    },
+    {
+      "fluid_ticks": {
+        "fluids": "#structure_modernizer:flow_check"
+      },
+      "processor_type": "structure_modernizer:post_process",
+      "update_shapes": "#structure_modernizer:shape_check"
+    }
+  ]
+}

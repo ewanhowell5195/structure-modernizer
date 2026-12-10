@@ -438,6 +438,15 @@ Used by: dungeon, mineshafts, stronghold.
 }
 ```
 
+On 1.19.4 processor rules have `output_nbt` instead of `block_entity_modifier`, in `seeded_rule` and `minecraft:rule` alike. Two keys in it stand in for the newer modifiers:
+
+| `output_nbt` | Same as |
+|---|---|
+| `{ "structure_modernizer:keep": true }` | `minecraft:passthrough` |
+| `{ "structure_modernizer:append": <nbt> }` | `minecraft:append_static` with that nbt |
+
+Any other `output_nbt` replaces the block's nbt, and leaving it out clears it, as in vanilla 1.19.4.
+
 ### `weighted_list`
 
 Picks one processor list by weight for the whole piece, and runs it.

@@ -44,6 +44,7 @@ public class ModPlugin implements Plugin<Project> {
     resourceProperties.put("version", props.get("mod.version"));
     resourceProperties.put("minecraft", props.get("mod.minecraft"));
     resourceProperties.put("java", String.valueOf(java));
+    resourceProperties.put("legacy_mixins", Versions.compare(minecraft, "1.20") < 0 ? ", \"RuleProcessorMixin\", \"StructureTemplateFinalizeMixin\"" : "");
 
     project.setVersion(props.get("mod.version"));
     project.getExtensions().getByType(BasePluginExtension.class).getArchivesName().set(project.getRootProject().getName() + "-" + loader + "-" + minecraft);

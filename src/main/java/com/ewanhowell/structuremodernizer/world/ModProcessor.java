@@ -27,6 +27,11 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 //? if <26.2 {
 /*import net.minecraft.core.registries.BuiltInRegistries;
 *///?}
+//? if <1.20 {
+/*import java.util.ArrayDeque;
+import java.util.Deque;
+import net.minecraft.world.level.LevelAccessor;
+*///?}
 
 //? if >=26.2 {
 public abstract class ModProcessor implements StructureProcessor {
@@ -99,6 +104,31 @@ public abstract class ModProcessor implements StructureProcessor {
   protected StructureTemplate.StructureBlockInfo processBlock(Placement placement, StructureTemplate.StructureBlockInfo processedBlockInfo) {
     return processedBlockInfo;
   }
+
+  //? if <1.20 {
+  /*public static final ThreadLocal<Deque<List<StructureTemplate.StructureBlockInfo>>> ORIGINALS = ThreadLocal.withInitial(ArrayDeque::new);
+
+  public List<StructureTemplate.StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos position, BlockPos referencePos, List<StructureTemplate.StructureBlockInfo> originalBlockInfoList, List<StructureTemplate.StructureBlockInfo> processedBlockInfoList, StructurePlaceSettings settings) {
+    return processedBlockInfoList;
+  }
+
+  @Override
+  public void finalizeStructure(LevelAccessor level, BlockPos position, BlockPos referencePos, StructurePlaceSettings settings, List<StructureTemplate.StructureBlockInfo> blockInfoList) {
+    if (!(level instanceof ServerLevelAccessor server)) throw new IllegalStateException(this + " needs a server level, got " + level);
+    List<StructureTemplate.StructureBlockInfo> originals = ORIGINALS.get().peek();
+    if (originals == null) throw new IllegalStateException(this + " was finalized outside StructureTemplate.processBlockInfos");
+    List<StructureTemplate.StructureBlockInfo> processed = finalizeProcessing(server, position, referencePos, originals, new ArrayList<>(blockInfoList), settings);
+    blockInfoList.clear();
+    blockInfoList.addAll(processed);
+  }
+
+  public static List<StructureTemplate.StructureBlockInfo> finalizeProcessing(StructureProcessor processor, ServerLevelAccessor level, BlockPos position, BlockPos referencePos, List<StructureTemplate.StructureBlockInfo> originalBlockInfoList, List<StructureTemplate.StructureBlockInfo> processedBlockInfoList, StructurePlaceSettings settings) {
+    if (processor instanceof ModProcessor mod) return mod.finalizeProcessing(level, position, referencePos, originalBlockInfoList, processedBlockInfoList, settings);
+    List<StructureTemplate.StructureBlockInfo> out = new ArrayList<>(processedBlockInfoList);
+    processor.finalizeStructure(level, position, referencePos, settings, out);
+    return out;
+  }
+  *///?}
 
   //? if neoforge || forge {
   /*@Override

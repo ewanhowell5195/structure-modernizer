@@ -200,7 +200,7 @@ public class RequireProcessor extends ModProcessor {
   }
 
   public enum BlockPredicate implements StringRepresentable {
-    SOLID(BlockState::isSolid),
+    SOLID(state -> state.isSolid()),
     //? if >=1.21.2 {
     SOLID_RENDER(BlockState::isSolidRender),
     //?} else {

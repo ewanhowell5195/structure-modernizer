@@ -9,6 +9,7 @@ val refmap = "${sc.properties["mod.id"]}.refmap.json"
 
 mod {
 	resourceProperties.put("forge", sc.properties.getOrNull("mod.forge_min") ?: sc.properties["deps.forge"])
+	resourceProperties.put("forge_major", sc.properties["deps.forge"].substringBefore('.'))
 }
 
 legacyForge {

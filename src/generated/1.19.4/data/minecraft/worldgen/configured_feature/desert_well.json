@@ -1,0 +1,26 @@
+{
+  "type": "structure_modernizer:overlay",
+  "config": {
+    "features": [{
+      "feature": {
+        "type": "structure_modernizer:template",
+        "config": {
+          "liquid_settings": "ignore_waterlogging",
+          "templates": [{
+            "data": {
+              "id": "structure_modernizer:desert_well/well"
+            },
+            "weight": 1
+          }],
+          "update_shapes": false
+        }
+      },
+      "placement": [{
+        "type": "structure_modernizer:offset",
+        "x": 0,
+        "y": -2,
+        "z": 0
+      }]
+    }]
+  }
+}

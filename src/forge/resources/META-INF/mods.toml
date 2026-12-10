@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[47,)"
+loaderVersion = "[${forge_major},)"
 license = "All Rights Reserved"
 
 [[mods]]

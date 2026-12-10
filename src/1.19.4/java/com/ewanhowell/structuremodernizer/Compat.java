@@ -170,7 +170,7 @@ public final class Compat {
   }
 
   public static <A> MapCodec<A> validate(MapCodec<A> codec, Function<A, DataResult<A>> check) {
-    return net.minecraft.util.ExtraCodecs.validate(codec, check);
+    return codec.flatXmap(check, check);
   }
 
   public static <A> Codec<List<A>> listOf(Codec<A> codec, int min, int max) {

@@ -151,6 +151,8 @@ public class Capture {
         case "scheduleTick" -> { return null; }
         case "addFreshEntity" -> { return false; }
         case "getSeed" -> { return 0L; }
+        //? if <1.20
+        /*case "enabledFeatures" -> { return net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS; }*/
         //? if >=26.3 {
         case "registryAccess" -> { return new RegistryAccess.ImmutableRegistryAccess(List.of(new MappedRegistry<>(Registries.FEATURE, Lifecycle.stable()))); }
         //?} else
@@ -196,5 +198,7 @@ public class Capture {
     @Override public BlockState getBlockState(BlockPos pos) { return Blocks.AIR.defaultBlockState(); }
     @Override public FluidState getFluidState(BlockPos pos) { return Blocks.AIR.defaultBlockState().getFluidState(); }
     @Override public BlockEntity getBlockEntity(BlockPos pos) { return null; }
+    //? if <1.20
+    /*@Override public java.util.stream.Stream<BlockPos> getLights() { return java.util.stream.Stream.empty(); }*/
   }
 }
