@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
+//? if >=26.1
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +19,7 @@ import net.minecraft.resources.ResourceKey;
 /*import net.minecraft.resources.Identifier;*/
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
+//? if >=26.1
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -33,7 +35,10 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.Vec3;
 
 public final class Compat {
+  //? if >=26.1 {
   public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProviders.CODEC;
+  //?} else
+  /*public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProvider.CODEC;*/
 
   private Compat() {}
 
@@ -129,6 +134,9 @@ public final class Compat {
   }
 
   public static <T> Holder<T> directHolder(T value) {
+    //? if >=26.1 {
     return new Holder.Direct<>(value, DataComponentMap.EMPTY);
+    //?} else
+    /*return new Holder.Direct<>(value);*/
   }
 }

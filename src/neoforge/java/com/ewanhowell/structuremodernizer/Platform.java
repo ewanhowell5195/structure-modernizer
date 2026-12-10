@@ -3,7 +3,7 @@ package com.ewanhowell.structuremodernizer;
 import java.util.Set;
 import java.util.TreeSet;
 import net.minecraft.server.packs.PackResources;
-//? if >=26.1 {
+//? if >=1.21.11 {
 import net.neoforged.fml.classloading.transformation.ClassProcessorSet;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforgespi.transformation.ClassProcessor;
@@ -19,7 +19,7 @@ import java.util.Map;
 *///?}
 
 public final class Platform {
-  //? if <26.1 {
+  //? if <1.21.11 {
   /*private static List<ITransformer<?>> transformers;
   *///?}
 
@@ -31,7 +31,7 @@ public final class Platform {
 
   public static Set<String> transformerOwners(String className) {
     Set<String> owners = new TreeSet<>();
-    //? if >=26.1 {
+    //? if >=1.21.11 {
     ClassProcessorSet processors = (ClassProcessorSet) Fallbacks.field(Fallbacks.field(FMLLoader.getCurrent().getCurrentClassLoader(), "classTransformer"), "processors");
     for (ClassProcessor processor : processors.transformersFor(Type.getObjectType(className.replace('.', '/')), false, null)) if (!processor.getClass().getName().startsWith("net.neoforged.")) owners.add("class processor " + processor.name());
     //?} else {
@@ -43,7 +43,7 @@ public final class Platform {
     *///?}
     return owners;
   }
-  //? if <26.1 {
+  //? if <1.21.11 {
 
   /*private static List<ITransformer<?>> transformers() {
     if (transformers != null) return transformers;

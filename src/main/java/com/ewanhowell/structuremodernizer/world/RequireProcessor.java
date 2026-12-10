@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-//? if <26.1 {
+//? if <1.21.11 {
 /*import net.minecraft.world.level.EmptyBlockGetter;
 *///?}
 
@@ -200,7 +200,7 @@ public class RequireProcessor extends ModProcessor {
 
   public enum BlockPredicate implements StringRepresentable {
     SOLID(BlockState::isSolid),
-    //? if >=26.1 {
+    //? if >=1.21.11 {
     SOLID_RENDER(BlockState::isSolidRender),
     //?} else {
     /*SOLID_RENDER(state -> state.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)),

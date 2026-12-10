@@ -140,7 +140,7 @@ public class LimitedJigsawStructure extends Structure {
 
   private Optional<Structure.GenerationStub> layOut(Structure.GenerationContext context) {
     BlockPos position = chunkOffset.at(context.chunkPos(), Compat.sample(startHeight, context.random(), context.chunkGenerator(), context.heightAccessor()));
-    //? if >=26.1 {
+    //? if >=1.21.11 {
     return JigsawPlacement.addPieces(context, startPool, startJigsawName, maxDepth, position, false, Optional.empty(), new JigsawStructure.MaxDistance(maxDistanceFromCenter, maxVerticalDistanceFromCenter.orElse(maxDistanceFromCenter)), PoolAliasLookup.EMPTY, DimensionPadding.ZERO, liquidSettings);
     //?} else {
     /*WorldgenRandom random = context.random();
