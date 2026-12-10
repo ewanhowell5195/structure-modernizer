@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-//? if >=1.21.10 {
+//? if >=1.21.8 {
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -78,7 +78,7 @@ public class SpawnEntityProcessor extends ModProcessor {
   }
 
   private void applyData(ServerLevelAccessor level, Entity spawned) {
-    //? if >=1.21.10 {
+    //? if >=1.21.8 {
     TagValueOutput saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
     spawned.saveWithoutId(saved);
     spawned.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), saved.buildResult().merge(entity)));

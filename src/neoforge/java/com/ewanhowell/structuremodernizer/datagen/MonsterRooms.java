@@ -2,7 +2,7 @@ package com.ewanhowell.structuremodernizer.datagen;
 
 import java.lang.reflect.Field;
 import net.neoforged.neoforge.common.MonsterRoomHooks;
-//? if >=1.21.10 {
+//? if >=1.21.8 {
 import net.minecraft.util.random.WeightedList;
 //?} else {
 /*import java.util.List;
@@ -20,7 +20,7 @@ public final class MonsterRooms {
     try {
       Field mobs = MonsterRoomHooks.class.getDeclaredField("monsterRoomMobs");
       mobs.setAccessible(true);
-      //? if >=1.21.10 {
+      //? if >=1.21.8 {
       mobs.set(null, WeightedList.of(EntityTypes.ZOMBIE));
       //?} else {
       /*mobs.set(null, List.of(new MonsterRoomHooks.MobEntry(EntityType.ZOMBIE, Weight.of(1))));
