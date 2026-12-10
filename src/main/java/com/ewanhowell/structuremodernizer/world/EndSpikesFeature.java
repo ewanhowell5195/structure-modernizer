@@ -91,7 +91,7 @@ public record EndSpikesFeature(Config config) implements Feature {
       StructureTemplate template = level.getLevel().getServer().getStructureTemplateManager().get(id).orElseThrow(() -> new IllegalStateException("missing end spike template " + id));
       BlockPos corner = new BlockPos(spike.getCenterX() - spike.getRadius(), spike.getHeight() + 11 - template.getSize().getY(), spike.getCenterZ() - spike.getRadius());
       template.placeInWorld(level, corner, corner, new StructurePlaceSettings().setKnownShape(true).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING), random, Block.UPDATE_ALL);
-      //? if >=1.21.3 {
+      //? if >=1.21.2 {
       EndCrystal crystal = EntityTypes.END_CRYSTAL.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
       //?} else
       /*EndCrystal crystal = EntityTypes.END_CRYSTAL.create(level.getLevel());*/

@@ -34,7 +34,7 @@ public interface JigsawStructureAccessor {
   boolean getUseExpansionHack();
 
   @Accessor("maxDistanceFromCenter")
-  //? if >=1.21.10 {
+  //? if >=1.21.9 {
   JigsawStructure.MaxDistance getMaxDistanceFromCenter();
   //?} else
   /*int getMaxDistanceFromCenter();*/

@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
-//? if >=1.21.10
+//? if >=1.21.9
 import net.minecraft.world.level.chunk.PalettedContainerFactory;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -125,7 +125,7 @@ public class Capture {
           return be != null && be.getType() == args[1] ? Optional.of(be) : Optional.empty();
         }
         case "isEmptyBlock" -> { return get((BlockPos) args[0]).isAir(); }
-        //? if >=1.21.3 {
+        //? if >=1.21.2 {
         case "getMinY" -> { return minY; }
         case "getMaxY" -> { return 319; }
         //?} else {
@@ -171,7 +171,7 @@ public class Capture {
     DummyChunk() {
       //? if >=26.4 {
       super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null, null, null), 0L, null, null);
-      //?} else if >=1.21.10 {
+      //?} else if >=1.21.9 {
       /*super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null), 0L, null, null);
       *///?} else
       /*super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), null, 0L, null, null);*/
@@ -189,7 +189,7 @@ public class Capture {
     @Override public CompoundTag getBlockEntityNbtForSaving(BlockPos pos, HolderLookup.Provider registries) { return null; }
     @Override public TickContainerAccess<Block> getBlockTicks() { return null; }
     @Override public TickContainerAccess<Fluid> getFluidTicks() { return null; }
-    //? if >=1.21.3 {
+    //? if >=1.21.2 {
     @Override public ChunkAccess.PackedTicks getTicksForSerialization(long tick) { return null; }
     //?} else
     /*@Override public ChunkAccess.TicksToSave getTicksForSerialization() { return null; }*/

@@ -57,7 +57,7 @@ public class SpawnEntityProcessor extends ModProcessor {
       BlockPos pos = info.pos();
       out.add(new StructureTemplate.StructureBlockInfo(pos, state.orElseGet(() -> pos.getY() > level.getSeaLevel() ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState()), null));
       if (chunkBB != null && !chunkBB.isInside(pos)) return;
-      //? if >=1.21.3 {
+      //? if >=1.21.2 {
       Entity spawned = type.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
       //?} else {
       /*Entity spawned = type.create(level.getLevel());

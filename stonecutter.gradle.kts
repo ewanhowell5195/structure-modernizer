@@ -16,7 +16,7 @@ stonecutter parameters {
 	}
 
 	replacements {
-		string(current.parsed < "1.21.3") {
+		string(current.parsed < "1.21.2") {
 			replace("registryAccess().lookupOrThrow(", "registryAccess().registryOrThrow(")
 			replace("EntitySpawnReason", "MobSpawnType")
 			replace("StructureTemplate.JigsawBlockInfo", "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo")
