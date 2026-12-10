@@ -2,6 +2,8 @@ package com.ewanhowell.structuremodernizer.world;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+//? if <1.21.5
+/*import net.minecraft.core.registries.Registries;*/
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Rotation;
@@ -17,7 +19,10 @@ public final class Jigsaws {
   }
 
   public static ResourceKey<StructureTemplatePool> pool(StructureTemplate.JigsawBlockInfo jigsaw) {
+    //? if >=1.21.5 {
     return jigsaw.pool();
+    //?} else
+    /*return ResourceKey.create(Registries.TEMPLATE_POOL, jigsaw.pool());*/
   }
 
   public static int selectionPriority(StructureTemplate.JigsawBlockInfo jigsaw) {

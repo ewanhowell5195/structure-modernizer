@@ -42,6 +42,11 @@ mod.minecraft = "1.21.5"
 deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.128.2+1.21.5"
 
+[fabric."1.21.4"]
+mod.minecraft = "1.21.4"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.119.4+1.21.4"
+
 [fabric."1.21.1"]
 mod.minecraft = "1.21.1"
 deps.fabric_loader = "0.20.1"
@@ -81,6 +86,10 @@ deps.neoforge = "21.8.57"
 [neoforge."1.21.5"]
 mod.minecraft = "[1.21.5]"
 deps.neoforge = "21.5.101"
+
+[neoforge."1.21.4"]
+mod.minecraft = "[1.21.4]"
+deps.neoforge = "21.4.161"
 
 [neoforge."1.21.1"]
 mod.minecraft = "[1.21.1]"

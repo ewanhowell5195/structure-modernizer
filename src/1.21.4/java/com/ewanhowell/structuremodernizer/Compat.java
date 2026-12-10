@@ -14,6 +14,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
+//? if <1.21.5
+/*import net.minecraft.nbt.Tag;*/
 import net.minecraft.resources.ResourceKey;
 //? if <26.2
 /*import net.minecraft.resources.Identifier;*/
@@ -64,6 +66,7 @@ public final class Compat {
     /*return true;*/
   }
 
+  //? if >=1.21.5 {
   public static String string(CompoundTag tag, String key) {
     return tag.getStringOr(key, "");
   }
@@ -93,6 +96,37 @@ public final class Compat {
     ListTag list = tag.getListOrEmpty(key);
     return new Vec3(list.getDoubleOr(0, 0), list.getDoubleOr(1, 0), list.getDoubleOr(2, 0));
   }
+  //?} else {
+  /*public static String string(CompoundTag tag, String key) {
+    return tag.getString(key);
+  }
+
+  public static int integer(CompoundTag tag, String key) {
+    return tag.getInt(key);
+  }
+
+  public static boolean bool(CompoundTag tag, String key) {
+    return tag.getBoolean(key);
+  }
+
+  public static Optional<CompoundTag> compound(CompoundTag tag, String key) {
+    return tag.contains(key, Tag.TAG_COMPOUND) ? Optional.of(tag.getCompound(key)) : Optional.empty();
+  }
+
+  public static List<CompoundTag> compounds(CompoundTag tag, String key) {
+    return tag.getList(key, Tag.TAG_COMPOUND).stream().map(CompoundTag.class::cast).toList();
+  }
+
+  public static BlockPos blockPos(CompoundTag tag, String key) {
+    ListTag list = tag.getList(key, Tag.TAG_INT);
+    return new BlockPos(list.getInt(0), list.getInt(1), list.getInt(2));
+  }
+
+  public static Vec3 vec3(CompoundTag tag, String key) {
+    ListTag list = tag.getList(key, Tag.TAG_DOUBLE);
+    return new Vec3(list.getDouble(0), list.getDouble(1), list.getDouble(2));
+  }
+  *///?}
 
   public static BlockState blockState(CompoundTag tag) {
     return NbtUtils.readBlockState(BuiltInRegistries.BLOCK, tag);
