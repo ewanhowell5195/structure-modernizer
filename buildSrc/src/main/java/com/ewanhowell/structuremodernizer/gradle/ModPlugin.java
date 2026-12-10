@@ -87,7 +87,7 @@ public class ModPlugin implements Plugin<Project> {
         task.getWrite().set(write);
         for (StonecutterProject other : dataNodes) {
           int order = Versions.compare(other.getVersion(), minecraft);
-          if (order < 0 || order == 0 && !write) task.mustRunAfter(project.getParent().absoluteProjectPath(other.getProject() + ":" + UPDATE_TASK));
+          if (order > 0 || order == 0 && !write) task.mustRunAfter(project.getParent().absoluteProjectPath(other.getProject() + ":" + UPDATE_TASK));
         }
       });
     }

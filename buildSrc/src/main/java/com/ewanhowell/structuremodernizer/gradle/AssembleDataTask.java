@@ -29,8 +29,8 @@ public abstract class AssembleDataTask extends DefaultTask {
   public void assemble() {
     File root = getLayersRoot().get().getAsFile();
     String version = getMinecraftVersion().get();
-    List<String> layers = DataLayers.layersUpTo(root, version);
-    if (layers.isEmpty()) throw new GradleException("no generated data layer for " + version + " or older in " + root);
+    List<String> layers = DataLayers.layersFor(root, version);
+    if (layers.isEmpty()) throw new GradleException("no generated data layers in " + root);
     Map<String, File> files = DataLayers.effective(root, layers);
     File output = getOutput().get().getAsFile();
     DataLayers.deleteTree(output);

@@ -38,7 +38,8 @@ public abstract class UpdateDataTask extends DefaultTask {
     String version = getMinecraftVersion().get();
     Map<String, File> generated = DataLayers.files(getDatagenOutput().get().getAsFile());
     if (generated.isEmpty()) throw new GradleException("datagen wrote nothing to " + getDatagenOutput().get());
-    Map<String, File> inherited = DataLayers.effective(root, DataLayers.layersBefore(root, version));
+    Map<String, File> inherited = DataLayers.effective(root, DataLayers.layersAbove(root, version));
+    String oldBase = DataLayers.base(root).filter(base -> Versions.compare(version, base) > 0).orElse(null);
 
     Map<String, File> layer = new TreeMap<>();
     generated.forEach((path, file) -> {
@@ -70,11 +71,29 @@ public abstract class UpdateDataTask extends DefaultTask {
       DataLayers.deleteEmptyDirs(layerDir);
       if (removed.isEmpty()) Files.deleteIfExists(removalFile.toPath());
       else Files.writeString(removalFile.toPath(), String.join("\n", removed) + "\n", StandardCharsets.UTF_8);
+      if (oldBase != null) rebase(root, oldBase, generated);
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
     getLogger().lifecycle("{} layer: {} files, {} removed, {} changes", version, layer.size(), removed.size(), changes.size());
     for (String change : changes) getLogger().lifecycle(change);
+  }
+
+  private void rebase(File root, String oldBase, Map<String, File> newBase) throws IOException {
+    File dir = new File(root, oldBase);
+    Map<String, File> files = DataLayers.files(dir);
+    int kept = 0;
+    for (Map.Entry<String, File> entry : files.entrySet()) {
+      File newer = newBase.get(entry.getKey());
+      if (newer != null && DataLayers.sameData(entry.getKey(), entry.getValue(), newer)) Files.delete(entry.getValue().toPath());
+      else kept++;
+    }
+    DataLayers.deleteEmptyDirs(dir);
+    List<String> removed = newBase.keySet().stream().filter(path -> !files.containsKey(path)).toList();
+    File removalFile = DataLayers.removalFile(root, oldBase);
+    if (removed.isEmpty()) Files.deleteIfExists(removalFile.toPath());
+    else Files.writeString(removalFile.toPath(), String.join("\n", removed) + "\n", StandardCharsets.UTF_8);
+    getLogger().lifecycle("{} is no longer the base: {} files, {} removed", oldBase, kept, removed.size());
   }
 
   private static List<String> changes(Map<String, File> current, Map<String, File> layer, List<String> removed, List<String> currentRemoved) {

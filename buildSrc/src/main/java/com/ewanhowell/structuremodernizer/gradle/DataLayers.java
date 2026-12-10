@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Stream;
@@ -38,16 +39,34 @@ public final class DataLayers {
     }
     List<String> versions = new ArrayList<>(found);
     versions.sort(Versions::compare);
-    if (!versions.isEmpty() && removalFile(root, versions.get(0)).exists()) throw new GradleException("base layer " + versions.get(0) + " has a removal list");
+    if (!versions.isEmpty() && removalFile(root, versions.getLast()).exists()) throw new GradleException("base layer " + versions.getLast() + " has a removal list");
     return versions;
   }
 
-  public static List<String> layersBefore(File root, String version) {
-    return versions(root).stream().filter(v -> Versions.compare(v, version) < 0).toList();
+  public static Optional<String> base(File root) {
+    List<String> versions = versions(root);
+    return versions.isEmpty() ? Optional.empty() : Optional.of(versions.getLast());
   }
 
-  public static List<String> layersUpTo(File root, String version) {
-    return versions(root).stream().filter(v -> Versions.compare(v, version) <= 0).toList();
+  public static List<String> layersFor(File root, String version) {
+    return chain(root, version, true);
+  }
+
+  public static List<String> layersAbove(File root, String version) {
+    return chain(root, version, false);
+  }
+
+  private static List<String> chain(File root, String version, boolean inclusive) {
+    List<String> versions = versions(root);
+    if (versions.isEmpty()) return List.of();
+    String base = versions.getLast();
+    if (Versions.compare(version, base) >= 0) return inclusive ? List.of(base) : List.of();
+    List<String> chain = new ArrayList<>(List.of(base));
+    for (String v : versions.reversed()) {
+      int order = Versions.compare(v, version);
+      if (!v.equals(base) && (order > 0 || inclusive && order == 0)) chain.add(v);
+    }
+    return chain;
   }
 
   public static File removalFile(File root, String version) {
@@ -70,7 +89,7 @@ public final class DataLayers {
       Map<String, File> layer = files(new File(root, version));
       for (String removed : readRemovals(root, version)) {
         if (layer.containsKey(removed)) throw new GradleException("layer " + version + " both holds and removes " + removed);
-        if (files.remove(removed) == null) throw new GradleException("layer " + version + " removes " + removed + ", which no older layer holds");
+        if (files.remove(removed) == null) throw new GradleException("layer " + version + " removes " + removed + ", which no newer layer holds");
       }
       files.putAll(layer);
     }

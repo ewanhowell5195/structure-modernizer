@@ -1,0 +1,6 @@
+data/minecraft/worldgen/feature/end_gateway_delayed.json
+data/minecraft/worldgen/feature/end_gateway_return.json
+data/minecraft/worldgen/feature/end_podium_active.json
+data/minecraft/worldgen/feature/end_podium_inactive.json
+data/minecraft/worldgen/feature/end_spike.json
+data/minecraft/worldgen/feature/monster_room.json
