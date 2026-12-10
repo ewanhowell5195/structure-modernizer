@@ -6,6 +6,7 @@ import java.util.Optional;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.item.DyeColor;
@@ -20,6 +22,11 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+//? if <26.4
+/*import net.minecraft.world.level.levelgen.WorldGenerationContext;*/
+import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.Vec3;
 
@@ -86,7 +93,25 @@ public final class Compat {
     return Blocks.STAINED_GLASS.pick(color);
   }
 
-  public static <T> Optional<Holder.Reference<T>> holder(Registry<T> registry, ResourceKey<T> key) {
+  //? if >=26.4 {
+  public static int resolveY(VerticalAnchor anchor, ChunkGenerator generator, LevelHeightAccessor level) {
+    return anchor.resolveY(VerticalAnchor.Context.from(generator, level));
+  }
+
+  public static int sample(HeightProvider height, RandomSource random, ChunkGenerator generator, LevelHeightAccessor level) {
+    return height.sample(random, VerticalAnchor.Context.from(generator, level));
+  }
+  //?} else {
+  /*public static int resolveY(VerticalAnchor anchor, ChunkGenerator generator, LevelHeightAccessor level) {
+    return anchor.resolveY(new WorldGenerationContext(generator, level));
+  }
+
+  public static int sample(HeightProvider height, RandomSource random, ChunkGenerator generator, LevelHeightAccessor level) {
+    return height.sample(random, new WorldGenerationContext(generator, level));
+  }
+  *///?}
+
+  public static <T> Optional<Holder.Reference<T>> holder(HolderGetter<T> registry, ResourceKey<T> key) {
     return registry.get(key);
   }
 

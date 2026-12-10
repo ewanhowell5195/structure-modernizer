@@ -2,6 +2,7 @@ package com.ewanhowell.structuremodernizer.world;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
@@ -43,7 +44,10 @@ public record RoomGridJigsaws(Structure.GenerationContext context, RoomGridSetti
     private final Mirror mirror;
 
     private Mirrored(StructureTemplate template, Mirror mirror) {
-      super(StructureTemplatePool.Projection.RIGID);
+      //? if >=26.4 {
+      super(StructureTemplatePool.Projection.RIGID, Optional.empty());
+      //?} else
+      /*super(StructureTemplatePool.Projection.RIGID);*/
       this.template = template;
       this.mirror = mirror;
     }

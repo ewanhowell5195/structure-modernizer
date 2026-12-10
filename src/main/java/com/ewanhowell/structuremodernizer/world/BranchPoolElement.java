@@ -52,7 +52,10 @@ public class BranchPoolElement extends SinglePoolElement {
   private final Optional<List<Float>> firstPickChanceByDepth;
 
   protected BranchPoolElement(Either<Identifier, StructureTemplate> template, Holder<StructureProcessorList> processors, StructureTemplatePool.Projection projection, Optional<LiquidSettings> overrideLiquidSettings, boolean branch, boolean required, boolean intangible, boolean blocksBranch, Optional<List<BoundingBox>> collisionBoxes, int minDepth, int maxDepth, Optional<Integer> maxPerStructure, Optional<List<Float>> firstPickChanceByDepth) {
-    super(template, processors, projection, overrideLiquidSettings);
+    //? if >=26.4 {
+    super(template, processors, projection, overrideLiquidSettings, Optional.empty());
+    //?} else
+    /*super(template, processors, projection, overrideLiquidSettings);*/
     this.branch = branch;
     this.required = required;
     this.intangible = intangible;

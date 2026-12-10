@@ -169,9 +169,11 @@ public class Capture {
 
   private static class DummyChunk extends ChunkAccess {
     DummyChunk() {
-      //? if >=26.3 {
-      super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null), 0L, null, null);
-      //?} else
+      //? if >=26.4 {
+      super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null, null, null), 0L, null, null);
+      //?} else if >=26.3 {
+      /*super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null), 0L, null, null);
+      *///?} else
       /*super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), null, 0L, null, null);*/
     }
 

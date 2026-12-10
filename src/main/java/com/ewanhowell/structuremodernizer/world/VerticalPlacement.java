@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -13,13 +14,15 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 
 public record VerticalPlacement(Type type, int offset, Optional<VerticalAnchor> min, Optional<VerticalAnchor> max) {
-  public static final Codec<VerticalAnchor> ANCHOR = Codec.either(Codec.INT, VerticalAnchor.CODEC).xmap(either -> either.map(VerticalAnchor::absolute, anchor -> anchor), anchor -> anchor instanceof VerticalAnchor.Absolute absolute ? Either.left(absolute.y()) : Either.right(anchor));
+  //? if >=26.4 {
+  public static final Codec<VerticalAnchor> ANCHOR = Codec.either(Codec.INT, VerticalAnchor.CODEC).xmap(either -> either.map(VerticalAnchor::absolute, anchor -> anchor), anchor -> anchor.type() == VerticalAnchor.Type.ABSOLUTE ? Either.left(anchor.offset()) : Either.right(anchor));
+  //?} else
+  /*public static final Codec<VerticalAnchor> ANCHOR = Codec.either(Codec.INT, VerticalAnchor.CODEC).xmap(either -> either.map(VerticalAnchor::absolute, anchor -> anchor), anchor -> anchor instanceof VerticalAnchor.Absolute absolute ? Either.left(absolute.y()) : Either.right(anchor));*/
 
   public static final Codec<VerticalPlacement> CODEC = RecordCodecBuilder.<VerticalPlacement>create(i -> i.group(
     Type.CODEC.fieldOf("type").forGetter(VerticalPlacement::type),
@@ -67,14 +70,13 @@ public record VerticalPlacement(Type type, int offset, Optional<VerticalAnchor> 
       }
       case SEA_LEVEL_TO_SURFACE -> {
         BlockPos center = bounds.getCenter();
-        int surface = generator.getBaseHeight(center.getX(), center.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+        int surface = generator.getFirstFreeHeight(center.getX(), center.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
         int low = generator.getSeaLevel() - offset;
         return (surface <= low ? low : Mth.randomBetweenInclusive(random, low, surface)) - center.getY();
       }
       default -> {
-        WorldGenerationContext heights = new WorldGenerationContext(generator, context.heightAccessor());
-        int minY = min.get().resolveY(heights);
-        int span = max.get().resolveY(heights) - minY + 1 - bounds.getYSpan();
+        int minY = Compat.resolveY(min.get(), generator, context.heightAccessor());
+        int span = Compat.resolveY(max.get(), generator, context.heightAccessor()) - minY + 1 - bounds.getYSpan();
         return (span > 1 ? minY + random.nextInt(span) : minY) - bounds.minY();
       }
     }

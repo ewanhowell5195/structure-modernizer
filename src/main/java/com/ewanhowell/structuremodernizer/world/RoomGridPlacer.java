@@ -2,6 +2,7 @@ package com.ewanhowell.structuremodernizer.world;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
@@ -94,7 +95,10 @@ public class RoomGridPlacer {
       if (grid.matches(room, extra) && (extra.chance() >= 1 || random.nextFloat() < extra.chance())) pick(elements, extra.pool());
     }
     if (elements.isEmpty()) return;
-    StructurePoolElement element = elements.size() == 1 ? elements.get(0) : new ListPoolElement(elements, StructureTemplatePool.Projection.RIGID);
+    //? if >=26.4 {
+    StructurePoolElement element = elements.size() == 1 ? elements.get(0) : new ListPoolElement(elements, StructureTemplatePool.Projection.RIGID, Optional.empty());
+    //?} else
+    /*StructurePoolElement element = elements.size() == 1 ? elements.get(0) : new ListPoolElement(elements, StructureTemplatePool.Projection.RIGID);*/
     add(element, elements, settings.grid().position(room.min).offset(variant.offset()), variant.rotation(), variant.mirror());
   }
 

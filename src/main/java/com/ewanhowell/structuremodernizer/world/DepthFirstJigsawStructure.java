@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -22,7 +23,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -89,7 +89,7 @@ public class DepthFirstJigsawStructure extends Structure {
 
   private record Entry(Rotation rotation, BlockPos pos) {}
 
-  private record Layout(StructureTemplateManager templates, Registry<StructureTemplatePool> pools, RandomSource random, List<PoolElementStructurePiece> pieces, List<BoundingBox> boxes) {}
+  private record Layout(StructureTemplateManager templates, HolderGetter<StructureTemplatePool> pools, RandomSource random, List<PoolElementStructurePiece> pieces, List<BoundingBox> boxes) {}
 
   @Override
   public Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext context) {
@@ -100,7 +100,7 @@ public class DepthFirstJigsawStructure extends Structure {
     Layout layout = new Layout(context.structureTemplateManager(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), random, new ArrayList<>(), new ArrayList<>());
     StructurePoolElement startElement = startPool.value().getRandomTemplate(random);
     if (startElement == EmptyPoolElement.INSTANCE) return Optional.empty();
-    int startY = startHeight.sample(random, new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+    int startY = Compat.sample(startHeight, random, context.chunkGenerator(), context.heightAccessor());
     BlockPos startPos = chunkOffset.at(chunkPos, startY - floorDepth);
     PoolElementStructurePiece start = add(layout, startElement, startPos, rotateStart ? Rotation.getRandom(random) : Rotation.NONE);
     BoundingBox startBox = layout.boxes.getFirst();

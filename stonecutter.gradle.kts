@@ -1,4 +1,4 @@
-stonecutter active "26.3-fabric"
+stonecutter active "26.4-fabric"
 
 stonecutter parameters {
 	val (version, loader) = current.project.split('-', limit = 2)
@@ -33,6 +33,11 @@ stonecutter parameters {
 			replace("import net.fabricmc.fabric.api.resource.v1.pack.ModPackResources;", "import net.fabricmc.fabric.api.resource.ModResourcePack;")
 			replace("instanceof ModPackResources", "instanceof ModResourcePack")
 			replace("\"worldgen/feature/\"", "\"worldgen/configured_feature/\"")
+		}
+		string(current.parsed < "26.4") {
+			replace("import net.minecraft.world.level.levelgen.NoiseColumn;", "import net.minecraft.world.level.NoiseColumn;")
+			replace(".noiseBiomeResolver()", ".biomeResolver()")
+			replace("HolderGetter<StructureTemplatePool>", "Registry<StructureTemplatePool>")
 		}
 	}
 }

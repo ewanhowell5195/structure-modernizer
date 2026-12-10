@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -101,7 +102,7 @@ public class BranchingJigsawStructure extends FootprintStructure {
     }
   }
 
-  private record Assembly(StructureTemplateManager templates, Registry<StructureTemplatePool> pools, RandomSource random, int maxDepth, Map<Object, Integer> picks) {
+  private record Assembly(StructureTemplateManager templates, HolderGetter<StructureTemplatePool> pools, RandomSource random, int maxDepth, Map<Object, Integer> picks) {
     private PoolElementStructurePiece piece(StructurePoolElement element, BlockPos position, Rotation rotation) {
       return new PoolElementStructurePiece(templates, element, position, element.getGroundLevelDelta(), rotation, element.getBoundingBox(templates, position, rotation), JigsawStructure.DEFAULT_LIQUID_SETTINGS);
     }

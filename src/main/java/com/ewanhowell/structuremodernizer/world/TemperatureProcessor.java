@@ -28,7 +28,10 @@ public class TemperatureProcessor extends DelegatingProcessor {
 
   @Override
   protected List<StructureProcessor> select(LevelReader level, BlockPos position) {
-    Biome biome = level.getNoiseBiome(QuartPos.fromBlock(position.getX()), QuartPos.fromBlock(position.getY()), QuartPos.fromBlock(position.getZ())).value();
+    //? if >=26.4 {
+    Biome biome = level.getBiome(position).value();
+    //?} else
+    /*Biome biome = level.getNoiseBiome(QuartPos.fromBlock(position.getX()), QuartPos.fromBlock(position.getY()), QuartPos.fromBlock(position.getZ())).value();*/
     //? if >=26.3 {
     return biome.coldEnoughToSnow(position, level.getSeaLevel()) ? cold : warm;
     //?} else {

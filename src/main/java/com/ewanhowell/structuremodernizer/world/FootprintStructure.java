@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -36,8 +35,7 @@ public abstract class FootprintStructure extends Structure {
     }
 
     private boolean fits(Structure.GenerationContext context, int y) {
-      WorldGenerationContext heights = new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor());
-      return y >= minHeight.resolveY(heights) && maxHeight.map(max -> y <= max.resolveY(heights)).orElse(true);
+      return y >= Compat.resolveY(minHeight, context.chunkGenerator(), context.heightAccessor()) && maxHeight.map(max -> y <= Compat.resolveY(max, context.chunkGenerator(), context.heightAccessor())).orElse(true);
     }
   }
 

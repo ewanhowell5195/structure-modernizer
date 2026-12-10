@@ -48,7 +48,7 @@ public class FirstBelowTerrainProcessor extends ModProcessor {
     ServerLevel serverLevel = ((ServerLevelAccessor) placement.level()).getLevel();
     for (BlockPos earlier = placement.templateRelativePos().subtract(step); earlier.getX() >= 0 && earlier.getY() >= 0 && earlier.getZ() >= 0; earlier = earlier.subtract(step)) {
       BlockPos pos = StructureTemplate.calculateRelativePosition(placement.settings(), earlier).offset(placement.targetPosition());
-      int terrain = serverLevel.getChunkSource().getGenerator().getBaseHeight(pos.getX(), pos.getZ(), heightmap, serverLevel, serverLevel.getChunkSource().randomState());
+      int terrain = serverLevel.getChunkSource().getGenerator().getFirstFreeHeight(pos.getX(), pos.getZ(), heightmap, serverLevel, serverLevel.getChunkSource().randomState());
       if (pos.getY() + 1 < terrain) return otherwise.map(state -> new StructureTemplate.StructureBlockInfo(processedBlockInfo.pos(), state, null)).orElse(null);
     }
     return processedBlockInfo;

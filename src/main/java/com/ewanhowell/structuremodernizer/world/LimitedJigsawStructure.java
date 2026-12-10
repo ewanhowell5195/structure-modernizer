@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.StructureModernizer;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
@@ -18,7 +19,6 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -139,7 +139,7 @@ public class LimitedJigsawStructure extends Structure {
   }
 
   private Optional<Structure.GenerationStub> layOut(Structure.GenerationContext context) {
-    BlockPos position = chunkOffset.at(context.chunkPos(), startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor())));
+    BlockPos position = chunkOffset.at(context.chunkPos(), Compat.sample(startHeight, context.random(), context.chunkGenerator(), context.heightAccessor()));
     //? if >=26.3 {
     return JigsawPlacement.addPieces(context, startPool, startJigsawName, maxDepth, position, false, Optional.empty(), new JigsawStructure.MaxDistance(maxDistanceFromCenter, maxVerticalDistanceFromCenter.orElse(maxDistanceFromCenter)), PoolAliasLookup.EMPTY, DimensionPadding.ZERO, liquidSettings);
     //?} else {

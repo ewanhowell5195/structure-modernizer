@@ -15,14 +15,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -99,16 +98,15 @@ public class SettledTemplateStructure extends Structure {
       ChunkGenerator generator = context.chunkGenerator();
       LevelHeightAccessor heightAccessor = context.heightAccessor();
       RandomState randomState = context.randomState();
-      WorldGenerationContext heights = new WorldGenerationContext(generator, heightAccessor);
       int y;
       if (height.isPresent()) {
-        y = height.get().sample(random, heights);
+        y = Compat.sample(height.get(), random, generator, heightAccessor);
       } else {
         BlockPos center = box.getCenter();
-        int surface = generator.getBaseHeight(center.getX(), center.getZ(), heightmap, heightAccessor, randomState) - 1;
+        int surface = generator.getFirstFreeHeight(center.getX(), center.getZ(), heightmap, heightAccessor, randomState) - 1;
         int buried = surface - box.getYSpan();
         if (buriedDownTo.isPresent()) {
-          int lowest = buriedDownTo.get().resolveY(heights);
+          int lowest = Compat.resolveY(buriedDownTo.get(), generator, heightAccessor);
           y = lowest < buried ? Mth.randomBetweenInclusive(random, lowest, buried) : buried;
         } else if (exposed.isPresent()) {
           y = buried + exposed.get().sample(random);
@@ -116,7 +114,7 @@ public class SettledTemplateStructure extends Structure {
           y = surface;
         }
       }
-      int floorY = floor.resolveY(heights);
+      int floorY = Compat.resolveY(floor, generator, heightAccessor);
       List<NoiseColumn> corners = List.of(
         generator.getBaseColumn(box.minX(), box.minZ(), heightAccessor, randomState),
         generator.getBaseColumn(box.maxX(), box.minZ(), heightAccessor, randomState),
@@ -125,7 +123,10 @@ public class SettledTemplateStructure extends Structure {
       );
       for (; y > floorY; y--) {
         int onGround = 0;
-        for (NoiseColumn corner : corners) if (heightmap.isOpaque().test(corner.getBlock(y)) && ++onGround == cornersOnGround) return y;
+        //? if >=26.4 {
+        for (NoiseColumn corner : corners) if ((heightmap == Heightmap.Types.WORLD_SURFACE || heightmap == Heightmap.Types.WORLD_SURFACE_WG ? !corner.isEmpty(y) : corner.isSolid(y)) && ++onGround == cornersOnGround) return y;
+        //?} else
+        /*for (NoiseColumn corner : corners) if (heightmap.isOpaque().test(corner.getBlock(y)) && ++onGround == cornersOnGround) return y;*/
       }
       return y;
     }

@@ -66,7 +66,10 @@ public class LimitedPoolElement extends SinglePoolElement {
   private final Optional<List<Rotation>> rotations;
 
   protected LimitedPoolElement(Either<Identifier, StructureTemplate> template, Holder<StructureProcessorList> processors, StructureTemplatePool.Projection projection, Optional<LiquidSettings> overrideLiquidSettings, Optional<String> group, boolean allowInRow, Map<String, Integer> availableWhileBelow, int minDepth, Optional<Integer> maxDepth, boolean onlyAfterGroupMisfit, Optional<Integer> fillsGapWithin, Mirror mirror, Optional<PoolList> list, Optional<List<Rotation>> rotations) {
-    super(template, processors, projection, overrideLiquidSettings);
+    //? if >=26.4 {
+    super(template, processors, projection, overrideLiquidSettings, Optional.empty());
+    //?} else
+    /*super(template, processors, projection, overrideLiquidSettings);*/
     if (maxDepth.isPresent() && maxDepth.get() < minDepth) throw new IllegalStateException("max_depth is below min_depth");
     this.group = group;
     this.allowInRow = allowInRow;

@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.mixin.JigsawStructureAccessor;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -10,12 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
@@ -37,16 +37,20 @@ public record Floor(List<Block> onto, Direction direction, Optional<VerticalAnch
     JigsawStructureAccessor settings = (JigsawStructureAccessor) (Object) jigsaw;
     int x = context.chunkPos().getMinBlockX() + random.nextInt(16);
     int z = context.chunkPos().getMinBlockZ() + random.nextInt(16);
-    WorldGenerationContext heights = new WorldGenerationContext(generator, context.heightAccessor());
-    int stop = stopAt.map(anchor -> anchor.resolveY(heights)).orElse(direction == Direction.DOWN ? generator.getSeaLevel() : generator.getMinY() + generator.getGenDepth());
+    int stop = stopAt.map(anchor -> Compat.resolveY(anchor, generator, context.heightAccessor())).orElse(direction == Direction.DOWN ? generator.getSeaLevel() : generator.getMinY() + generator.getGenDepth());
     int step = direction.getStepY();
-    int y = settings.getStartHeight().sample(random, heights);
+    int y = Compat.sample(settings.getStartHeight(), random, generator, context.heightAccessor());
     NoiseColumn column = generator.getBaseColumn(x, z, context.heightAccessor(), context.randomState());
     BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
     while ((y - stop) * step < 0) {
-      BlockState current = column.getBlock(y);
+      //? if >=26.4 {
+      y += step;
+      if (column.isEmpty(y - step) && column.isSolid(y)) break;
+      //?} else {
+      /*BlockState current = column.getBlock(y);
       BlockState next = column.getBlock(y += step);
       if (current.isAir() && (onto.contains(next.getBlock()) || next.isFaceSturdy(EmptyBlockGetter.INSTANCE, pos.setY(y), direction.getOpposite()))) break;
+      *///?}
     }
     if ((y - stop) * step >= 0) return Optional.empty();
     BlockPos floor = new BlockPos(x, y, z);

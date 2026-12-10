@@ -26,7 +26,7 @@ public record SurroundingBiomes(HolderSet<Biome> biomes, int radius, Column chun
     int x = context.chunkPos().getBlockX(chunkOffset.x());
     int z = context.chunkPos().getBlockZ(chunkOffset.z());
     //? if >=26.3 {
-    for (Holder<Biome> biome : context.biomeResolver().getBiomesWithin(x, context.chunkGenerator().getSeaLevel(), z, radius)) {
+    for (Holder<Biome> biome : context.noiseBiomeResolver().getBiomesWithin(x, context.chunkGenerator().getSeaLevel(), z, radius)) {
     //?} else
     /*for (Holder<Biome> biome : context.biomeSource().getBiomesWithin(x, context.chunkGenerator().getSeaLevel(), z, radius, context.randomState().sampler())) {*/
       if (!biomes.contains(biome)) return false;

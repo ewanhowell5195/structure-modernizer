@@ -14,11 +14,16 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.Vec3;
 
@@ -84,6 +89,14 @@ public final class Compat {
   public static Block stainedGlass(DyeColor color) {
     Identifier id = Identifier.withDefaultNamespace(color.getName() + "_stained_glass");
     return BuiltInRegistries.BLOCK.getOptional(id).orElseThrow(() -> new IllegalStateException("no block " + id));
+  }
+
+  public static int resolveY(VerticalAnchor anchor, ChunkGenerator generator, LevelHeightAccessor level) {
+    return anchor.resolveY(new WorldGenerationContext(generator, level));
+  }
+
+  public static int sample(HeightProvider height, RandomSource random, ChunkGenerator generator, LevelHeightAccessor level) {
+    return height.sample(random, new WorldGenerationContext(generator, level));
   }
 
   public static <T> Optional<Holder.Reference<T>> holder(Registry<T> registry, ResourceKey<T> key) {
