@@ -88,7 +88,7 @@ deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.76.1+1.19.3"
 
 [fabric."1.19.2"]
-mod.minecraft = "1.19.2"
+mod.minecraft = ">=1.19 <=1.19.2"
 deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.77.0+1.19.2"
 

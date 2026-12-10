@@ -24,6 +24,7 @@ Each structure is rebuilt from templates, template pools and processor lists, an
 | 1.20.1 | Fabric, Forge | 17 |
 | 1.20 | Fabric | 17 |
 | 1.19.2 to 1.19.4 | Fabric, Forge | 17 |
+| 1.19 to 1.19.1 | Fabric | 17 |
 
 Put the jar for your Minecraft version and loader in your `mods` folder. Fabric also needs Fabric API.
 

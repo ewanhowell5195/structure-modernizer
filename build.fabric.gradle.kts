@@ -7,6 +7,7 @@ plugins {
 
 mod {
 	resourceProperties.put("loader", sc.properties["deps.fabric_loader"])
+	resourceProperties.put("fabric_api", if (sc.current.parsed < "1.19.3") "fabric" else "fabric-api")
 	resourceProperties.put("fabric_mixins", (if (sc.current.parsed < "26.3") "\"ChestBlockMixin\", \"StructureTemplateMixin\"" else "\"ChestBlockMixin\"") + (if (sc.current.parsed < "1.19.3") ", \"FabricModsPackMixin\", \"GroupResourcePackAccessor\"" else ""))
 }
 
