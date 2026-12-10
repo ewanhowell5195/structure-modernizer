@@ -27,7 +27,7 @@ stonecutter {
 				throw GradleException("stonecutter.properties.toml table $line is not [<loader>], [\"<minecraft>\"] or [<loader>.\"<minecraft>\"]")
 			}
 		}
-		vcsVersion = "26.3-fabric"
+		vcsVersion = "26.4-fabric"
 	}
 }
 
