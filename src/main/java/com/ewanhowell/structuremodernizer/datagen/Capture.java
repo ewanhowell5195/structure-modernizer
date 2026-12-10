@@ -125,7 +125,7 @@ public class Capture {
           return be != null && be.getType() == args[1] ? Optional.of(be) : Optional.empty();
         }
         case "isEmptyBlock" -> { return get((BlockPos) args[0]).isAir(); }
-        //? if >=1.21.8 {
+        //? if >=1.21.5 {
         case "getMinY" -> { return minY; }
         case "getMaxY" -> { return 319; }
         //?} else {
@@ -178,7 +178,7 @@ public class Capture {
     }
 
     @Override public void markPosForPostProcessing(BlockPos pos) {}
-    //? if >=1.21.8 {
+    //? if >=1.21.5 {
     @Override public BlockState setBlockState(BlockPos pos, BlockState state, int flags) { return null; }
     //?} else
     /*@Override public BlockState setBlockState(BlockPos pos, BlockState state, boolean isMoving) { return null; }*/
@@ -189,7 +189,7 @@ public class Capture {
     @Override public CompoundTag getBlockEntityNbtForSaving(BlockPos pos, HolderLookup.Provider registries) { return null; }
     @Override public TickContainerAccess<Block> getBlockTicks() { return null; }
     @Override public TickContainerAccess<Fluid> getFluidTicks() { return null; }
-    //? if >=1.21.8 {
+    //? if >=1.21.5 {
     @Override public ChunkAccess.PackedTicks getTicksForSerialization(long tick) { return null; }
     //?} else
     /*@Override public ChunkAccess.TicksToSave getTicksForSerialization() { return null; }*/

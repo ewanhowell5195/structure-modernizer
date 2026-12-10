@@ -109,7 +109,7 @@ public final class EndCity {
         frame.putString("id", "minecraft:item_frame");
         frame.putByte("Facing", (byte) rotation.rotate(Direction.SOUTH).get3DDataValue());
         frame.put("Item", item);
-        //? if >=1.21.8 {
+        //? if >=1.21.5 {
         frame.putIntArray("block_pos", new int[] {pos.getX(), pos.getY(), pos.getZ()});
         //?} else {
         /*frame.putInt("TileX", pos.getX());

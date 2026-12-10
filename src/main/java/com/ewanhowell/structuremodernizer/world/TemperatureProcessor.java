@@ -32,7 +32,7 @@ public class TemperatureProcessor extends DelegatingProcessor {
     Biome biome = level.getBiome(position).value();
     //?} else
     /*Biome biome = level.getNoiseBiome(QuartPos.fromBlock(position.getX()), QuartPos.fromBlock(position.getY()), QuartPos.fromBlock(position.getZ())).value();*/
-    //? if >=1.21.8 {
+    //? if >=1.21.5 {
     return biome.coldEnoughToSnow(position, level.getSeaLevel()) ? cold : warm;
     //?} else {
     /*return biome.coldEnoughToSnow(position) ? cold : warm;

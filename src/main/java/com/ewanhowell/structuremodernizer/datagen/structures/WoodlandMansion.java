@@ -107,7 +107,7 @@ public final class WoodlandMansion {
     pool("upper_floors/interior_door", false, "indoors_door_2");
     pool("upper_floors/carpet_south", false, "carpet_south_2");
     pool("upper_floors/carpet_west", false, "carpet_west_2");
-    //? if >=1.21.8 {
+    //? if >=1.21.6 {
     pool("upper_floors/rooms/1x1", false, numbered("1x1_b", 5));
     //?} else
     /*pool("upper_floors/rooms/1x1", false, numbered("1x1_b", 4));*/

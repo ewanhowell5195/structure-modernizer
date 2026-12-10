@@ -1,0 +1,145 @@
+package com.ewanhowell.structuremodernizer;
+
+import com.mojang.serialization.Codec;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Registry;
+//? if >=26.1
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceKey;
+//? if <26.2
+/*import net.minecraft.resources.Identifier;*/
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.IntProvider;
+//? if >=26.1
+import net.minecraft.util.valueproviders.IntProviders;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+//? if <26.4
+/*import net.minecraft.world.level.levelgen.WorldGenerationContext;*/
+import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.Vec3;
+
+public final class Compat {
+  //? if >=26.1 {
+  public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProviders.CODEC;
+  //?} else
+  /*public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProvider.CODEC;*/
+
+  private Compat() {}
+
+  public static int minY(LevelHeightAccessor level) {
+    return level.getMinY();
+  }
+
+  public static int maxY(LevelHeightAccessor level) {
+    return level.getMaxY();
+  }
+
+  public static boolean couldBiomeExist(Structure.GenerationContext context, int x, int z) {
+    //? if >=26.3 {
+    return context.couldValidBiomeExistInTerrainColumn(x, z);
+    //?} else
+    /*return true;*/
+  }
+
+  public static boolean couldBiomeExistAtChunkCenter(Structure.GenerationContext context) {
+    //? if >=26.3 {
+    return context.couldValidBiomeExistOnTopOfChunkCenter();
+    //?} else
+    /*return true;*/
+  }
+
+  public static String string(CompoundTag tag, String key) {
+    return tag.getStringOr(key, "");
+  }
+
+  public static int integer(CompoundTag tag, String key) {
+    return tag.getIntOr(key, 0);
+  }
+
+  public static boolean bool(CompoundTag tag, String key) {
+    return tag.getBooleanOr(key, false);
+  }
+
+  public static Optional<CompoundTag> compound(CompoundTag tag, String key) {
+    return tag.getCompound(key);
+  }
+
+  public static List<CompoundTag> compounds(CompoundTag tag, String key) {
+    return tag.getListOrEmpty(key).compoundStream().toList();
+  }
+
+  public static BlockPos blockPos(CompoundTag tag, String key) {
+    ListTag list = tag.getListOrEmpty(key);
+    return new BlockPos(list.getIntOr(0, 0), list.getIntOr(1, 0), list.getIntOr(2, 0));
+  }
+
+  public static Vec3 vec3(CompoundTag tag, String key) {
+    ListTag list = tag.getListOrEmpty(key);
+    return new Vec3(list.getDoubleOr(0, 0), list.getDoubleOr(1, 0), list.getDoubleOr(2, 0));
+  }
+
+  public static BlockState blockState(CompoundTag tag) {
+    return NbtUtils.readBlockState(BuiltInRegistries.BLOCK, tag);
+  }
+
+  public static int dataVersion() {
+    //? if >=1.21.6 {
+    return SharedConstants.getCurrentVersion().dataVersion().version();
+    //?} else
+    /*return SharedConstants.getCurrentVersion().getDataVersion().getVersion();*/
+  }
+
+  public static Block stainedGlass(DyeColor color) {
+    //? if >=26.2 {
+    return Blocks.STAINED_GLASS.pick(color);
+    //?} else {
+    /*Identifier id = Identifier.withDefaultNamespace(color.getName() + "_stained_glass");
+    return BuiltInRegistries.BLOCK.getOptional(id).orElseThrow(() -> new IllegalStateException("no block " + id));
+    *///?}
+  }
+
+  //? if >=26.4 {
+  public static int resolveY(VerticalAnchor anchor, ChunkGenerator generator, LevelHeightAccessor level) {
+    return anchor.resolveY(VerticalAnchor.Context.from(generator, level));
+  }
+
+  public static int sample(HeightProvider height, RandomSource random, ChunkGenerator generator, LevelHeightAccessor level) {
+    return height.sample(random, VerticalAnchor.Context.from(generator, level));
+  }
+  //?} else {
+  /*public static int resolveY(VerticalAnchor anchor, ChunkGenerator generator, LevelHeightAccessor level) {
+    return anchor.resolveY(new WorldGenerationContext(generator, level));
+  }
+
+  public static int sample(HeightProvider height, RandomSource random, ChunkGenerator generator, LevelHeightAccessor level) {
+    return height.sample(random, new WorldGenerationContext(generator, level));
+  }
+  *///?}
+
+  public static <T> Optional<Holder.Reference<T>> holder(HolderGetter<T> registry, ResourceKey<T> key) {
+    return registry.get(key);
+  }
+
+  public static <T> Holder<T> directHolder(T value) {
+    //? if >=26.1 {
+    return new Holder.Direct<>(value, DataComponentMap.EMPTY);
+    //?} else
+    /*return new Holder.Direct<>(value);*/
+  }
+}

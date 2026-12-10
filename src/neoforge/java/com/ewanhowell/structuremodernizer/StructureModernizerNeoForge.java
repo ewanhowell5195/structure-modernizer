@@ -10,7 +10,7 @@ public class StructureModernizerNeoForge {
   public StructureModernizerNeoForge(IEventBus modBus) {
     StructureModernizer.init();
     Registrar.register(modBus);
-    //? if >=1.21.8 {
+    //? if >=1.21.5 {
     modBus.addListener(GatherDataEvent.Server.class, event -> event.createProvider(StructureProvider::new));
     //?} else {
     /*modBus.addListener(GatherDataEvent.class, event -> event.getGenerator().addProvider(event.includeServer(), new StructureProvider(event.getGenerator().getPackOutput(), event.getLookupProvider())));
