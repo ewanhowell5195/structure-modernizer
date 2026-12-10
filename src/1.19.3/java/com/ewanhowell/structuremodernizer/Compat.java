@@ -166,7 +166,7 @@ public final class Compat {
   }
 
   public static <A> Codec<A> validate(Codec<A> codec, Function<A, DataResult<A>> check) {
-    return net.minecraft.util.ExtraCodecs.validate(codec, check);
+    return codec.flatXmap(check, check);
   }
 
   public static <A> MapCodec<A> validate(MapCodec<A> codec, Function<A, DataResult<A>> check) {

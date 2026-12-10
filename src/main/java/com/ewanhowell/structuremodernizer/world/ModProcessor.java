@@ -111,8 +111,10 @@ public abstract class ModProcessor implements StructureProcessor {
   public List<StructureTemplate.StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos position, BlockPos referencePos, List<StructureTemplate.StructureBlockInfo> originalBlockInfoList, List<StructureTemplate.StructureBlockInfo> processedBlockInfoList, StructurePlaceSettings settings) {
     return processedBlockInfoList;
   }
+  *///?}
 
-  @Override
+  //? if >=1.19.4 && <1.20 {
+  /*@Override
   public void finalizeStructure(LevelAccessor level, BlockPos position, BlockPos referencePos, StructurePlaceSettings settings, List<StructureTemplate.StructureBlockInfo> blockInfoList) {
     if (!(level instanceof ServerLevelAccessor server)) throw new IllegalStateException(this + " needs a server level, got " + level);
     List<StructureTemplate.StructureBlockInfo> originals = ORIGINALS.get().peek();
@@ -127,6 +129,23 @@ public abstract class ModProcessor implements StructureProcessor {
     List<StructureTemplate.StructureBlockInfo> out = new ArrayList<>(processedBlockInfoList);
     processor.finalizeStructure(level, position, referencePos, settings, out);
     return out;
+  }
+
+  public static List<StructureTemplate.StructureBlockInfo> finishProcessing(LevelAccessor level, BlockPos position, BlockPos referencePos, StructurePlaceSettings settings, List<StructureTemplate.StructureBlockInfo> originalBlockInfoList, List<StructureTemplate.StructureBlockInfo> processedBlockInfoList) {
+    return processedBlockInfoList;
+  }
+  *///?} else if <1.19.4 {
+  /*public static List<StructureTemplate.StructureBlockInfo> finalizeProcessing(StructureProcessor processor, ServerLevelAccessor level, BlockPos position, BlockPos referencePos, List<StructureTemplate.StructureBlockInfo> originalBlockInfoList, List<StructureTemplate.StructureBlockInfo> processedBlockInfoList, StructurePlaceSettings settings) {
+    return processor instanceof ModProcessor mod ? mod.finalizeProcessing(level, position, referencePos, originalBlockInfoList, processedBlockInfoList, settings) : processedBlockInfoList;
+  }
+
+  public static List<StructureTemplate.StructureBlockInfo> finishProcessing(LevelAccessor level, BlockPos position, BlockPos referencePos, StructurePlaceSettings settings, List<StructureTemplate.StructureBlockInfo> originalBlockInfoList, List<StructureTemplate.StructureBlockInfo> processedBlockInfoList) {
+    for (StructureProcessor processor : settings.getProcessors()) {
+      if (!(processor instanceof ModProcessor mod)) continue;
+      if (!(level instanceof ServerLevelAccessor server)) throw new IllegalStateException(mod + " needs a server level, got " + level);
+      processedBlockInfoList = mod.finalizeProcessing(server, position, referencePos, originalBlockInfoList, processedBlockInfoList, settings);
+    }
+    return processedBlockInfoList;
   }
   *///?}
 

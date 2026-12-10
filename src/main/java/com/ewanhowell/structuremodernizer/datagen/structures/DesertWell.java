@@ -35,11 +35,13 @@ public final class DesertWell {
 
     Template well = Template.fromCapture(captures.get(0), gen.registries);
     well.blockNbt.clear();
+    //? if >=1.20 {
     for (Map.Entry<BlockPos, BlockState> e : well.blocks.entrySet()) {
       if (!e.getValue().is(Blocks.SUSPICIOUS_SAND)) continue;
       BlockState under = captures.stream().map(c -> c.placed.get(e.getKey())).filter(s -> !s.is(Blocks.SUSPICIOUS_SAND)).findFirst().orElseThrow(() -> new IllegalStateException("no plain block under the suspicious sand at " + e.getKey()));
       e.setValue(under);
     }
+    //?}
     if (well.blocks.values().stream().anyMatch(BlockState::isAir)) throw new IllegalStateException("air in the desert well capture");
     gen.template(WELL_TEMPLATE, well.inBox(new BoundingBox(WELL.getX() - RADIUS, WELL.getY() - 2, WELL.getZ() - RADIUS, WELL.getX() + RADIUS, WELL.getY() + 4, WELL.getZ() + RADIUS)));
 
@@ -155,6 +157,7 @@ public final class DesertWell {
       """.formatted(x, y, z);
   }
 
+  //? if >=1.20 {
   private static String sandFeature(List<BlockPos> offsets) {
     return """
       {
@@ -176,4 +179,5 @@ public final class DesertWell {
       }
       """.formatted(SAND_TEMPLATE, Processors.list(Processors.rules(Processors.rule(Processors.blockMatch(Blocks.SUSPICIOUS_SAND), Blocks.SUSPICIOUS_SAND.defaultBlockState(), Processors.appendLoot("minecraft:archaeology/desert_well")))), String.join(",", offsets.stream().map(DesertWell::offset).toList()));
   }
+  //?}
 }

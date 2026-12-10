@@ -152,7 +152,10 @@ public class Template {
       ListTag pos = new ListTag();
       for (double v : new double[] {e.pos().x, e.pos().y, e.pos().z}) pos.add(DoubleTag.valueOf(v));
       tag.put("pos", pos);
+      //? if >=1.19.4 {
       tag.put("blockPos", intList(BlockPos.containing(e.pos())));
+      //?} else
+      /*tag.put("blockPos", intList(new BlockPos(e.pos())));*/
       tag.put("nbt", e.nbt());
       entityList.add(tag);
     }

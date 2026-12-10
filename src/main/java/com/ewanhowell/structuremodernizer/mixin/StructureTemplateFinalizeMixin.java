@@ -21,9 +21,10 @@ public abstract class StructureTemplateFinalizeMixin {
 
   @WrapMethod(method = PROCESS, remap = false)
   private static List<StructureTemplate.StructureBlockInfo> structureModernizer$trackOriginals(LevelAccessor level, BlockPos offset, BlockPos pivot, StructurePlaceSettings settings, List<StructureTemplate.StructureBlockInfo> blockInfos, StructureTemplate template, Operation<List<StructureTemplate.StructureBlockInfo>> original) {
-    ModProcessor.ORIGINALS.get().push(new ArrayList<>());
+    List<StructureTemplate.StructureBlockInfo> originals = new ArrayList<>();
+    ModProcessor.ORIGINALS.get().push(originals);
     try {
-      return original.call(level, offset, pivot, settings, blockInfos, template);
+      return ModProcessor.finishProcessing(level, offset, pivot, settings, originals, original.call(level, offset, pivot, settings, blockInfos, template));
     } finally {
       ModProcessor.ORIGINALS.get().pop();
     }
@@ -35,9 +36,10 @@ public abstract class StructureTemplateFinalizeMixin {
 
   @WrapMethod(method = PROCESS)
   private static List<StructureTemplate.StructureBlockInfo> structureModernizer$trackOriginals(LevelAccessor level, BlockPos offset, BlockPos pivot, StructurePlaceSettings settings, List<StructureTemplate.StructureBlockInfo> blockInfos, Operation<List<StructureTemplate.StructureBlockInfo>> original) {
-    ModProcessor.ORIGINALS.get().push(new ArrayList<>());
+    List<StructureTemplate.StructureBlockInfo> originals = new ArrayList<>();
+    ModProcessor.ORIGINALS.get().push(originals);
     try {
-      return original.call(level, offset, pivot, settings, blockInfos);
+      return ModProcessor.finishProcessing(level, offset, pivot, settings, originals, original.call(level, offset, pivot, settings, blockInfos));
     } finally {
       ModProcessor.ORIGINALS.get().pop();
     }

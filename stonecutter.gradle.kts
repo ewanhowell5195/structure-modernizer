@@ -19,6 +19,9 @@ stonecutter parameters {
 	}
 
 	replacements {
+		string(current.parsed < "1.19.4") {
+			replace("DataResult.error(() -> ", "DataResult.error(")
+		}
 		string(current.parsed < "1.20") {
 			replace(".liquid()", ".getMaterial().isLiquid()")
 			replace(".isSolid()", ".getMaterial().isSolid()")

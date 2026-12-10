@@ -78,9 +78,11 @@ public final class DesertPyramid {
       """.formatted(orientations.json(), main.originY)));
   }
 
+  //? if >=1.20 {
   private static String suspiciousSand(String limit) {
     return Processors.capped(limit, Processors.rules(Processors.rule(Processors.blockMatch(Blocks.SAND), Blocks.SUSPICIOUS_SAND.defaultBlockState(), Processors.appendLoot("minecraft:archaeology/desert_pyramid"))));
   }
+  //?}
 
   private static Template layer(Template main) {
     Template template = new Template();

@@ -141,7 +141,10 @@ public final class EndCity {
         if (tag != null) template.blockNbt.put(local, tag.copy());
       });
       for (Template.EntityInfo entity : entities) {
+        //? if >=1.19.4 {
         if (!box.isInside(BlockPos.containing(entity.pos()))) continue;
+        //?} else
+        /*if (!box.isInside(new BlockPos(entity.pos()))) continue;*/
         CompoundTag tag = entity.nbt().copy();
         if (tag.contains("TileX")) {
           tag.putInt("TileX", Compat.integer(tag, "TileX") - x1);

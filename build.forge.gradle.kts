@@ -66,6 +66,10 @@ tasks.processResources {
 	}
 }
 
+tasks.withType<JavaExec>().matching { it.name == "runServer" || it.name == "runDatagen" }.configureEach {
+	javaLauncher = javaToolchains.launcherFor { languageVersion = tasks.compileJava.flatMap { it.options.release }.map { JavaLanguageVersion.of(it) } }
+}
+
 tasks.named("createMinecraftArtifacts") {
 	dependsOn("stonecutterGenerate")
 	usesService(StonecutterTaskMutexService.create(gradle, name))

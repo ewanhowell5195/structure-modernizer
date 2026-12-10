@@ -82,6 +82,11 @@ mod.minecraft = "1.19.4"
 deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.87.2+1.19.4"
 
+[fabric."1.19.3"]
+mod.minecraft = "1.19.3"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.76.1+1.19.3"
+
 [neoforge."26.4"]
 mod.minecraft = "[26.4]"
 deps.neoforge = "26.4.0.2-beta"
@@ -155,3 +160,8 @@ deps.parchment = "2023.09.03"
 mod.minecraft = "[1.19.4]"
 deps.forge = "45.4.5"
 deps.parchment = "2023.06.26"
+
+[forge."1.19.3"]
+mod.minecraft = "[1.19.3]"
+deps.forge = "44.1.23"
+deps.parchment = "2023.06.25"
