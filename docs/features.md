@@ -5,12 +5,12 @@ These are the feature types this mod adds. See the [editing guide](README.md#ter
 | Feature type | What it places | Used by |
 |---|---|---|
 | [`enclosed_room`](#structure_modernizerenclosed_room) | A room from a pool, where the spot is closed in | Dungeon |
-| [`template`](#structure_modernizertemplate) | One template. 1.21.1 only | Desert well |
-| [`overlay`](#structure_modernizeroverlay) | Several placed features at one position. 1.21.1 only | Desert well |
+| [`template`](#structure_modernizertemplate) | One template. 26.2 and older | Desert well |
+| [`overlay`](#structure_modernizeroverlay) | Several placed features at one position. 26.2 and older | Desert well |
 | [`end_spikes`](#structure_modernizerend_spikes) | The obsidian pillars around the main End island | End spikes |
 | [`anchored_template`](#structure_modernizeranchored_template) | Templates lined up on an anchor position | End gateways, exit portal |
 
-On 26.3 a feature JSON is at `data/minecraft/worldgen/feature/<name>.json`, with its fields at the top level. On 1.21.1 it is a configured feature, and its fields go in a `config` object.
+On 26.3 and newer a feature JSON is at `data/minecraft/worldgen/feature/<name>.json`, with its fields at the top level. On 26.2 and older it is a configured feature, and its fields go in a `config` object.
 
 ## `structure_modernizer:enclosed_room`
 
@@ -40,7 +40,7 @@ Used by: dungeon (`minecraft:monster_room`).
 }
 ```
 
-On 1.21.1, at `data/minecraft/worldgen/configured_feature/monster_room.json`:
+On 26.2 and older, at `data/minecraft/worldgen/configured_feature/monster_room.json`:
 
 ```json
 {
@@ -81,7 +81,7 @@ Each entry in the dungeon pool is a `minecraft:list_pool_element` of a room temp
 
 ## `structure_modernizer:template`
 
-1.21.1 only. Places one template, centred on the feature's position on X and Z, with its bottom layer at the position's Y.
+26.2 and older. Places one template, centred on the feature's position on X and Z, with its bottom layer at the position's Y.
 
 Used by: desert well (`minecraft:desert_well`).
 
@@ -94,7 +94,7 @@ Used by: desert well (`minecraft:desert_well`).
 
 ## `structure_modernizer:overlay`
 
-1.21.1 only. Places every feature in `features` at the feature's position, in order.
+26.2 and older. Places every feature in `features` at the feature's position, in order.
 
 Used by: desert well (`minecraft:desert_well`).
 
@@ -203,7 +203,7 @@ Places one or more templates without rotation, so the `anchor` position in them 
 Used by:
 
 - End gateways (`minecraft:end_gateway_return` and `minecraft:end_gateway_delayed`).
-- The exit portal (`minecraft:end_podium_active` and `minecraft:end_podium_inactive`, or `structure_modernizer:end_podium_active` and `structure_modernizer:end_podium_inactive` on 1.21.1).
+- The exit portal (`minecraft:end_podium_active` and `minecraft:end_podium_inactive`, or `structure_modernizer:end_podium_active` and `structure_modernizer:end_podium_inactive` on 26.2 and older).
 
 The dragon fight builds the exit portal from the `end_podium` features, and new gateways from `end_gateway_delayed`. When a player enters a gateway, the game builds its partner from `end_gateway_delayed`, with an exit back to the first gateway.
 
@@ -232,11 +232,11 @@ The dragon fight builds the exit portal from the `end_podium` features, and new 
 }
 ```
 
-On 1.21.1 the exit portal has no `drop_replaced`.
+On 1.21.4 and older the exit portal has no `drop_replaced`.
 
 # Placement modifiers
 
-These are 1.21.1 only.
+These are 26.2 and older.
 
 ## `structure_modernizer:offset`
 

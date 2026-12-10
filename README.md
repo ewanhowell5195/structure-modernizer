@@ -15,8 +15,12 @@ Each structure is rebuilt from templates, template pools and processor lists, an
 
 | Minecraft | Loaders | Java |
 |---|---|---|
-| 26.3 | Fabric, NeoForge | 25 |
-| 1.21.1 | Fabric, NeoForge | 21 |
+| 26.1 to 26.4 | Fabric, NeoForge | 25 |
+| 1.20.6 to 1.21.11 | Fabric, NeoForge | 21 |
+| 1.20.5 | Fabric | 21 |
+| 1.20.4 | Fabric, NeoForge | 17 |
+| 1.20.3 | Fabric | 17 |
+| 1.20.2 | Fabric, NeoForge | 17 |
 
 Put the jar for your Minecraft version and loader in your `mods` folder. Fabric also needs Fabric API.
 
@@ -40,10 +44,10 @@ Put the jar for your Minecraft version and loader in your `mods` folder. Fabric 
 | Ocean monument | `minecraft:monument` |
 | Woodland mansion | `minecraft:mansion` |
 | Dungeon | `minecraft:monster_room` (feature) |
-| Desert well, 1.21.1 only | `minecraft:desert_well` (feature) |
+| Desert well, 26.2 and older | `minecraft:desert_well` (feature) |
 | End spikes | `minecraft:end_spike` (feature) |
 | End gateway | `minecraft:end_gateway_return`, `minecraft:end_gateway_delayed` (features) |
-| Exit portal | `minecraft:end_podium_active`, `minecraft:end_podium_inactive` (features). On 1.21.1 the ids are `structure_modernizer:end_podium_active` and `structure_modernizer:end_podium_inactive` |
+| Exit portal | `minecraft:end_podium_active`, `minecraft:end_podium_inactive` (features). On 26.2 and older the ids are `structure_modernizer:end_podium_active` and `structure_modernizer:end_podium_inactive` |
 
 ## Editing a structure
 
@@ -95,10 +99,10 @@ If another mod or datapack changes one of these structures, that structure falls
 
 A structure falls back when any of these are true at world load:
 
-- A datapack or mod replaces one of its vanilla files: its structure JSON, its feature JSON (`worldgen/configured_feature` or `worldgen/placed_feature` on 1.21.1, `worldgen/feature` on 26.3), or a vanilla template that vanilla's code uses for it and this mod does not.
+- A datapack or mod replaces one of its vanilla files: its structure JSON, its feature JSON (`worldgen/configured_feature` or `worldgen/placed_feature` on 26.2 and older, `worldgen/feature` on 26.3 and newer), or a vanilla template that vanilla's code uses for it and this mod does not.
 - A mod has a mixin into a vanilla class that generates it. When several structures share the class, such as `TemplateStructurePiece`, only the structures that use a method the mixin changes fall back.
 - A mod has a mixin that reads its vanilla `StructureType` or `Feature`. Mods that replace a structure do this to turn the vanilla one off.
-- On NeoForge, a mod changes a vanilla class that generates it with a coremod (1.21.1) or a class processor (26.3).
+- On NeoForge, a mod changes a vanilla class that generates it with a coremod (1.21.8 and older) or a class processor (1.21.9 and newer).
 - With Lithostitched installed, a datapack replaces the processor list or template list Lithostitched applies to it, or edits one of them with an `add_processor_list_processors` or `add_structure_templates` worldgen modifier.
 
 These never cause a fall back:

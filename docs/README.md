@@ -15,7 +15,7 @@ Each structure has a structure JSON (or a feature JSON for features) in the `min
 | Ocean ruins | `ocean_ruin_cold`, `ocean_ruin_warm` | `ocean_ruin/` | `ocean_ruin/` | `ocean_ruin/` |
 | Ruined portal | `ruined_portal`, `ruined_portal_<variant>` | `ruined_portal/` | `ruined_portal/` | vanilla's `minecraft:ruined_portal/` |
 | Nether fossil | `nether_fossil` | `nether_fossil` | `nether_fossil` | `nether_fossil/` |
-| End city | `end_city` | `end_city/` | `end_city` (1.21.1 only) | `end_city/` |
+| End city | `end_city` | `end_city/` | `end_city` (26.2 and older) | `end_city/` |
 | Mineshaft | `mineshaft` | `mineshaft/` | `mineshaft/` | `mineshaft/` |
 | Mesa mineshaft | `mineshaft_mesa` | `mineshaft_mesa/` | `mineshaft_mesa/` | `mineshaft_mesa/` |
 | Nether fortress | `fortress` | `fortress/` | `fortress/` | `fortress/` |
@@ -23,7 +23,7 @@ Each structure has a structure JSON (or a feature JSON for features) in the `min
 | Ocean monument | `monument` | `monument/` | `monument/` | `monument/` |
 | Woodland mansion | `mansion` | `woodland_mansion/` | `woodland_mansion/` | `woodland_mansion/` |
 | Dungeon | `monster_room` (feature) | `dungeon` | `dungeon/` | `dungeon/` |
-| Desert well, 1.21.1 only | `desert_well` (feature) | none | none | `desert_well/` |
+| Desert well, 26.2 and older | `desert_well` (feature) | none | none | `desert_well/` |
 | End spikes | `end_spike` (feature) | none | none | `end_spike/` |
 | End gateway | `end_gateway_return`, `end_gateway_delayed` (features) | none | none | `end_gateway/` |
 | Exit portal | `end_podium_active`, `end_podium_inactive` (features) | none | none | `end_podium/` |
@@ -33,11 +33,12 @@ The full paths are:
 | File | Path |
 |---|---|
 | Structure JSON | `data/minecraft/worldgen/structure/<name>.json` |
-| Feature JSON on 26.3 | `data/minecraft/worldgen/feature/<name>.json` |
-| Feature JSON on 1.21.1 | `data/minecraft/worldgen/configured_feature/<name>.json`, and `placed_feature` for the desert well. The exit portal is at `data/structure_modernizer/worldgen/configured_feature/<name>.json` |
+| Feature JSON on 26.3 and newer | `data/minecraft/worldgen/feature/<name>.json` |
+| Feature JSON on 26.2 and older | `data/minecraft/worldgen/configured_feature/<name>.json`, and `placed_feature` for the desert well. The exit portal is at `data/structure_modernizer/worldgen/configured_feature/<name>.json` |
 | Pools | `data/structure_modernizer/worldgen/template_pool/<name>` |
 | Processor lists | `data/structure_modernizer/worldgen/processor_list/<name>` |
-| Templates | `data/structure_modernizer/structure/<name>` |
+| Templates | `data/structure_modernizer/structure/<name>`, or `structures` on 1.20.6 and older |
+| Tags | `data/structure_modernizer/tags/<type>/<name>.json`, or `tags/blocks` and `tags/fluids` on 1.20.6 and older |
 
 The biome tags and structure sets are vanilla's, and the mod does not change them.
 
@@ -75,10 +76,11 @@ A lot of templates have marker blocks in them, such as coloured stained glass. A
 | Type | Format |
 |---|---|
 | Blocks | A block id, a list of block ids, or a block tag such as `"#minecraft:logs"` |
-| Block state | On 26.3, a block id, or `{ "id": id, "properties": { ... } }`. On 1.21.1, `{ "Name": id, "Properties": { ... } }`. Properties that are left out use their defaults. The examples in these docs use the 26.3 format |
+| Block state | On 26.3 and newer, a block id, or `{ "id": id, "properties": { ... } }`. On 26.2 and older, `{ "Name": id, "Properties": { ... } }`. Properties that are left out use their defaults. The examples in these docs use the 26.3 format |
+| Block state provider | A vanilla block state provider. On 26.2 and older the `minecraft:simple` and `minecraft:weighted` types are `minecraft:simple_state_provider` and `minecraft:weighted_state_provider` |
 | Offset | `{ "x": int, "z": int }`, both required |
 | Cell or position | `[x, y, z]`, or `[x, y]` for a 2D grid |
 | Anchor | An absolute Y as an int, or a vertical anchor such as `{ "above_bottom": 20 }` |
-| Int provider | A vanilla int provider: a plain int, or an object such as `{ "type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 2 }` |
+| Int provider | A vanilla int provider: a plain int, or an object such as `{ "type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 2 }`. On 1.20.4 and older, a `uniform`, `biased_to_bottom`, `clamped` or `clamped_normal` provider has its fields in a `value` object: `{ "type": "minecraft:uniform", "value": { "min_inclusive": 0, "max_inclusive": 2 } }` |
 | Height provider | A vanilla height provider, as used by `start_height` in `minecraft:jigsaw` |
 | Heightmap | A heightmap name such as `WORLD_SURFACE_WG` or `OCEAN_FLOOR_WG` |

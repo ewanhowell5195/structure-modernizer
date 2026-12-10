@@ -70,7 +70,7 @@ Used by: buried treasure.
 |---|---|---|---|
 | `blocks` | blocks | required | Marker blocks the template is wrapped in |
 | `otherwise` | block state | required | Used when there is no terrain to copy |
-| `open` | blocks on 26.3, list of block states on 1.21.1 | required | Blocks that count as open. On 1.21.1 a state only matches when every property is equal, and the mod lists water and lava at level 0 |
+| `open` | blocks on 26.1 and newer, list of block states on 1.21.11 and older | required | Blocks that count as open. On 1.21.11 and older a state only matches when every property is equal, and the mod lists water and lava at level 0 |
 
 ```json
 {
@@ -105,7 +105,7 @@ Used by: ruined portal.
 | `from` | blocks | required | Blocks in the template's bottom layer that also grow roots |
 | `chance` | float, 0 to 1 | required | Chance of each further block down |
 | `max_depth` | int, 0 or more | required | Most blocks a root goes down |
-| `replace_all` | boolean | `false` | Roots can replace any block, including air and `immune` blocks. The mod sets it on 1.21.1 |
+| `replace_all` | boolean | `false` | Roots can replace any block, including air and `immune` blocks. The mod sets it on 26.2 and older |
 
 ```json
 {
@@ -388,7 +388,7 @@ Used by: dungeon.
 
 Removes every marker, then places one block at one randomly picked marker. It only places the block in air that the template does not fill.
 
-Used by: nether fossil, on 26.3.
+Used by: nether fossil, on 1.21.6 and newer.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
@@ -523,7 +523,7 @@ Used by: mineshafts, ocean ruins.
 
 ### `attach_entities`
 
-1.21.1 only. For each template entity that has `TileX`, `TileY` and `TileZ`, such as an item frame, sets them to the block the entity is placed at. It has no fields.
+26.2 and older. For each template entity that has `TileX`, `TileY` and `TileZ`, such as an item frame, sets them to the block the entity is placed at. It has no fields.
 
 Used by: end city.
 
@@ -588,10 +588,10 @@ The mod ships these tags for its processors.
 
 | Tag | Type | Values | Used for |
 |---|---|---|---|
-| `structure_modernizer:shape_check` | block | nether brick, oak, spruce, dark oak, pale oak (26.3), acacia, birch and jungle fences, iron bars, torches, wall torches, ladders | `update_shapes` in `post_process`, and `post_process` in `legacy_placement` |
+| `structure_modernizer:shape_check` | block | nether brick, oak, spruce, dark oak, pale oak (1.21.2 and newer), acacia, birch and jungle fences, iron bars, torches, wall torches, ladders | `update_shapes` in `post_process`, and `post_process` in `legacy_placement` |
 | `structure_modernizer:flow_check` | fluid | `#minecraft:water`, `#minecraft:lava` | `fluid_ticks` in `post_process` |
 | `structure_modernizer:column_replaceable` | block | air, cave air, void air, water, lava, bubble columns, glow lichen, seagrass, tall seagrass | `replaceable` in `fill_column` and `support_column` |
-| `structure_modernizer:mineshaft/supports` | block | oak planks, oak fences, oak logs, iron chains (chains on 1.21.1) | Blocks protected by `minecraft:protected_blocks` in mineshafts |
-| `structure_modernizer:mineshaft_mesa/supports` | block | dark oak planks, dark oak fences, dark oak logs, iron chains (chains on 1.21.1) | The same, for mesa mineshafts |
+| `structure_modernizer:mineshaft/supports` | block | oak planks, oak fences, oak logs, iron chains (chains on 1.21.8 and older) | Blocks protected by `minecraft:protected_blocks` in mineshafts |
+| `structure_modernizer:mineshaft_mesa/supports` | block | dark oak planks, dark oak fences, dark oak logs, iron chains (chains on 1.21.8 and older) | The same, for mesa mineshafts |
 | `structure_modernizer:ruined_portal/spread_immune` | block | `#minecraft:features_cannot_replace`, obsidian, lava | `immune` in `ground_spread` |
 | `structure_modernizer:ruined_portal/spread_immune_nether` | block | `#minecraft:features_cannot_replace`, obsidian | `immune` in `ground_spread`, in the nether |

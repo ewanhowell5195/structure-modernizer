@@ -1,6 +1,6 @@
 # Pool elements
 
-Both element types take every `minecraft:single_pool_element` field (`location`, `processors`, `projection` and `override_liquid_settings`), plus the fields below. See the [editing guide](README.md#terms) for the terms used here.
+Both element types take every `minecraft:single_pool_element` field (`location`, `processors`, `projection` and `override_liquid_settings`), plus the fields below. On 1.20.6 and older `override_liquid_settings` is read but has no effect. See the [editing guide](README.md#terms) for the terms used here.
 
 ## `structure_modernizer:limited_pool_element`
 
@@ -62,7 +62,7 @@ With `shuffled_fallback` on, `fills_gap_within` elements are tried like any othe
 
 A single pool element with the branch rules of [`branching_jigsaw`](structure-types/branching_jigsaw.md). In any other structure type it works like `minecraft:single_pool_element`.
 
-Used by: end city. On 1.21.1 the end city elements use the `structure_modernizer:end_city` processor list.
+Used by: end city. On 26.2 and older the end city elements use the `structure_modernizer:end_city` processor list.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
