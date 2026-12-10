@@ -1,8 +1,12 @@
 package com.ewanhowell.structuremodernizer;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -34,6 +38,7 @@ import net.minecraft.world.level.levelgen.VerticalAnchor;
 /*import net.minecraft.world.level.levelgen.WorldGenerationContext;*/
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 
 public final class Compat {
@@ -175,5 +180,29 @@ public final class Compat {
     return new Holder.Direct<>(value, DataComponentMap.EMPTY);
     //?} else
     /*return new Holder.Direct<>(value);*/
+  }
+
+  public static String lootTable(ResourceKey<LootTable> table) {
+    return table.identifier().toString();
+  }
+
+  public static <A> Codec<A> validate(Codec<A> codec, Function<A, DataResult<A>> check) {
+    return codec.validate(check);
+  }
+
+  public static <A> MapCodec<A> validate(MapCodec<A> codec, Function<A, DataResult<A>> check) {
+    return codec.validate(check);
+  }
+
+  public static <A> Codec<List<A>> listOf(Codec<A> codec, int min, int max) {
+    return codec.listOf(min, max);
+  }
+
+  public static <A> Codec<A> lazy(Supplier<Codec<A>> codec) {
+    return Codec.lazyInitialized(codec);
+  }
+
+  public static <R, E extends Throwable> R orThrow(DataResult<R> result, Function<String, E> error) throws E {
+    return result.getOrThrow(error);
   }
 }

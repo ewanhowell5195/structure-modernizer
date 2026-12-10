@@ -79,6 +79,8 @@ public class Gen {
   }
 
   public void json(String folder, String id, JsonElement json) {
+    //? if <1.20.5
+    /*wrapProviders(json);*/
     byte[] data = format(json, "").getBytes(StandardCharsets.UTF_8);
     try {
       cache.writeIfNeeded(path(folder, id, ".json"), data, Hashing.sha1().hashBytes(data));
@@ -87,6 +89,24 @@ public class Gen {
     }
   }
 
+  //? if <1.20.5 {
+  /*private static final Map<String, String> WRAPPED_PROVIDERS = Map.of("minecraft:uniform", "min_inclusive", "minecraft:biased_to_bottom", "min_inclusive", "minecraft:clamped", "min_inclusive", "minecraft:clamped_normal", "mean", "minecraft:trapezoid", "min");
+
+  private static void wrapProviders(JsonElement json) {
+    if (json.isJsonArray()) for (JsonElement element : json.getAsJsonArray()) wrapProviders(element);
+    if (!json.isJsonObject()) return;
+    com.google.gson.JsonObject object = json.getAsJsonObject();
+    for (Map.Entry<String, JsonElement> entry : object.entrySet()) wrapProviders(entry.getValue());
+    JsonElement type = object.get("type");
+    if (type == null || !type.isJsonPrimitive() || !type.getAsJsonPrimitive().isString()) return;
+    String key = WRAPPED_PROVIDERS.get(type.getAsString());
+    if (key == null || !object.has(key) || !object.get(key).isJsonPrimitive()) return;
+    com.google.gson.JsonObject value = new com.google.gson.JsonObject();
+    for (String field : List.copyOf(object.keySet())) if (!field.equals("type")) value.add(field, object.remove(field));
+    object.add("value", value);
+  }
+
+  *///?}
   private static String format(JsonElement json, String indent) {
     if (json.isJsonObject()) {
       List<Map.Entry<String, JsonElement>> entries = json.getAsJsonObject().entrySet().stream().filter(entry -> !entry.getValue().isJsonNull()).sorted(Map.Entry.comparingByKey(DataProvider.KEY_COMPARATOR)).toList();

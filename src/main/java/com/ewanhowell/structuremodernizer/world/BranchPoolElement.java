@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.StructureModernizer;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
@@ -38,7 +39,7 @@ public class BranchPoolElement extends SinglePoolElement {
     Codec.INT.optionalFieldOf("min_depth", 0).forGetter(e -> e.minDepth),
     Codec.INT.optionalFieldOf("max_depth", Integer.MAX_VALUE).forGetter(e -> e.maxDepth),
     Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("max_per_structure").forGetter(e -> e.maxPerStructure),
-    Codec.floatRange(0, 1).listOf(1, Integer.MAX_VALUE).optionalFieldOf("first_pick_chance_by_depth").forGetter(e -> e.firstPickChanceByDepth)
+    Compat.listOf(Codec.floatRange(0, 1), 1, Integer.MAX_VALUE).optionalFieldOf("first_pick_chance_by_depth").forGetter(e -> e.firstPickChanceByDepth)
   ).apply(i, BranchPoolElement::new));
 
   private final boolean branch;

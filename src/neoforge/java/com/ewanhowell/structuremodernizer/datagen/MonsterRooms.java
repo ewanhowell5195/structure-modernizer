@@ -22,8 +22,10 @@ public final class MonsterRooms {
       mobs.setAccessible(true);
       //? if >=1.21.5 {
       mobs.set(null, WeightedList.of(EntityTypes.ZOMBIE));
-      //?} else {
+      //?} else if >=1.20.5 {
       /*mobs.set(null, List.of(new MonsterRoomHooks.MobEntry(EntityType.ZOMBIE, Weight.of(1))));
+      *///?} else {
+      /*mobs.set(null, new java.util.ArrayList<>(List.of(new DungeonHooks.DungeonMob(1, EntityType.ZOMBIE))));
       *///?}
     } catch (ReflectiveOperationException e) {
       throw new IllegalStateException("cannot set the monster room mobs", e);

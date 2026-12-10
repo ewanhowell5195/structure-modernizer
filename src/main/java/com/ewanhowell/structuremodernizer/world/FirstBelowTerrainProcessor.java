@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public class FirstBelowTerrainProcessor extends ModProcessor {
   public static final MapCodec<FirstBelowTerrainProcessor> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
     RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("blocks").forGetter(p -> p.blocks),
-    BlockPos.CODEC.validate(FirstBelowTerrainProcessor::validateStep).fieldOf("step").forGetter(p -> p.step),
+    Compat.validate(BlockPos.CODEC, FirstBelowTerrainProcessor::validateStep).fieldOf("step").forGetter(p -> p.step),
     Heightmap.Types.CODEC.fieldOf("heightmap").forGetter(p -> p.heightmap),
     BlockState.CODEC.optionalFieldOf("otherwise").forGetter(p -> p.otherwise)
   ).apply(i, FirstBelowTerrainProcessor::new));

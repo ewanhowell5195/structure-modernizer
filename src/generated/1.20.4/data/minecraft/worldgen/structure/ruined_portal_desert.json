@@ -1,0 +1,25 @@
+{
+  "type": "structure_modernizer:settled_template",
+  "biomes": "#minecraft:has_structure/ruined_portal_desert",
+  "mirror_chance": 0.5,
+  "setups": [{
+    "placement": {
+      "corners_on_ground": 3,
+      "exposed": {
+        "type": "minecraft:uniform",
+        "value": {
+          "max_inclusive": 8,
+          "min_inclusive": 2
+        }
+      },
+      "floor": {
+        "above_bottom": 15
+      },
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    "start_pool": "structure_modernizer:ruined_portal/desert",
+    "weight": 1
+  }],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

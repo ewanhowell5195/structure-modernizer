@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -61,7 +62,7 @@ public record EndSpikesFeature(Config config) implements Feature {
   public record Config(List<Identifier> pillars, boolean crystalInvulnerable, Optional<BlockPos> crystalBeamTarget) implements FeatureConfiguration {
 *///?}
     public static final MapCodec<Config> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-      Identifier.CODEC.listOf(SIZES, SIZES).fieldOf("pillars").forGetter(Config::pillars),
+      Compat.listOf(Identifier.CODEC, SIZES, SIZES).fieldOf("pillars").forGetter(Config::pillars),
       Codec.BOOL.optionalFieldOf("crystal_invulnerable", false).forGetter(Config::crystalInvulnerable),
       BlockPos.CODEC.optionalFieldOf("crystal_beam_target").forGetter(Config::crystalBeamTarget)
     ).apply(i, Config::new));

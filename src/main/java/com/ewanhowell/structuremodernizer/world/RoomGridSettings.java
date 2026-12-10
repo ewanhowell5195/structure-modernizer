@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -21,17 +22,17 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> layout, List<Pass> pieces) {
-  private static final Codec<Direction> HORIZONTAL = Direction.CODEC.validate(direction -> direction.getAxis().isHorizontal() ? DataResult.success(direction) : DataResult.error(() -> "expected a horizontal direction, got " + direction));
+  private static final Codec<Direction> HORIZONTAL = Compat.validate(Direction.CODEC, direction -> direction.getAxis().isHorizontal() ? DataResult.success(direction) : DataResult.error(() -> "expected a horizontal direction, got " + direction));
 
-  public static final MapCodec<RoomGridSettings> CODEC = RecordCodecBuilder.<RoomGridSettings>mapCodec(i -> i.group(
+  public static final MapCodec<RoomGridSettings> CODEC = Compat.validate(RecordCodecBuilder.<RoomGridSettings>mapCodec(i -> i.group(
     Grid.CODEC.fieldOf("grid").forGetter(RoomGridSettings::grid),
     Jigsaws.CODEC.optionalFieldOf("jigsaws").forGetter(RoomGridSettings::jigsaws),
     Step.CODEC.listOf().fieldOf("layout").forGetter(RoomGridSettings::layout),
     Pass.CODEC.listOf().fieldOf("pieces").forGetter(RoomGridSettings::pieces)
-  ).apply(i, RoomGridSettings::new)).validate(RoomGridSettings::validate);
+  ).apply(i, RoomGridSettings::new)), RoomGridSettings::validate);
 
   private static Codec<Vec3i> range(int min, int max) {
-    return Vec3i.CODEC.validate(v -> v.getX() < min || v.getY() < min || v.getZ() < min || v.getX() > max || v.getY() > max || v.getZ() > max ? DataResult.error(() -> "expected each value from " + min + " to " + max + ", got " + v.toShortString()) : DataResult.success(v));
+    return Compat.validate(Vec3i.CODEC, v -> v.getX() < min || v.getY() < min || v.getZ() < min || v.getX() > max || v.getY() > max || v.getZ() > max ? DataResult.error(() -> "expected each value from " + min + " to " + max + ", got " + v.toShortString()) : DataResult.success(v));
   }
 
   public record Jigsaws(int size, int maxDistance) {
@@ -42,12 +43,12 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   }
 
   public record Grid(Vec3i size, Vec3i cellSize, Vec3i offset, Optional<List<Integer>> layerY) {
-    public static final Codec<Grid> CODEC = RecordCodecBuilder.<Grid>create(i -> i.group(
+    public static final Codec<Grid> CODEC = Compat.validate(RecordCodecBuilder.<Grid>create(i -> i.group(
       range(1, 64).fieldOf("size").forGetter(Grid::size),
       range(1, 64).fieldOf("cell_size").forGetter(Grid::cellSize),
       Vec3i.CODEC.optionalFieldOf("offset", Vec3i.ZERO).forGetter(Grid::offset),
       Codec.INT.listOf().optionalFieldOf("layer_y").forGetter(Grid::layerY)
-    ).apply(i, Grid::new)).validate(grid -> grid.layerY().isPresent() && grid.layerY().get().size() != grid.size().getY() ? DataResult.error(() -> "layer_y has " + grid.layerY().get().size() + " values but the grid has " + grid.size().getY() + " layers") : DataResult.success(grid));
+    ).apply(i, Grid::new)), grid -> grid.layerY().isPresent() && grid.layerY().get().size() != grid.size().getY() ? DataResult.error(() -> "layer_y has " + grid.layerY().get().size() + " values but the grid has " + grid.size().getY() + " layers") : DataResult.success(grid));
 
     public boolean contains(Vec3i cell) {
       return cell.getX() >= 0 && cell.getY() >= 0 && cell.getZ() >= 0 && cell.getX() < size.getX() && cell.getY() < size.getY() && cell.getZ() < size.getZ();
@@ -75,10 +76,10 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   }
 
   public record Box(Vec3i from, Vec3i to) {
-    public static final Codec<Box> CODEC = RecordCodecBuilder.<Box>create(i -> i.group(
+    public static final Codec<Box> CODEC = Compat.validate(RecordCodecBuilder.<Box>create(i -> i.group(
       Vec3i.CODEC.fieldOf("from").forGetter(Box::from),
       Vec3i.CODEC.optionalFieldOf("to").forGetter(box -> box.to().equals(box.from()) ? Optional.empty() : Optional.of(box.to()))
-    ).apply(i, (from, to) -> new Box(from, to.orElse(from)))).validate(Box::validate);
+    ).apply(i, (from, to) -> new Box(from, to.orElse(from)))), Box::validate);
 
     private DataResult<Box> validate() {
       return to.getX() < from.getX() || to.getY() < from.getY() || to.getZ() < from.getZ() ? DataResult.error(() -> "box to " + to.toShortString() + " is below from " + from.toShortString()) : DataResult.success(this);
@@ -199,7 +200,7 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   public record Stairwell(int layer, List<Vec3i> sizes, Walk walk) implements Step {
     public static final MapCodec<Stairwell> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
       Codec.intRange(1, 63).fieldOf("layer").forGetter(Stairwell::layer),
-      range(1, 64).listOf(1, 64).fieldOf("sizes").forGetter(Stairwell::sizes),
+      Compat.listOf(range(1, 64), 1, 64).fieldOf("sizes").forGetter(Stairwell::sizes),
       Walk.CODEC.forGetter(Stairwell::walk)
     ).apply(i, Stairwell::new));
 
@@ -213,7 +214,7 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
     public static final MapCodec<FixedRoom> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
       range(1, 64).fieldOf("size").forGetter(FixedRoom::size),
       Box.CODEC.fieldOf("position").forGetter(FixedRoom::position),
-      Variant.CODEC.listOf(1, 256).fieldOf("variants").forGetter(FixedRoom::variants)
+      Compat.listOf(Variant.CODEC, 1, 256).fieldOf("variants").forGetter(FixedRoom::variants)
     ).apply(i, FixedRoom::new));
 
     @Override
@@ -233,7 +234,7 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
 
   public record Door(List<CellType> to) {
     public static final Codec<Door> CODEC = RecordCodecBuilder.create(i -> i.group(
-      CellType.CODEC.listOf(1, 7).fieldOf("to").forGetter(Door::to)
+      Compat.listOf(CellType.CODEC, 1, 7).fieldOf("to").forGetter(Door::to)
     ).apply(i, Door::new));
   }
 
@@ -241,7 +242,7 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
     public static final MapCodec<Rooms> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
       Codec.intRange(0, 63).optionalFieldOf("layer").forGetter(Rooms::layer),
       Carve.CODEC.optionalFieldOf("carve").forGetter(Rooms::carve),
-      Fitter.CODEC.listOf(1, 256).fieldOf("fitters").forGetter(Rooms::fitters),
+      Compat.listOf(Fitter.CODEC, 1, 256).fieldOf("fitters").forGetter(Rooms::fitters),
       Door.CODEC.optionalFieldOf("door").forGetter(Rooms::door)
     ).apply(i, Rooms::new));
 
@@ -274,15 +275,15 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   }
 
   public record Fitter(Vec3i size, List<Corner> extend, boolean turns, List<Link> open, List<Link> closed, float chance, List<Variant> variants) {
-    public static final Codec<Fitter> CODEC = RecordCodecBuilder.<Fitter>create(i -> i.group(
+    public static final Codec<Fitter> CODEC = Compat.validate(RecordCodecBuilder.<Fitter>create(i -> i.group(
       range(1, 64).fieldOf("size").forGetter(Fitter::size),
-      Corner.CODEC.listOf(1, 4).optionalFieldOf("extend", List.of(Corner.SOUTH_EAST)).forGetter(Fitter::extend),
+      Compat.listOf(Corner.CODEC, 1, 4).optionalFieldOf("extend", List.of(Corner.SOUTH_EAST)).forGetter(Fitter::extend),
       Codec.BOOL.optionalFieldOf("turns", false).forGetter(Fitter::turns),
       Link.CODEC.listOf().optionalFieldOf("open", List.of()).forGetter(Fitter::open),
       Link.CODEC.listOf().optionalFieldOf("closed", List.of()).forGetter(Fitter::closed),
       Codec.floatRange(0, 1).optionalFieldOf("chance", 1f).forGetter(Fitter::chance),
-      Variant.CODEC.listOf(1, 256).fieldOf("variants").forGetter(Fitter::variants)
-    ).apply(i, Fitter::new)).validate(fitter -> fitter.turns() && (!fitter.open().isEmpty() || !fitter.closed().isEmpty()) ? DataResult.error(() -> "a fitter with turns cannot use open or closed") : DataResult.success(fitter));
+      Compat.listOf(Variant.CODEC, 1, 256).fieldOf("variants").forGetter(Fitter::variants)
+    ).apply(i, Fitter::new)), fitter -> fitter.turns() && (!fitter.open().isEmpty() || !fitter.closed().isEmpty()) ? DataResult.error(() -> "a fitter with turns cannot use open or closed") : DataResult.success(fitter));
 
     public List<Vec3i> sizes() {
       return turns && size.getX() != size.getZ() ? List.of(size, new Vec3i(size.getZ(), size.getY(), size.getX())) : List.of(size);
@@ -290,7 +291,7 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   }
 
   public record DoorMatch(Optional<Link> link) {
-    private static final Codec<String> NONE = Codec.STRING.validate(s -> s.equals("none") ? DataResult.success(s) : DataResult.error(() -> "expected none or a link, got " + s));
+    private static final Codec<String> NONE = Compat.validate(Codec.STRING, s -> s.equals("none") ? DataResult.success(s) : DataResult.error(() -> "expected none or a link, got " + s));
 
     public static final Codec<DoorMatch> CODEC = Codec.either(NONE, Link.CODEC).xmap(either -> new DoorMatch(either.right()), match -> match.link().<Either<String, Link>>map(Either::right).orElse(Either.left("none")));
   }
@@ -335,25 +336,25 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   }
 
   public record Condition(Vec3i cell, Optional<List<CellType>> is, Optional<Boolean> sameRoom, Optional<Direction> door, Optional<Box> within, boolean invert) {
-    public static final Codec<Condition> CODEC = RecordCodecBuilder.<Condition>create(i -> i.group(
+    public static final Codec<Condition> CODEC = Compat.validate(RecordCodecBuilder.<Condition>create(i -> i.group(
       Vec3i.CODEC.optionalFieldOf("cell", Vec3i.ZERO).forGetter(Condition::cell),
-      CellType.CODEC.listOf(1, 7).optionalFieldOf("is").forGetter(Condition::is),
+      Compat.listOf(CellType.CODEC, 1, 7).optionalFieldOf("is").forGetter(Condition::is),
       Codec.BOOL.optionalFieldOf("same_room").forGetter(Condition::sameRoom),
       HORIZONTAL.optionalFieldOf("door").forGetter(Condition::door),
       Box.CODEC.optionalFieldOf("within").forGetter(Condition::within),
       Codec.BOOL.optionalFieldOf("invert", false).forGetter(Condition::invert)
-    ).apply(i, Condition::new)).validate(c -> c.is().isEmpty() && c.sameRoom().isEmpty() && c.door().isEmpty() && c.within().isEmpty() ? DataResult.error(() -> "a condition needs is, same_room, door or within") : DataResult.success(c));
+    ).apply(i, Condition::new)), c -> c.is().isEmpty() && c.sameRoom().isEmpty() && c.door().isEmpty() && c.within().isEmpty() ? DataResult.error(() -> "a condition needs is, same_room, door or within") : DataResult.success(c));
   }
 
   public record Rule(Optional<Holder<StructureTemplatePool>> pool, boolean room, Vec3i offset, Rotation rotation, Mirror mirror, List<Condition> when) {
-    public static final Codec<Rule> CODEC = RecordCodecBuilder.<Rule>create(i -> i.group(
+    public static final Codec<Rule> CODEC = Compat.validate(RecordCodecBuilder.<Rule>create(i -> i.group(
       StructureTemplatePool.CODEC.optionalFieldOf("pool").forGetter(Rule::pool),
       Codec.BOOL.optionalFieldOf("room", false).forGetter(Rule::room),
       Vec3i.CODEC.optionalFieldOf("offset", Vec3i.ZERO).forGetter(Rule::offset),
       Rotation.CODEC.optionalFieldOf("rotation", Rotation.NONE).forGetter(Rule::rotation),
       Mirror.CODEC.optionalFieldOf("mirror", Mirror.NONE).forGetter(Rule::mirror),
       Condition.CODEC.listOf().optionalFieldOf("when", List.of()).forGetter(Rule::when)
-    ).apply(i, Rule::new)).validate(Rule::validate);
+    ).apply(i, Rule::new)), Rule::validate);
 
     private DataResult<Rule> validate() {
       if (room == pool.isPresent()) return DataResult.error(() -> "a rule needs either pool or room: true");
@@ -365,7 +366,7 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
   public record Pass(Optional<Integer> layer, List<Rule> rules) {
     public static final Codec<Pass> CODEC = RecordCodecBuilder.create(i -> i.group(
       Codec.intRange(0, 63).optionalFieldOf("layer").forGetter(Pass::layer),
-      Rule.CODEC.listOf(1, 1024).fieldOf("rules").forGetter(Pass::rules)
+      Compat.listOf(Rule.CODEC, 1, 1024).fieldOf("rules").forGetter(Pass::rules)
     ).apply(i, Pass::new));
   }
 
@@ -420,16 +421,16 @@ public record RoomGridSettings(Grid grid, Optional<Jigsaws> jigsaws, List<Step> 
     for (int n = 0; n < layout.size(); n++) {
       Step step = layout.get(n);
       String name = "layout step " + n + " (" + step.type().getSerializedName() + ")";
-      String error = switch (step) {
-        case Fill fill -> grid.contains(fill.box().from()) && grid.contains(fill.box().to()) ? null : name + " reaches outside the grid";
-        case CorridorWalk walk -> grid.contains(walk.start()) ? null : name + " starts outside the grid";
-        case FillEnclosed enclosed -> layer(name, enclosed.layer());
-        case CopyLayerBelow copy -> layer(name, copy.layer());
-        case ClipToLayerBelow clip -> layer(name, clip.layer());
-        case Stairwell stairwell -> layer(name, stairwell.layer());
-        case FixedRoom fixed -> checkVariants(name, fixed.variants(), List.of(fixed.size()));
-        case Rooms rooms -> rooms(name, rooms);
-      };
+      String error;
+      if (step instanceof Fill fill) error = grid.contains(fill.box().from()) && grid.contains(fill.box().to()) ? null : name + " reaches outside the grid";
+      else if (step instanceof CorridorWalk walk) error = grid.contains(walk.start()) ? null : name + " starts outside the grid";
+      else if (step instanceof FillEnclosed enclosed) error = layer(name, enclosed.layer());
+      else if (step instanceof CopyLayerBelow copy) error = layer(name, copy.layer());
+      else if (step instanceof ClipToLayerBelow clip) error = layer(name, clip.layer());
+      else if (step instanceof Stairwell stairwell) error = layer(name, stairwell.layer());
+      else if (step instanceof FixedRoom fixed) error = checkVariants(name, fixed.variants(), List.of(fixed.size()));
+      else if (step instanceof Rooms rooms) error = rooms(name, rooms);
+      else throw new IllegalStateException("no room grid step check for " + step);
       if (error != null) return DataResult.error(() -> error);
     }
     for (Pass pass : pieces) {

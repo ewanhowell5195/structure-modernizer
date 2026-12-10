@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.mixin.StructureTemplateAccessor;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -58,7 +59,7 @@ public record AnchoredTemplateFeature(Config config) implements Feature {
 *///?}
     public static final MapCodec<Config> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
       BlockPos.CODEC.fieldOf("anchor").forGetter(Config::anchor),
-      Layer.CODEC.listOf(1, Integer.MAX_VALUE).fieldOf("layers").forGetter(Config::layers),
+      Compat.listOf(Layer.CODEC, 1, Integer.MAX_VALUE).fieldOf("layers").forGetter(Config::layers),
       BlockPos.CODEC.optionalFieldOf("exit").forGetter(Config::exit),
       Codec.BOOL.optionalFieldOf("exact", false).forGetter(Config::exact)
     ).apply(i, Config::new));
@@ -91,7 +92,7 @@ public record AnchoredTemplateFeature(Config config) implements Feature {
     StructurePlaceSettings settings = new StructurePlaceSettings().setKnownShape(true).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
     for (Layer layer : config.layers()) {
       StructureTemplate template = level.getLevel().getServer().getStructureTemplateManager().get(layer.template()).orElseThrow(() -> new IllegalStateException("missing template " + layer.template()));
-      List<StructureTemplate.StructureBlockInfo> blocks = ((StructureTemplateAccessor) template).getPalettes().getFirst().blocks();
+      List<StructureTemplate.StructureBlockInfo> blocks = ((StructureTemplateAccessor) template).getPalettes().get(0).blocks();
       for (StructureTemplate.StructureBlockInfo info : blocks) {
         BlockPos pos = corner.offset(info.pos());
         if (info.state().is(layer.dropReplaced()) && !level.getBlockState(pos).is(info.state().getBlock())) level.destroyBlock(pos, true);

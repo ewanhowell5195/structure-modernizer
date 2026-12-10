@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DynamicOps;
 import java.util.Optional;
@@ -16,7 +17,7 @@ public final class NbtCodecs {
 
   public static <T> T read(CompoundTag tag, String key, Codec<T> codec, DynamicOps<Tag> ops) {
     if (!tag.contains(key)) throw new IllegalStateException("missing " + key + " in " + tag);
-    return codec.parse(ops, tag.get(key)).getOrThrow(error -> new IllegalStateException("invalid " + key + ": " + error));
+    return Compat.orThrow(codec.parse(ops, tag.get(key)), error -> new IllegalStateException("invalid " + key + ": " + error));
   }
 
   public static <T> Optional<T> readOptional(CompoundTag tag, String key, Codec<T> codec, DynamicOps<Tag> ops) {
@@ -28,6 +29,6 @@ public final class NbtCodecs {
   }
 
   public static <T> void store(CompoundTag tag, String key, Codec<T> codec, DynamicOps<Tag> ops, T value) {
-    tag.put(key, codec.encodeStart(ops, value).getOrThrow(error -> new IllegalStateException("cannot write " + key + ": " + error)));
+    tag.put(key, Compat.orThrow(codec.encodeStart(ops, value), error -> new IllegalStateException("cannot write " + key + ": " + error)));
   }
 }

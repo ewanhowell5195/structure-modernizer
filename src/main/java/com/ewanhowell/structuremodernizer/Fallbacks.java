@@ -25,6 +25,7 @@ import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
+//? if >=1.20.5
 import net.minecraft.server.packs.repository.KnownPack;
 import net.minecraft.world.level.levelgen.feature.EndGatewayFeature;
 import net.minecraft.world.level.levelgen.feature.EndPodiumFeature;
@@ -140,7 +141,7 @@ public final class Fallbacks {
         }
       }
       causes.addAll(mixins.getOrDefault(group, Set.of()));
-      causes.addAll(OtherMods.lithostitchedCauses(group.ids().getFirst(), lithostitched));
+      causes.addAll(OtherMods.lithostitchedCauses(group.ids().get(0), lithostitched));
       if (causes.isEmpty()) {
         hidden.addAll(customised);
         continue;
@@ -169,7 +170,10 @@ public final class Fallbacks {
   }
 
   private static boolean isVanilla(PackResources pack) {
+    //? if >=1.20.5 {
     return pack.knownPackInfo().map(KnownPack::isVanilla).orElse(false);
+    //?} else
+    /*return pack instanceof net.minecraft.server.packs.VanillaPackResources || pack.isBuiltin() && Set.of("bundle", "trade_rebalance", "update_1_21").contains(pack.packId());*/
   }
 
   private static void checkOwnFiles(PackResources own) {

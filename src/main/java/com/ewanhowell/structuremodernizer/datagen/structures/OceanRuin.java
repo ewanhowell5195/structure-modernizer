@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.datagen.structures;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.datagen.Gen;
 import com.ewanhowell.structuremodernizer.datagen.Orientations;
 import com.ewanhowell.structuremodernizer.datagen.Pieces;
@@ -81,7 +82,7 @@ public final class OceanRuin {
       template.blockNbt.remove(pos);
       if (marker.equals("chest")) {
         template.blocks.put(pos, Blocks.CHEST.defaultBlockState());
-        template.blockNbt.put(pos, Pieces.chest(loot.identifier().toString()));
+        template.blockNbt.put(pos, Pieces.chest(Compat.lootTable(loot)));
       } else if (marker.equals("drowned")) {
         template.blocks.put(pos, DROWNED_MARKER);
       } else {
@@ -97,7 +98,7 @@ public final class OceanRuin {
     gen.json("worldgen/processor_list", "structure_modernizer:ocean_ruin/" + name, Processors.list(
       "{ \"processor_type\": \"minecraft:block_rot\", \"integrity\": " + integrity + ", \"rottable_blocks\": [" + rottable.stream().map(block -> "\"" + block + "\"").collect(Collectors.joining(", ")) + "] }",
       Processors.IGNORE_AIR,
-      Processors.capped("5", Processors.rules(Processors.rule(Processors.blockMatch(candidate), suspicious.defaultBlockState(), Processors.appendLoot(loot.identifier().toString())))),
+      Processors.capped("5", Processors.rules(Processors.rule(Processors.blockMatch(candidate), suspicious.defaultBlockState(), Processors.appendLoot(Compat.lootTable(loot))))),
       "{ \"processor_type\": \"structure_modernizer:spawn_entity\", \"blocks\": " + Pieces.block(DROWNED_MARKER) + ", \"entity\": { \"id\": \"minecraft:drowned\", \"PersistenceRequired\": true } }",
       "{ \"processor_type\": \"structure_modernizer:post_process\", \"block_ticks\": { \"blocks\": [\"minecraft:sand\", \"minecraft:gravel\", \"" + BuiltInRegistries.BLOCK.getKey(suspicious) + "\"], \"delay\": 2 } }",
       "{ \"processor_type\": \"structure_modernizer:update_shapes\", \"skip\": [\"minecraft:chest\", \"minecraft:water\", \"minecraft:air\"] }"

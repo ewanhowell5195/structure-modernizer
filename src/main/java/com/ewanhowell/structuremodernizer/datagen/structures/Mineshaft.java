@@ -512,7 +512,7 @@ public final class Mineshaft {
     variants.add("{ \"weight\": 69, \"processors\": \"" + ns + "/corridor_rails\" }");
     for (int i = 0; i < SPAWNERS.size(); i++) {
       List<String> spider = sharedRules();
-      spider.addFirst(Processors.rule(chance(CHEST, 0.6), COBWEB));
+      spider.add(0, Processors.rule(chance(CHEST, 0.6), COBWEB));
       spider.add(Processors.rule(always(TRACK_OPEN), CAVE_AIR));
       spider.add(Processors.rule(always(SPAWNERS.get(i)), Blocks.SPAWNER.defaultBlockState(), "{ \"type\": \"minecraft:append_static\", \"data\": " + spawnerData + " }"));
       for (BlockState open : List.of(CAVE_AIR, TRACK, SPAWNERS.get(0), SPAWNERS.get(1), SPAWNERS.get(2))) {

@@ -17,6 +17,30 @@ stonecutter parameters {
 	}
 
 	replacements {
+		string(current.parsed < "1.20.5") {
+			replace("type -> type.codec);", "type -> type.codec.codec());")
+			replace("StructureProcessorType<P>) () -> codec);", "StructureProcessorType<P>) () -> codec.codec());")
+			replace("JigsawStructure.CODEC.forGetter(", "((com.mojang.serialization.MapCodec.MapCodecCodec<JigsawStructure>) JigsawStructure.CODEC).codec().forGetter(")
+			replace("HolderSet.empty()", "HolderSet.direct()")
+			replace("ResourceKey<LootTable>", "net.minecraft.resources.ResourceLocation")
+			replace("block.getRegisteredName()", "block.unwrapKey().map(key -> key.location().toString()).orElse(\"[unregistered]\")")
+			replace("context.registryAccess().createSerializationContext(NbtOps.INSTANCE)", "net.minecraft.resources.RegistryOps.create(NbtOps.INSTANCE, context.registryAccess())")
+			replace(".STRUCTURE, null);", ".STRUCTURE, null, null);")
+			replace("WeightedEntry.Wrapper::data", "WeightedEntry.Wrapper::getData")
+			replace("WeightedEntry.Wrapper::weight", "WeightedEntry.Wrapper::getWeight")
+			replace(".apply(i, WeightedEntry.Wrapper::new));", ".apply(i, (data, weight) -> WeightedEntry.wrap(data, weight.asInt())));")
+			replace("entry.data().value().list()", "entry.getData().value().list()")
+			replace("pick from\")).data()", "pick from\")).getData()")
+			replace("import net.minecraft.world.level.chunk.status.ChunkStatus;", "import net.minecraft.world.level.chunk.ChunkStatus;")
+			replace("be.saveWithoutMetadata(registries)", "be.saveWithoutMetadata()")
+			replace("getBlockEntityNbtForSaving(BlockPos pos, HolderLookup.Provider registries)", "getBlockEntityNbtForSaving(BlockPos pos)")
+			replace("import net.neoforged.neoforge.common.MonsterRoomHooks;", "import net.neoforged.neoforge.common.DungeonHooks;")
+			replace("MonsterRoomHooks.class.getDeclaredField(\"monsterRoomMobs\")", "DungeonHooks.class.getDeclaredField(\"dungeonMobs\")")
+			replace("target.className()", "target.getClassName()")
+		}
+		regex(current.parsed < "1.20.5") {
+			replace("\\(\\) -> \\(\\) -> (\\w+)\\.CODEC\\)", "() -> () -> \$1.CODEC.codec())", "\\(\\) -> \\(\\) -> (\\w+)\\.CODEC\\.codec\\(\\)\\)", "() -> () -> \$1.CODEC)")
+		}
 		string(current.parsed < "1.21") {
 			replace("import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;", "import com.ewanhowell.structuremodernizer.world.LiquidSettings;")
 			replace("public ChunkStatus getPersistedStatus()", "public ChunkStatus getStatus()")

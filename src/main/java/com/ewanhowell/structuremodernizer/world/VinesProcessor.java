@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public class VinesProcessor extends ModProcessor {
   public static final MapCodec<VinesProcessor> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-    BuiltInRegistries.BLOCK.byNameCodec().validate(VinesProcessor::validateVine).fieldOf("vine").forGetter(p -> p.vine)
+    Compat.validate(BuiltInRegistries.BLOCK.byNameCodec(), VinesProcessor::validateVine).fieldOf("vine").forGetter(p -> p.vine)
   ).apply(i, VinesProcessor::new));
 
   private final Block vine;

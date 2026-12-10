@@ -33,7 +33,7 @@ public final class DesertWell {
     List<Capture> captures = new ArrayList<>();
     for (int i = 0; i < CHOICES; i++) captures.add(run(i));
 
-    Template well = Template.fromCapture(captures.getFirst(), gen.registries);
+    Template well = Template.fromCapture(captures.get(0), gen.registries);
     well.blockNbt.clear();
     for (Map.Entry<BlockPos, BlockState> e : well.blocks.entrySet()) {
       if (!e.getValue().is(Blocks.SUSPICIOUS_SAND)) continue;
@@ -54,7 +54,7 @@ public final class DesertWell {
         offsets.get(depth).add(offset);
       }
       if (sand == null) {
-        BlockPos pos = found.getFirst();
+        BlockPos pos = found.get(0);
         CompoundTag nbt = capture.blockEntityTag(pos, gen.registries);
         if (nbt == null || !Compat.string(nbt, "LootTable").equals("minecraft:archaeology/desert_well")) throw new IllegalStateException("suspicious sand without the desert well loot table: " + nbt);
         nbt.remove("LootTable");

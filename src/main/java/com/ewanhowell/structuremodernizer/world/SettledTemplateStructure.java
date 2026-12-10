@@ -80,14 +80,14 @@ public class SettledTemplateStructure extends Structure {
   }
 
   private record Placement(Heightmap.Types heightmap, Optional<HeightProvider> height, Optional<IntProvider> exposed, Optional<VerticalAnchor> buriedDownTo, VerticalAnchor floor, int cornersOnGround) {
-    public static final Codec<Placement> CODEC = RecordCodecBuilder.<Placement>create(i -> i.group(
+    public static final Codec<Placement> CODEC = Compat.validate(RecordCodecBuilder.<Placement>create(i -> i.group(
       Heightmap.Types.CODEC.fieldOf("heightmap").forGetter(Placement::heightmap),
       HeightProvider.CODEC.optionalFieldOf("height").forGetter(Placement::height),
       Compat.INT_PROVIDER_CODEC.optionalFieldOf("exposed").forGetter(Placement::exposed),
       VerticalAnchor.CODEC.optionalFieldOf("buried_down_to").forGetter(Placement::buriedDownTo),
       VerticalAnchor.CODEC.fieldOf("floor").forGetter(Placement::floor),
       Codec.intRange(1, 4).fieldOf("corners_on_ground").forGetter(Placement::cornersOnGround)
-    ).apply(i, Placement::new)).validate(Placement::validate);
+    ).apply(i, Placement::new)), Placement::validate);
 
     private DataResult<Placement> validate() {
       if ((height.isPresent() ? 1 : 0) + (buriedDownTo.isPresent() ? 1 : 0) + (exposed.isPresent() ? 1 : 0) > 1) return DataResult.error(() -> "only one of height, buried_down_to and exposed can be set");

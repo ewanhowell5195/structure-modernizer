@@ -19,13 +19,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 public class FillColumnProcessor extends ModProcessor {
-  public static final MapCodec<FillColumnProcessor> CODEC = RecordCodecBuilder.<FillColumnProcessor>mapCodec(i -> i.group(
+  public static final MapCodec<FillColumnProcessor> CODEC = Compat.validate(RecordCodecBuilder.<FillColumnProcessor>mapCodec(i -> i.group(
     RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("blocks").forGetter(p -> p.blocks),
     BlockState.CODEC.fieldOf("pillar").forGetter(p -> p.pillar),
     BlockState.CODEC.optionalFieldOf("cap").forGetter(p -> p.cap),
     Codec.BOOL.optionalFieldOf("start_below", false).forGetter(p -> p.startBelow),
     RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("replaceable").forGetter(p -> p.replaceable)
-  ).apply(i, FillColumnProcessor::new)).validate(p -> p.cap.isPresent() && !p.startBelow ? DataResult.error(() -> "cap needs start_below") : DataResult.success(p));
+  ).apply(i, FillColumnProcessor::new)), p -> p.cap.isPresent() && !p.startBelow ? DataResult.error(() -> "cap needs start_below") : DataResult.success(p));
 
   private final HolderSet<Block> blocks;
   private final BlockState pillar;

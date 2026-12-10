@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
 public record Floor(List<Block> onto, Direction direction, Optional<VerticalAnchor> stopAt) {
-  private static final Codec<Direction> VERTICAL = Direction.CODEC.validate(direction -> direction.getAxis() == Direction.Axis.Y ? DataResult.success(direction) : DataResult.error(() -> "expected up or down, got " + direction));
+  private static final Codec<Direction> VERTICAL = Compat.validate(Direction.CODEC, direction -> direction.getAxis() == Direction.Axis.Y ? DataResult.success(direction) : DataResult.error(() -> "expected up or down, got " + direction));
 
   public static final Codec<Floor> CODEC = RecordCodecBuilder.create(i -> i.group(
     BuiltInRegistries.BLOCK.byNameCodec().listOf().optionalFieldOf("onto", List.of()).forGetter(Floor::onto),

@@ -7,7 +7,7 @@ plugins {
 
 mod {
 	resourceProperties.put("neoforge", sc.properties.getOrNull("mod.neoforge_min") ?: sc.properties["deps.neoforge"])
-	resourceProperties.put("fml", if (sc.current.parsed >= "1.21") "4" else "3")
+	resourceProperties.put("fml", if (sc.current.parsed >= "1.21") "4" else if (sc.current.parsed >= "1.20.5") "3" else "2")
 }
 
 neoForge {
@@ -38,6 +38,11 @@ neoForge {
 			sourceSet(sourceSets.main.get())
 		}
 	}
+}
+
+if (sc.current.parsed < "1.20.5") tasks.processResources {
+	inputs.property("modsToml", "mods.toml")
+	rename("neoforge\\.mods\\.toml", "mods.toml")
 }
 
 tasks.named("createMinecraftArtifacts") {

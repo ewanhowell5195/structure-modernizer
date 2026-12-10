@@ -103,7 +103,7 @@ public class DepthFirstJigsawStructure extends Structure {
     int startY = Compat.sample(startHeight, random, context.chunkGenerator(), context.heightAccessor());
     BlockPos startPos = chunkOffset.at(chunkPos, startY - floorDepth);
     PoolElementStructurePiece start = add(layout, startElement, startPos, rotateStart ? Rotation.getRandom(random) : Rotation.NONE);
-    BoundingBox startBox = layout.boxes.getFirst();
+    BoundingBox startBox = layout.boxes.get(0);
     expand(layout, start, 0, startBox.minX(), startBox.minZ());
 
     BoundingBox bounds = BoundingBox.encapsulatingBoxes(layout.boxes).orElseThrow();

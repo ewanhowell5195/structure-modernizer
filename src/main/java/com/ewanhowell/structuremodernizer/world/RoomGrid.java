@@ -133,33 +133,32 @@ public class RoomGrid {
   }
 
   private void apply(RoomGridSettings.Step step) {
-    switch (step) {
-      case RoomGridSettings.Fill fill -> {
-        for (BlockPos cell : fill.box().positions()) set(cell.getX(), cell.getY(), cell.getZ(), fill.cell());
+    if (step instanceof RoomGridSettings.Fill fill) {
+      for (BlockPos cell : fill.box().positions()) set(cell.getX(), cell.getY(), cell.getZ(), fill.cell());
+    } else if (step instanceof RoomGridSettings.CorridorWalk walk) {
+      walk(walk.start().getX(), walk.start().getY(), walk.start().getZ(), walk.direction(), walk.walk().depth(), walk.walk());
+    } else if (step instanceof RoomGridSettings.FillEnclosed enclosed) {
+      while (fillEnclosed(enclosed)) {}
+    } else if (step instanceof RoomGridSettings.CopyLayerBelow copy) {
+      for (int z = 0; z < grid.size().getZ(); z++) {
+        for (int x = 0; x < grid.size().getX(); x++) set(x, copy.layer(), z, type(x, copy.layer() - 1, z));
       }
-      case RoomGridSettings.CorridorWalk walk -> walk(walk.start().getX(), walk.start().getY(), walk.start().getZ(), walk.direction(), walk.walk().depth(), walk.walk());
-      case RoomGridSettings.FillEnclosed enclosed -> {
-        while (fillEnclosed(enclosed)) {}
-      }
-      case RoomGridSettings.CopyLayerBelow copy -> {
-        for (int z = 0; z < grid.size().getZ(); z++) {
-          for (int x = 0; x < grid.size().getX(); x++) set(x, copy.layer(), z, type(x, copy.layer() - 1, z));
+    } else if (step instanceof RoomGridSettings.ClipToLayerBelow clip) {
+      for (int z = 0; z < grid.size().getZ(); z++) {
+        for (int x = 0; x < grid.size().getX(); x++) {
+          if (!type(x, clip.layer() - 1, z).building()) set(x, clip.layer(), z, CellType.BLOCKED);
         }
       }
-      case RoomGridSettings.ClipToLayerBelow clip -> {
-        for (int z = 0; z < grid.size().getZ(); z++) {
-          for (int x = 0; x < grid.size().getX(); x++) {
-            if (!type(x, clip.layer() - 1, z).building()) set(x, clip.layer(), z, CellType.BLOCKED);
-          }
-        }
-      }
-      case RoomGridSettings.Stairwell stairwell -> stairwell(stairwell);
-      case RoomGridSettings.FixedRoom fixed -> {
-        List<BlockPos> anchors = fixed.position().positions();
-        BlockPos anchor = anchors.get(random.nextInt(anchors.size()));
-        claim(new Room(anchor, fixed.size(), anchor, null, fixed.variants()));
-      }
-      case RoomGridSettings.Rooms rooms -> rooms(rooms);
+    } else if (step instanceof RoomGridSettings.Stairwell stairwell) {
+      stairwell(stairwell);
+    } else if (step instanceof RoomGridSettings.FixedRoom fixed) {
+      List<BlockPos> anchors = fixed.position().positions();
+      BlockPos anchor = anchors.get(random.nextInt(anchors.size()));
+      claim(new Room(anchor, fixed.size(), anchor, null, fixed.variants()));
+    } else if (step instanceof RoomGridSettings.Rooms rooms) {
+      rooms(rooms);
+    } else {
+      throw new IllegalStateException("no room grid step handler for " + step);
     }
   }
 

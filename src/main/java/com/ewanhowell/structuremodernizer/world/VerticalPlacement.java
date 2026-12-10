@@ -24,12 +24,12 @@ public record VerticalPlacement(Type type, int offset, Optional<VerticalAnchor> 
   //?} else
   /*public static final Codec<VerticalAnchor> ANCHOR = Codec.either(Codec.INT, VerticalAnchor.CODEC).xmap(either -> either.map(VerticalAnchor::absolute, anchor -> anchor), anchor -> anchor instanceof VerticalAnchor.Absolute absolute ? Either.left(absolute.y()) : Either.right(anchor));*/
 
-  public static final Codec<VerticalPlacement> CODEC = RecordCodecBuilder.<VerticalPlacement>create(i -> i.group(
+  public static final Codec<VerticalPlacement> CODEC = Compat.validate(RecordCodecBuilder.<VerticalPlacement>create(i -> i.group(
     Type.CODEC.fieldOf("type").forGetter(VerticalPlacement::type),
     Codec.INT.optionalFieldOf("offset", 0).forGetter(VerticalPlacement::offset),
     ANCHOR.optionalFieldOf("min").forGetter(VerticalPlacement::min),
     ANCHOR.optionalFieldOf("max").forGetter(VerticalPlacement::max)
-  ).apply(i, VerticalPlacement::new)).validate(VerticalPlacement::validate);
+  ).apply(i, VerticalPlacement::new)), VerticalPlacement::validate);
 
   private DataResult<VerticalPlacement> validate() {
     if (type == Type.INSIDE_HEIGHTS && (min.isEmpty() || max.isEmpty())) return DataResult.error(() -> "inside_heights needs min and max");

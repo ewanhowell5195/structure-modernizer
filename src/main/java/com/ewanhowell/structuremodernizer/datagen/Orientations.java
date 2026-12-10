@@ -17,7 +17,7 @@ public record Orientations(Template template, List<Entry> entries) {
   }
 
   public static Orientations of(List<Template> byDirectionIndex, UnaryOperator<Template> normalise) {
-    Template template = byDirectionIndex.getFirst();
+    Template template = byDirectionIndex.get(0);
     List<Entry> entries = new ArrayList<>();
     for (int i = 0; i < byDirectionIndex.size(); i++) entries.add(find(template, normalise.apply(byDirectionIndex.get(i)), i, normalise));
     return new Orientations(template, entries);

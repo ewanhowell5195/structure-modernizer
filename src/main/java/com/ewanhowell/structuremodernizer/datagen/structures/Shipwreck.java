@@ -78,7 +78,7 @@ public final class Shipwreck {
       ResourceKey<LootTable> loot = MARKERS_TO_LOOT.get(marker);
       CompoundTag chest = blockNbt.get(pos(block).below());
       if (loot == null || chest == null || !Compat.string(chest, "id").equals("minecraft:chest")) throw new IllegalStateException("unexpected shipwreck data marker " + marker + " at " + pos(block));
-      chest.putString("LootTable", loot.identifier().toString());
+      chest.putString("LootTable", Compat.lootTable(loot));
       chests++;
     }
     if (chests == 0) throw new IllegalStateException("shipwreck template without loot chests");

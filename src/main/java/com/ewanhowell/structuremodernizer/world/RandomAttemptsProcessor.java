@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -26,14 +27,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 public class RandomAttemptsProcessor extends ModProcessor {
-  public static final MapCodec<RandomAttemptsProcessor> CODEC = RecordCodecBuilder.<RandomAttemptsProcessor>mapCodec(i -> i.group(
+  public static final MapCodec<RandomAttemptsProcessor> CODEC = Compat.validate(RecordCodecBuilder.<RandomAttemptsProcessor>mapCodec(i -> i.group(
     RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("blocks").forGetter(p -> p.blocks),
     ExtraCodecs.NON_NEGATIVE_INT.fieldOf("count").forGetter(p -> p.count),
     ExtraCodecs.POSITIVE_INT.fieldOf("tries").forGetter(p -> p.tries),
     Codec.intRange(0, 4).fieldOf("solid_neighbors").forGetter(p -> p.solidNeighbors),
     Codec.BOOL.optionalFieldOf("face_away", false).forGetter(p -> p.faceAway),
     BlockState.CODEC.fieldOf("otherwise").forGetter(p -> p.otherwise)
-  ).apply(i, RandomAttemptsProcessor::new)).validate(RandomAttemptsProcessor::validate);
+  ).apply(i, RandomAttemptsProcessor::new)), RandomAttemptsProcessor::validate);
 
   private final HolderSet<Block> blocks;
   private final int count;

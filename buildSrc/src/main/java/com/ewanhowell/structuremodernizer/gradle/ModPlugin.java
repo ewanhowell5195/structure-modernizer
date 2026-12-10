@@ -34,7 +34,7 @@ public class ModPlugin implements Plugin<Project> {
     StructuredPropertiesExtension props = sc.getProperties();
     String minecraft = sc.getCurrent().getVersion();
     String loader = sc.getCurrent().getProject().substring(minecraft.length() + 1);
-    int java = Versions.compare(minecraft, "26") >= 0 ? 25 : 21;
+    int java = Versions.compare(minecraft, "26") >= 0 ? 25 : Versions.compare(minecraft, "1.20.5") >= 0 ? 21 : 17;
     Directory layers = project.getRootProject().getLayout().getProjectDirectory().dir("src/generated");
     TaskContainer tasks = project.getTasks();
 
@@ -63,7 +63,7 @@ public class ModPlugin implements Plugin<Project> {
     main.getResources().srcDir("src/" + loader + "/resources");
     main.getResources().srcDir(assemble);
 
-    project.getExtensions().getByType(JavaPluginExtension.class).getToolchain().getLanguageVersion().set(JavaLanguageVersion.of(java));
+    project.getExtensions().getByType(JavaPluginExtension.class).getToolchain().getLanguageVersion().set(JavaLanguageVersion.of(Math.max(java, 21)));
     tasks.withType(JavaCompile.class).configureEach(task -> {
       task.getOptions().setEncoding("UTF-8");
       task.getOptions().getRelease().set(java);

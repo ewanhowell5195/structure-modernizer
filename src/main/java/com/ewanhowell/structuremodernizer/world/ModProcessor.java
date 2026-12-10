@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
@@ -72,7 +73,7 @@ public abstract class ModProcessor implements StructureProcessor {
       String path = pathIn(entry.getValue().list(), entry.getKey().identifier() + "#", true);
       if (path != null) return path;
     }
-    return StructureProcessorType.SINGLE_CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE, level.registryAccess()), this).getOrThrow(error -> new IllegalStateException("cannot encode " + this + ": " + error)).toString();
+    return Compat.orThrow(StructureProcessorType.SINGLE_CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE, level.registryAccess()), this), error -> new IllegalStateException("cannot encode " + this + ": " + error)).toString();
   }
 
   private String pathIn(List<StructureProcessor> processors, String prefix, boolean nested) {

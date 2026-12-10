@@ -64,14 +64,14 @@ public class LimitedJigsawStructure extends Structure {
   public static final ThreadLocal<Expansion> EXPANSION = new ThreadLocal<>();
 
   public record Expansion(boolean uniformRandomOrder, int attemptsPerExit, boolean misfitContinuesDownPool, int maxExitDistance, boolean fallbackBeyondExitDistance, boolean shuffledFallback) {
-    public static final MapCodec<Expansion> CODEC = RecordCodecBuilder.<Expansion>mapCodec(i -> i.group(
+    public static final MapCodec<Expansion> CODEC = Compat.validate(RecordCodecBuilder.<Expansion>mapCodec(i -> i.group(
       Codec.BOOL.optionalFieldOf("uniform_random_expansion_order", false).forGetter(Expansion::uniformRandomOrder),
       Codec.intRange(0, 150).optionalFieldOf("attempts_per_exit", 0).forGetter(Expansion::attemptsPerExit),
       Codec.BOOL.optionalFieldOf("misfit_continues_down_pool", false).forGetter(Expansion::misfitContinuesDownPool),
       Codec.intRange(0, 256).optionalFieldOf("max_exit_distance", 0).forGetter(Expansion::maxExitDistance),
       Codec.BOOL.optionalFieldOf("fallback_beyond_exit_distance", false).forGetter(Expansion::fallbackBeyondExitDistance),
       Codec.BOOL.optionalFieldOf("shuffled_fallback", false).forGetter(Expansion::shuffledFallback)
-    ).apply(i, Expansion::new)).validate(Expansion::validate);
+    ).apply(i, Expansion::new)), Expansion::validate);
 
     private DataResult<Expansion> validate() {
       if (shuffledFallback && !misfitContinuesDownPool) return DataResult.error(() -> "shuffled_fallback needs misfit_continues_down_pool");

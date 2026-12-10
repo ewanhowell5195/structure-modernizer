@@ -137,22 +137,20 @@ public final class Pieces {
   }
 
   private static JsonElement json(Object value) {
-    return switch (value) {
-      case String string -> new JsonPrimitive(string);
-      case Number number -> new JsonPrimitive(number);
-      case Boolean bool -> new JsonPrimitive(bool);
-      case List<?> list -> {
-        JsonArray array = new JsonArray();
-        for (Object item : list) array.add(json(item));
-        yield array;
-      }
-      case Map<?, ?> map -> {
-        JsonObject object = new JsonObject();
-        map.forEach((key, item) -> object.add((String) key, json(item)));
-        yield object;
-      }
-      default -> throw new IllegalArgumentException("no json form for " + value);
-    };
+    if (value instanceof String string) return new JsonPrimitive(string);
+    if (value instanceof Number number) return new JsonPrimitive(number);
+    if (value instanceof Boolean bool) return new JsonPrimitive(bool);
+    if (value instanceof List<?> list) {
+      JsonArray array = new JsonArray();
+      for (Object item : list) array.add(json(item));
+      return array;
+    }
+    if (value instanceof Map<?, ?> map) {
+      JsonObject object = new JsonObject();
+      map.forEach((key, item) -> object.add((String) key, json(item)));
+      return object;
+    }
+    throw new IllegalArgumentException("no json form for " + value);
   }
 
   public static String list(String... elements) {

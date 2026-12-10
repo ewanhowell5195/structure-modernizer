@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -173,7 +174,7 @@ public class RequireProcessor extends ModProcessor {
   }
 
   public record Not(Test test) implements Test {
-    public static final MapCodec<Not> CODEC = Codec.lazyInitialized(() -> Test.CODEC).fieldOf("test").xmap(Not::new, Not::test);
+    public static final MapCodec<Not> CODEC = Compat.lazy(() -> Test.CODEC).fieldOf("test").xmap(Not::new, Not::test);
 
     @Override
     public TestType type() {

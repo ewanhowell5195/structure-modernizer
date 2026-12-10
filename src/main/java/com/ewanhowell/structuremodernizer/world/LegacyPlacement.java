@@ -27,7 +27,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 public record LegacyPlacement(Optional<List<Orientation>> orientations, Column chunkOffset, Optional<Column> pivot, int originY, Heightmap.Types biomeCheckHeightmap, Height height, IntProvider lowerBy, Optional<Footprint> aboveSeaLevel, Optional<HolderSet<Block>> postProcess) {
   public static final Codec<LegacyPlacement> CODEC = RecordCodecBuilder.create(i -> i.group(
-    Orientation.CODEC.listOf(1, Integer.MAX_VALUE).optionalFieldOf("orientations").forGetter(LegacyPlacement::orientations),
+    Compat.listOf(Orientation.CODEC, 1, Integer.MAX_VALUE).optionalFieldOf("orientations").forGetter(LegacyPlacement::orientations),
     Column.CODEC.optionalFieldOf("chunk_offset", Column.ZERO).forGetter(LegacyPlacement::chunkOffset),
     Column.CODEC.optionalFieldOf("pivot").forGetter(LegacyPlacement::pivot),
     Codec.INT.fieldOf("origin_y").forGetter(LegacyPlacement::originY),
