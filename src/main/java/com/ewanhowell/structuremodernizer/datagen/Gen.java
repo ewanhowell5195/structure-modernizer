@@ -47,7 +47,10 @@ public class Gen {
 
   public CompoundTag vanillaNbt(String id) {
     Identifier identifier = Identifier.parse(id);
+    //? if >=1.21 {
     String resource = "/data/" + identifier.getNamespace() + "/structure/" + identifier.getPath() + ".nbt";
+    //?} else
+    /*String resource = "/data/" + identifier.getNamespace() + "/structures/" + identifier.getPath() + ".nbt";*/
     try (InputStream in = MinecraftServer.class.getResourceAsStream(resource)) {
       if (in == null) throw new IllegalStateException("missing vanilla template " + resource);
       return NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());

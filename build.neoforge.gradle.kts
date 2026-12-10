@@ -7,6 +7,7 @@ plugins {
 
 mod {
 	resourceProperties.put("neoforge", sc.properties.getOrNull("mod.neoforge_min") ?: sc.properties["deps.neoforge"])
+	resourceProperties.put("fml", if (sc.current.parsed >= "1.21") "4" else "3")
 }
 
 neoForge {

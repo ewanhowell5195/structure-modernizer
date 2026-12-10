@@ -122,8 +122,8 @@ public class DepthFirstJigsawStructure extends Structure {
   }
 
   private PoolElementStructurePiece add(Layout layout, StructurePoolElement element, BlockPos position, Rotation rotation) {
-    BoundingBox box = element.getBoundingBox(layout.templates, position, rotation);
-    PoolElementStructurePiece piece = new PoolElementStructurePiece(layout.templates, element, position, element.getGroundLevelDelta(), rotation, box, liquidSettings);
+    PoolElementStructurePiece piece = JigsawPieces.piece(layout.templates, element, position, rotation, liquidSettings);
+    BoundingBox box = piece.getBoundingBox();
     layout.pieces.add(piece);
     layout.boxes.add(collisionBox(box));
     return piece;

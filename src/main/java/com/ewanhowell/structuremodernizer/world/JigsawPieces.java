@@ -2,6 +2,7 @@ package com.ewanhowell.structuremodernizer.world;
 
 import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.mixin.JigsawPlacementInvoker;
+import com.ewanhowell.structuremodernizer.mixin.JigsawStructureAccessor;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -40,7 +41,24 @@ public final class JigsawPieces {
 
   public static void addPieces(Structure.GenerationContext context, int maxDepth, boolean expansionHack, PoolElementStructurePiece start, List<PoolElementStructurePiece> pieces, AABB reach, PoolAliasLookup aliases, LiquidSettings liquidSettings) {
     VoxelShape free = Shapes.join(Shapes.create(reach), Shapes.create(AABB.of(start.getBoundingBox())), BooleanOp.ONLY_FIRST);
+    //? if >=1.21 {
     JigsawPlacementInvoker.invokeAddPieces(context.randomState(), maxDepth, expansionHack, context.chunkGenerator(), context.structureTemplateManager(), context.heightAccessor(), context.random(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), start, pieces, free, aliases, liquidSettings);
+    //?} else
+    /*JigsawPlacementInvoker.invokeAddPieces(context.randomState(), maxDepth, expansionHack, context.chunkGenerator(), context.structureTemplateManager(), context.heightAccessor(), context.random(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), start, pieces, free, aliases);*/
+  }
+
+  public static LiquidSettings liquidSettings(JigsawStructureAccessor jigsaw) {
+    //? if >=1.21 {
+    return jigsaw.getLiquidSettings();
+    //?} else
+    /*return LiquidSettings.APPLY_WATERLOGGING;*/
+  }
+
+  public static PoolElementStructurePiece piece(StructureTemplateManager templates, StructurePoolElement element, BlockPos position, Rotation rotation, LiquidSettings liquidSettings) {
+    //? if >=1.21 {
+    return new PoolElementStructurePiece(templates, element, position, element.getGroundLevelDelta(), rotation, element.getBoundingBox(templates, position, rotation), liquidSettings);
+    //?} else
+    /*return new PoolElementStructurePiece(templates, element, position, element.getGroundLevelDelta(), rotation, element.getBoundingBox(templates, position, rotation));*/
   }
 
   public static BoundingBox rotatedBox(BoundingBox local, BlockPos origin, Rotation rotation) {

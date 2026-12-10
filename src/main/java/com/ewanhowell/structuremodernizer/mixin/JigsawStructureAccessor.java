@@ -5,18 +5,22 @@ import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
+//? if >=1.21
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasBinding;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+//? if >=1.21
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(JigsawStructure.class)
 public interface JigsawStructureAccessor {
+  //? if >=1.21 {
   @Accessor("liquidSettings")
   LiquidSettings getLiquidSettings();
+  //?}
 
   @Accessor("startJigsawName")
   Optional<Identifier> getStartJigsawName();
@@ -24,8 +28,10 @@ public interface JigsawStructureAccessor {
   @Accessor("startHeight")
   HeightProvider getStartHeight();
 
+  //? if >=1.21 {
   @Accessor("dimensionPadding")
   DimensionPadding getDimensionPadding();
+  //?}
 
   @Accessor("maxDepth")
   int getMaxDepth();

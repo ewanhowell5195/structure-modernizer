@@ -13,9 +13,25 @@ stonecutter parameters {
 
 	files {
 		disable(current.parsed >= "26.3", "**/StructureTemplateMixin.java", "**/AttachEntitiesProcessor.java", "**/OffsetPlacement.java", "**/OverlayFeature.java", "**/RandomlySelectedPlacement.java", "**/world/TemplateFeature.java", "**/DesertWell.java")
+		disable(current.parsed >= "1.21", "**/world/LiquidSettings.java")
 	}
 
 	replacements {
+		string(current.parsed < "1.21") {
+			replace("import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;", "import com.ewanhowell.structuremodernizer.world.LiquidSettings;")
+			replace("public ChunkStatus getPersistedStatus()", "public ChunkStatus getStatus()")
+			replace(".setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING)", ".setKeepLiquids(false)")
+			replace(".setLiquidSettings(config.liquidSettings())", ".setKeepLiquids(config.liquidSettings() == LiquidSettings.APPLY_WATERLOGGING)")
+			replace("overrideLiquidSettingsCodec(),", "LiquidSettings.CODEC.optionalFieldOf(\"override_liquid_settings\").forGetter(e -> Optional.empty()),")
+			replace("super(template, processors, projection, overrideLiquidSettings);", "super(template, processors, projection);")
+			replace("new FileToIdConverter(\"structure\", \".nbt\")", "new FileToIdConverter(\"structures\", \".nbt\")")
+			replace("List.of(\"worldgen\", \"structure\")", "List.of(\"worldgen\", \"structures\")")
+			replace("\"structure/\" + templates", "\"structures/\" + templates")
+		}
+		regex(current.parsed < "1.21") {
+			replace("\\b(?:Identifier|ResourceLocation)\\.(?:withDefaultNamespace|fromNamespaceAndPath|parse)\\(", "new ResourceLocation(", "\\bnew ResourceLocation\\(", "Identifier.parse(")
+			replace("\\b(?:Identifier|ResourceLocation)::(?:withDefaultNamespace|parse)\\b", "ResourceLocation::new", "\\bResourceLocation::new\\b", "Identifier::parse")
+		}
 		string(current.parsed < "1.21.2") {
 			replace("registryAccess().lookupOrThrow(", "registryAccess().registryOrThrow(")
 			replace("EntitySpawnReason", "MobSpawnType")

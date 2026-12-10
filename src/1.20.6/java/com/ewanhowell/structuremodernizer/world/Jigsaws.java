@@ -26,7 +26,10 @@ public final class Jigsaws {
   }
 
   public static ResourceKey<StructureTemplatePool> pool(StructureTemplate.StructureBlockInfo jigsaw) {
+    //? if >=1.21 {
     return Pools.parseKey(nbt(jigsaw).getString("pool"));
+    //?} else
+    /*return Pools.createKey(nbt(jigsaw).getString("pool"));*/
   }
 
   public static int selectionPriority(StructureTemplate.StructureBlockInfo jigsaw) {

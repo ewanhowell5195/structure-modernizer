@@ -16,5 +16,8 @@ public interface SinglePoolElementAccessor {
   StructureTemplate invokeGetTemplate(StructureTemplateManager templates);
 
   @Invoker("getSettings")
+  //? if >=1.21 {
   StructurePlaceSettings invokeGetSettings(Rotation rotation, BoundingBox chunkBB, LiquidSettings liquidSettings, boolean keepJigsaws);
+  //?} else
+  /*StructurePlaceSettings invokeGetSettings(Rotation rotation, BoundingBox chunkBB, boolean keepJigsaws);*/
 }

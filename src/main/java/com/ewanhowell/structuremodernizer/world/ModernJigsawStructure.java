@@ -98,12 +98,12 @@ public class ModernJigsawStructure extends Structure {
     LegacyPlacement.Height height = legacy.height();
     if (height.sampling() != LegacyPlacement.Sampling.COLUMN) {
       BlockPos start = position.above(64 - legacy.originY());
-      LegacyTemplatePiece startPiece = new LegacyTemplatePiece(templates, element, start, rotation, mirror, settings.getLiquidSettings(), legacy);
+      LegacyTemplatePiece startPiece = new LegacyTemplatePiece(templates, element, start, rotation, mirror, JigsawPieces.liquidSettings(settings), legacy);
       builder.addPiece(startPiece);
-      if (scatter.isPresent()) for (Scatter.Placement placement : scatter.get().place(templates, random, element, startPiece.getBoundingBox())) builder.addPiece(new LegacyTemplatePiece(templates, placement.element(), placement.position(), placement.rotation(), placement.mirror(), settings.getLiquidSettings(), legacy));
+      if (scatter.isPresent()) for (Scatter.Placement placement : scatter.get().place(templates, random, element, startPiece.getBoundingBox())) builder.addPiece(new LegacyTemplatePiece(templates, placement.element(), placement.position(), placement.rotation(), placement.mirror(), JigsawPieces.liquidSettings(settings), legacy));
       if (mirror != Mirror.NONE) return;
       List<PoolElementStructurePiece> pieces = expand(context, element, start, rotation);
-      for (PoolElementStructurePiece piece : pieces.subList(1, pieces.size())) if (!isConnector(templates, piece.getElement())) builder.addPiece(new LegacyTemplatePiece(templates, piece.getElement(), piece.getPosition(), piece.getRotation(), Mirror.NONE, settings.getLiquidSettings(), legacy));
+      for (PoolElementStructurePiece piece : pieces.subList(1, pieces.size())) if (!isConnector(templates, piece.getElement())) builder.addPiece(new LegacyTemplatePiece(templates, piece.getElement(), piece.getPosition(), piece.getRotation(), Mirror.NONE, JigsawPieces.liquidSettings(settings), legacy));
       return;
     }
     BlockPos column = position.offset(StructureTemplate.transform(height.column().pos(), Mirror.NONE, rotation, BlockPos.ZERO));
@@ -124,7 +124,7 @@ public class ModernJigsawStructure extends Structure {
   private List<PoolElementStructurePiece> expand(Structure.GenerationContext context, StructurePoolElement element, BlockPos start, Rotation rotation) {
     StructureTemplateManager templates = context.structureTemplateManager();
     LevelHeightAccessor heightAccessor = context.heightAccessor();
-    PoolElementStructurePiece centerPiece = new PoolElementStructurePiece(templates, element, start, element.getGroundLevelDelta(), rotation, element.getBoundingBox(templates, start, rotation), settings.getLiquidSettings());
+    PoolElementStructurePiece centerPiece = JigsawPieces.piece(templates, element, start, rotation, JigsawPieces.liquidSettings(settings));
     List<PoolElementStructurePiece> pieces = new ArrayList<>();
     pieces.add(centerPiece);
     if (settings.getMaxDepth() <= 0) return pieces;
@@ -140,7 +140,7 @@ public class ModernJigsawStructure extends Structure {
     int vertical = horizontal;
     *///?}
     PoolAliasLookup aliases = PoolAliasLookup.create(settings.getPoolAliases(), start, context.seed());
-    JigsawPieces.addPieces(context, settings.getMaxDepth(), settings.getUseExpansionHack(), centerPiece, pieces, JigsawPieces.reach(heightAccessor, centerX, centerY, centerZ, horizontal, vertical), aliases, settings.getLiquidSettings());
+    JigsawPieces.addPieces(context, settings.getMaxDepth(), settings.getUseExpansionHack(), centerPiece, pieces, JigsawPieces.reach(heightAccessor, centerX, centerY, centerZ, horizontal, vertical), aliases, JigsawPieces.liquidSettings(settings));
     return pieces;
   }
 

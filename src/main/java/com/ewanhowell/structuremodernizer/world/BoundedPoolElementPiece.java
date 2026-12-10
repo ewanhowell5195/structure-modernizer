@@ -11,7 +11,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public class BoundedPoolElementPiece extends PoolElementStructurePiece {
   public BoundedPoolElementPiece(StructureTemplateManager templates, PoolElementStructurePiece piece, BoundingBox bounds, LiquidSettings liquidSettings) {
+    //? if >=1.21 {
     super(templates, piece.getElement(), piece.getPosition(), piece.getGroundLevelDelta(), piece.getRotation(), bounds, liquidSettings);
+    //?} else
+    /*super(templates, piece.getElement(), piece.getPosition(), piece.getGroundLevelDelta(), piece.getRotation(), bounds);*/
     piece.getJunctions().forEach(this::addJunction);
   }
 

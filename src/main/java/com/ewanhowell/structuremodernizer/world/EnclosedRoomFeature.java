@@ -74,6 +74,12 @@ public record EnclosedRoomFeature(Holder<StructureTemplatePool> rooms, int minOp
       if (wall && pos.getY() == box.minY() + 1 && level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above())) openings++;
     }
     if (openings < minOpenings || openings > maxOpenings) return false;
+    //? if >=1.21 {
     return room.place(templates, level, level.getLevel().structureManager(), chunkGenerator, corner, corner, Rotation.NONE, box, random, LiquidSettings.IGNORE_WATERLOGGING, false);
+    //?} else {
+    /*if (!(room instanceof net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement single)) return room.place(templates, level, level.getLevel().structureManager(), chunkGenerator, corner, corner, Rotation.NONE, box, random, false);
+    var accessor = TemplatePiece.accessor(single);
+    return accessor.invokeGetTemplate(templates).placeInWorld(level, corner, corner, accessor.invokeGetSettings(Rotation.NONE, box, false).setKeepLiquids(false), random, 18);
+    *///?}
   }
 }

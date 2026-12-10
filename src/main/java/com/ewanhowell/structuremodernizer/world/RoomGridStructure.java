@@ -68,7 +68,7 @@ public class RoomGridStructure extends Structure {
     List<StructurePiece> pieces = shell.getPiecesBuilder().build().pieces();
     pieces.forEach(builder::addPiece);
     if (!(pieces.get(0) instanceof PoolElementStructurePiece start)) throw new IllegalStateException("the room grid needs a start piece from a template pool, got " + pieces.get(0));
-    place(builder, context, start.getPosition(), start.getRotation(), ((JigsawStructureAccessor) (Object) jigsaw).getLiquidSettings());
+    place(builder, context, start.getPosition(), start.getRotation(), JigsawPieces.liquidSettings((JigsawStructureAccessor) (Object) jigsaw));
   }
 
   private void place(StructurePiecesBuilder builder, Structure.GenerationContext context, BlockPos origin, Rotation rotation, LiquidSettings liquidSettings) {

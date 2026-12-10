@@ -96,7 +96,10 @@ public class LegacyTemplatePiece extends TemplatePiece {
       }
       SinglePoolElementAccessor accessor = accessor(single);
       PlacedBlocks placed = new PlacedBlocks();
+      //? if >=1.21 {
       StructurePlaceSettings settings = accessor.invokeGetSettings(rotation, chunkBB, liquidSettings, false).setMirror(mirror).addProcessor(placed);
+      //?} else
+      /*StructurePlaceSettings settings = accessor.invokeGetSettings(rotation, chunkBB, false).setKeepLiquids(liquidSettings == LiquidSettings.APPLY_WATERLOGGING).setMirror(mirror).addProcessor(placed);*/
       accessor.invokeGetTemplate(templates).placeInWorld(level, position, referencePos, settings, random, 18);
       for (StructureTemplate.StructureBlockInfo info : placed.blocks) {
         BlockPos pos = info.pos();

@@ -27,7 +27,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
 import net.minecraft.world.level.levelgen.structure.pools.EmptyPoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
@@ -104,7 +104,7 @@ public class BranchingJigsawStructure extends FootprintStructure {
 
   private record Assembly(StructureTemplateManager templates, HolderGetter<StructureTemplatePool> pools, RandomSource random, int maxDepth, Map<Object, Integer> picks) {
     private PoolElementStructurePiece piece(StructurePoolElement element, BlockPos position, Rotation rotation) {
-      return new PoolElementStructurePiece(templates, element, position, element.getGroundLevelDelta(), rotation, element.getBoundingBox(templates, position, rotation), JigsawStructure.DEFAULT_LIQUID_SETTINGS);
+      return JigsawPieces.piece(templates, element, position, rotation, LiquidSettings.APPLY_WATERLOGGING);
     }
 
     private boolean grow(PoolElementStructurePiece source, Branch branch, int depth) {

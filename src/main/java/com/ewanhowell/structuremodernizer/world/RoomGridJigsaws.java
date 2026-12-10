@@ -34,7 +34,10 @@ public record RoomGridJigsaws(Structure.GenerationContext context, RoomGridSetti
     if (Jigsaws.of(template, BlockPos.ZERO, Rotation.NONE).isEmpty()) return children;
     Mirrored source = new Mirrored(template, mirror);
     BoundingBox box = source.getBoundingBox(templates, position, rotation);
+    //? if >=1.21 {
     PoolElementStructurePiece center = new PoolElementStructurePiece(templates, source, position, 0, rotation, box, liquidSettings);
+    //?} else
+    /*PoolElementStructurePiece center = new PoolElementStructurePiece(templates, source, position, 0, rotation, box);*/
     JigsawPieces.addPieces(context, settings.size(), false, center, children, AABB.of(box.inflatedBy(settings.maxDistance())), PoolAliasLookup.EMPTY, liquidSettings);
     return children;
   }
@@ -68,7 +71,10 @@ public record RoomGridJigsaws(Structure.GenerationContext context, RoomGridSetti
     }
 
     @Override
+    //? if >=1.21 {
     public boolean place(StructureTemplateManager templates, WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, BlockPos position, BlockPos referencePos, Rotation rotation, BoundingBox chunkBB, RandomSource random, LiquidSettings liquidSettings, boolean keepJigsaws) {
+    //?} else
+    /*public boolean place(StructureTemplateManager templates, WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, BlockPos position, BlockPos referencePos, Rotation rotation, BoundingBox chunkBB, RandomSource random, boolean keepJigsaws) {*/
       throw new UnsupportedOperationException("only used to lay out jigsaw children");
     }
 

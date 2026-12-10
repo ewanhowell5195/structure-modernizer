@@ -34,7 +34,19 @@ public abstract class AssembleDataTask extends DefaultTask {
     Map<String, File> files = DataLayers.effective(root, layers);
     File output = getOutput().get().getAsFile();
     DataLayers.deleteTree(output);
-    files.forEach((path, file) -> DataLayers.copy(file, new File(output, path)));
+    boolean plural = Versions.compare(version, "1.21") < 0;
+    files.forEach((path, file) -> DataLayers.copy(file, new File(output, plural ? pluralFolders(path) : path)));
     getLogger().info("assembled {} files from layers {}", files.size(), layers);
+  }
+
+  private static final List<String> SINGULAR_FOLDERS = List.of("structure", "advancement", "recipe", "loot_table", "predicate", "item_modifier", "function", "tags/function", "tags/item", "tags/block", "tags/entity_type", "tags/fluid", "tags/game_event");
+
+  private static String pluralFolders(String path) {
+    String[] parts = path.split("/", 3);
+    if (parts.length < 3 || !parts[0].equals("data")) return path;
+    for (String folder : SINGULAR_FOLDERS) {
+      if (parts[2].startsWith(folder + "/")) return "data/" + parts[1] + "/" + folder + "s/" + parts[2].substring(folder.length() + 1);
+    }
+    return path;
   }
 }

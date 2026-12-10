@@ -46,7 +46,10 @@ public class RoomGridPiece extends TemplatePiece {
   public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random, BoundingBox chunkBB, ChunkPos chunkPos, BlockPos referencePos) {
     for (SinglePoolElement single : singles(element)) {
       SinglePoolElementAccessor accessor = accessor(single);
+      //? if >=1.21 {
       StructurePlaceSettings settings = accessor.invokeGetSettings(rotation, chunkBB, liquidSettings, false).setMirror(mirror);
+      //?} else
+      /*StructurePlaceSettings settings = accessor.invokeGetSettings(rotation, chunkBB, false).setKeepLiquids(liquidSettings == LiquidSettings.APPLY_WATERLOGGING).setMirror(mirror);*/
       accessor.invokeGetTemplate(templates).placeInWorld(level, position, referencePos, settings, random, 18);
     }
   }

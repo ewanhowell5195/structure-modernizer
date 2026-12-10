@@ -156,9 +156,15 @@ public class LimitedPoolElement extends SinglePoolElement {
   }
 
   @Override
+  //? if >=1.21 {
   protected StructurePlaceSettings getSettings(Rotation rotation, BoundingBox chunkBB, LiquidSettings liquidSettings, boolean keepJigsaws) {
     return super.getSettings(rotation, chunkBB, liquidSettings, keepJigsaws).setMirror(mirror);
   }
+  //?} else {
+  /*protected StructurePlaceSettings getSettings(Rotation rotation, BoundingBox chunkBB, boolean keepJigsaws) {
+    return super.getSettings(rotation, chunkBB, keepJigsaws).setMirror(mirror);
+  }
+  *///?}
 
   private StructureTemplate template(StructureTemplateManager templates) {
     return TemplatePiece.accessor(this).invokeGetTemplate(templates);

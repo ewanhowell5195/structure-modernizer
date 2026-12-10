@@ -37,7 +37,7 @@ public record SealedPieces(Optional<Heightmap.Types> biomeCheckHeightmap, Option
       position = new BlockPos(x, context.chunkGenerator().getFirstOccupiedHeight(x, z, biomeCheckHeightmap.get(), context.heightAccessor(), context.randomState()), z);
     }
     return new Structure.GenerationStub(position, builder -> {
-      LiquidSettings liquidSettings = ((JigsawStructureAccessor) (Object) jigsaw).getLiquidSettings();
+      LiquidSettings liquidSettings = JigsawPieces.liquidSettings((JigsawStructureAccessor) (Object) jigsaw);
       List<StructurePiece> pieces = new ArrayList<>(stub.getPiecesBuilder().build().pieces());
       if (pieceBounds.isPresent()) {
         if (!(pieces.get(0) instanceof PoolElementStructurePiece start)) throw new IllegalStateException("piece_bounds needs a start piece from a template pool, got " + pieces.get(0));

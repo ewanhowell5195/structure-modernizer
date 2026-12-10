@@ -27,6 +27,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+//? if >=1.21
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.EmptyPoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
@@ -56,7 +57,7 @@ public class LimitedJigsawStructure extends Structure {
     Codec.unboundedMap(Codec.STRING, ExtraCodecs.POSITIVE_INT).optionalFieldOf("required_pieces", Map.of()).forGetter(s -> s.requiredPieces),
     Codec.BOOL.optionalFieldOf("skip_if_missing", false).forGetter(s -> s.skipIfMissing),
     Codec.intRange(0, 16).optionalFieldOf("piece_margin", 0).forGetter(s -> s.pieceMargin),
-    LiquidSettings.CODEC.optionalFieldOf("liquid_settings", JigsawStructure.DEFAULT_LIQUID_SETTINGS).forGetter(s -> s.liquidSettings),
+    LiquidSettings.CODEC.optionalFieldOf("liquid_settings", LiquidSettings.APPLY_WATERLOGGING).forGetter(s -> s.liquidSettings),
     SurroundingBiomes.FIELD.forGetter(s -> s.surroundingBiomes)
   ).apply(i, LimitedJigsawStructure::new));
 
@@ -153,7 +154,7 @@ public class LimitedJigsawStructure extends Structure {
     if (startJigsawName.isPresent()) anchor = JigsawPieces.anchor(templates, element, position, rotation, random, startJigsawName.get());
     Vec3i offset = anchor.subtract(position);
     BlockPos start = position.subtract(offset);
-    PoolElementStructurePiece startPiece = new PoolElementStructurePiece(templates, element, start, element.getGroundLevelDelta(), rotation, element.getBoundingBox(templates, start, rotation), liquidSettings);
+    PoolElementStructurePiece startPiece = JigsawPieces.piece(templates, element, start, rotation, liquidSettings);
     BoundingBox box = startPiece.getBoundingBox();
     int centerX = (box.maxX() + box.minX()) / 2;
     int centerZ = (box.maxZ() + box.minZ()) / 2;

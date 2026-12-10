@@ -60,7 +60,10 @@ public class WholeTemplatePiece extends TemplatePiece {
     if (!chunkBB.isInside(boundingBox.getCenter())) return;
     SinglePoolElementAccessor accessor = single(element);
     StructureTemplate template = accessor.invokeGetTemplate(templates);
+    //? if >=1.21 {
     StructurePlaceSettings settings = accessor.invokeGetSettings(rotation, BoundingBox.infinite(), liquidSettings, false).setMirror(mirror).setRotationPivot(pivot(template));
+    //?} else
+    /*StructurePlaceSettings settings = accessor.invokeGetSettings(rotation, BoundingBox.infinite(), false).setKeepLiquids(liquidSettings == LiquidSettings.APPLY_WATERLOGGING).setMirror(mirror).setRotationPivot(pivot(template));*/
     template.placeInWorld(level, position, referencePos, settings, random, 18);
   }
 }
