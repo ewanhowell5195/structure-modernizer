@@ -100,7 +100,7 @@ public abstract class ModProcessor implements StructureProcessor {
     return processedBlockInfo;
   }
 
-  //? if neoforge {
+  //? if neoforge || forge {
   /*@Override
   public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, StructureTemplate template) {
     return processBlock(new Placement(level, targetPosition, referencePos, originalBlockInfo.pos(), originalBlockInfo, settings, template), processedBlockInfo);
@@ -119,7 +119,7 @@ public abstract class ModProcessor implements StructureProcessor {
 
   public record Placement(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructurePlaceSettings settings, StructureTemplate template) {
     public StructureTemplate.StructureBlockInfo apply(StructureProcessor processor, StructureTemplate.StructureBlockInfo processedBlockInfo) {
-      //? if neoforge {
+      //? if neoforge || forge {
       /*return processor.process(level, targetPosition, referencePos, originalBlockInfo, processedBlockInfo, settings, template);
       *///?} else if >=26.2 {
       return processor.processBlock(level, targetPosition, referencePos, templateRelativePos, processedBlockInfo, settings);

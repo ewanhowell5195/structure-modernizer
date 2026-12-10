@@ -174,7 +174,7 @@ The placed feature `minecraft:desert_well` finds the spot. After vanilla's rarit
 
 Places the obsidian pillars around the main End island, each with an end crystal on top. The pillars are vanilla's for the world's seed: ten in a ring around 0, 0, each one of ten sizes with its own radius and height, and two of them caged. It places each pillar when the feature runs in the chunk that holds that pillar's centre.
 
-It places the template for the pillar's size without rotation. The template's north-west corner goes at the pillar's centre minus its radius on X and Z, and its top layer goes 10 blocks above the pillar's height. It then spawns the crystal one block above the pillar's height, on bedrock and in fire.
+It places the template for the pillar's size without rotation. The template's north-west corner goes at the pillar's centre minus its radius on X and Z, and its top layer goes 10 blocks above the pillar's height. It then spawns the crystal one block above the pillar's height, on bedrock and in fire. On 1.20.1 and older there is no fire.
 
 Used by: end spikes (`minecraft:end_spike`). When the dragon is respawned, the dragon fight rebuilds the pillars with the same templates.
 

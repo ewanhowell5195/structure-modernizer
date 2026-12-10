@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "structure_modernizer"
+version = "${version}"
+displayName = "Structure Modernizer"
+authors = "ewanhowell5195"
+description = "Rebuilds the game's hardcoded structures as structure block templates and jigsaw data."
+logoFile = "assets/structure_modernizer/icon.png"
+logoBlur = false
+
+[[dependencies.structure_modernizer]]
+modId = "forge"
+mandatory = true
+versionRange = "[${forge},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.structure_modernizer]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"

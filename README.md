@@ -21,6 +21,8 @@ Each structure is rebuilt from templates, template pools and processor lists, an
 | 1.20.4 | Fabric, NeoForge | 17 |
 | 1.20.3 | Fabric | 17 |
 | 1.20.2 | Fabric, NeoForge | 17 |
+| 1.20.1 | Fabric, Forge | 17 |
+| 1.20 | Fabric | 17 |
 
 Put the jar for your Minecraft version and loader in your `mods` folder. Fabric also needs Fabric API.
 
@@ -102,7 +104,7 @@ A structure falls back when any of these are true at world load:
 - A datapack or mod replaces one of its vanilla files: its structure JSON, its feature JSON (`worldgen/configured_feature` or `worldgen/placed_feature` on 26.2 and older, `worldgen/feature` on 26.3 and newer), or a vanilla template that vanilla's code uses for it and this mod does not.
 - A mod has a mixin into a vanilla class that generates it. When several structures share the class, such as `TemplateStructurePiece`, only the structures that use a method the mixin changes fall back.
 - A mod has a mixin that reads its vanilla `StructureType` or `Feature`. Mods that replace a structure do this to turn the vanilla one off.
-- On NeoForge, a mod changes a vanilla class that generates it with a coremod (1.21.8 and older) or a class processor (1.21.9 and newer).
+- On NeoForge or Forge, a mod changes a vanilla class that generates it with a coremod, or on NeoForge 1.21.9 and newer a class processor.
 - With Lithostitched installed, a datapack replaces the processor list or template list Lithostitched applies to it, or edits one of them with an `add_processor_list_processors` or `add_structure_templates` worldgen modifier.
 
 These never cause a fall back:

@@ -109,6 +109,7 @@ public record EndSpikesFeature(Config config) implements Feature {
       level.addFreshEntity(crystal);
       BlockPos pos = crystal.blockPosition();
       level.setBlock(pos.below(), Blocks.BEDROCK.defaultBlockState(), Block.UPDATE_ALL);
+      //? if >=1.20.2
       level.setBlock(pos, FireBlock.getState(level, pos), Block.UPDATE_ALL);
     }
     return true;

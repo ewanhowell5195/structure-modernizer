@@ -70,7 +70,7 @@ public class ModPlugin implements Plugin<Project> {
     });
     tasks.named("processResources", ProcessResources.class).configure(task -> {
       task.getInputs().property("resourceProperties", resourceProperties);
-      task.filesMatching(List.of("fabric.mod.json", "META-INF/neoforge.mods.toml", "*.mixins.json"), details -> details.expand(resourceProperties.get()));
+      task.filesMatching(List.of("fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml", "*.mixins.json"), details -> details.expand(resourceProperties.get()));
     });
 
     TaskProvider<Delete> cleanDatagen = tasks.register("cleanDatagen", Delete.class, task -> task.delete(mod.getDatagenOutput()));
