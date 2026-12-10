@@ -8,6 +8,7 @@ import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 //? if >=1.21
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+//? if >=1.20.3
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasBinding;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 //? if >=1.21
@@ -48,6 +49,11 @@ public interface JigsawStructureAccessor {
   @Accessor("startPool")
   Holder<StructureTemplatePool> getStartPool();
 
+  //? if >=1.20.3 {
   @Accessor("poolAliases")
   List<PoolAliasBinding> getPoolAliases();
+  //?} else {
+  /*@Accessor("projectStartToHeightmap")
+  Optional<net.minecraft.world.level.levelgen.Heightmap.Types> getProjectStartToHeightmap();
+  *///?}
 }

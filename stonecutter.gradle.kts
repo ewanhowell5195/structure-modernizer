@@ -14,13 +14,18 @@ stonecutter parameters {
 	files {
 		disable(current.parsed >= "26.3", "**/StructureTemplateMixin.java", "**/AttachEntitiesProcessor.java", "**/OffsetPlacement.java", "**/OverlayFeature.java", "**/RandomlySelectedPlacement.java", "**/world/TemplateFeature.java", "**/DesertWell.java")
 		disable(current.parsed >= "1.21", "**/world/LiquidSettings.java")
+		disable(current.parsed >= "1.20.3", "**/world/PoolAliasLookup.java")
 	}
 
 	replacements {
+		string(current.parsed < "1.20.3") {
+			replace("NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap())", "NbtIo.readCompressed(in)")
+			replace("Util.shuffle(", "com.ewanhowell.structuremodernizer.Compat.shuffle(")
+			replace("import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;", "import com.ewanhowell.structuremodernizer.world.PoolAliasLookup;")
+		}
 		string(current.parsed < "1.20.5") {
 			replace("type -> type.codec);", "type -> type.codec.codec());")
 			replace("StructureProcessorType<P>) () -> codec);", "StructureProcessorType<P>) () -> codec.codec());")
-			replace("JigsawStructure.CODEC.forGetter(", "((com.mojang.serialization.MapCodec.MapCodecCodec<JigsawStructure>) JigsawStructure.CODEC).codec().forGetter(")
 			replace("HolderSet.empty()", "HolderSet.direct()")
 			replace("ResourceKey<LootTable>", "net.minecraft.resources.ResourceLocation")
 			replace("block.getRegisteredName()", "block.unwrapKey().map(key -> key.location().toString()).orElse(\"[unregistered]\")")

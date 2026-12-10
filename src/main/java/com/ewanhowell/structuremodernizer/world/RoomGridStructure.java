@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.world;
 
+import com.ewanhowell.structuremodernizer.Compat;
 import com.ewanhowell.structuremodernizer.StructureModernizer;
 import com.ewanhowell.structuremodernizer.mixin.JigsawStructureAccessor;
 import com.mojang.datafixers.util.Either;
@@ -29,7 +30,7 @@ public class RoomGridStructure extends Structure {
 
   public record JigsawStart(JigsawStructure jigsaw, SealedPieces sealed) {
     public static final MapCodec<JigsawStart> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-      JigsawStructure.CODEC.forGetter(JigsawStart::jigsaw),
+      Compat.JIGSAW_CODEC.forGetter(JigsawStart::jigsaw),
       SealedPieces.CODEC.forGetter(JigsawStart::sealed)
     ).apply(i, JigsawStart::new));
   }

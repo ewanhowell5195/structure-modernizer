@@ -17,7 +17,12 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+//? if >=1.20.3 {
 import net.minecraft.util.SequencedPriorityIterator;
+//?} else {
+/*import java.util.ArrayDeque;
+import java.util.Deque;
+*///?}
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -62,6 +67,7 @@ public abstract class JigsawPlacerMixin {
     return element.getShuffledJigsawBlocks(templates, position, rotation, random);
   }
 
+  //? if >=1.20.3 {
   @Redirect(method = "tryPlacingChildren", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/SequencedPriorityIterator;add(Ljava/lang/Object;I)V"))
   private void structureModernizer$randomExpansionOrder(SequencedPriorityIterator<Object> placing, Object state, int priority, @Local(argsOnly = true) PoolElementStructurePiece source) {
     LimitedJigsawStructure.Expansion expansion = LimitedJigsawStructure.EXPANSION.get();
@@ -69,9 +75,31 @@ public abstract class JigsawPlacerMixin {
       placing.add(state, priority);
       return;
     }
+    placing.add(state, -structureModernizer$nextTurn(source));
+  }
+  //?} else {
+  /*@Unique private final Map<Object, Integer> structureModernizer$queuedTurns = new IdentityHashMap<>();
+
+  @Redirect(method = "tryPlacingChildren", at = @At(value = "INVOKE", target = "Ljava/util/Deque;addLast(Ljava/lang/Object;)V"))
+  private void structureModernizer$randomExpansionOrder(Deque<Object> placing, Object state, @Local(argsOnly = true) PoolElementStructurePiece source) {
+    LimitedJigsawStructure.Expansion expansion = LimitedJigsawStructure.EXPANSION.get();
+    if (expansion == null || !expansion.uniformRandomOrder()) {
+      placing.addLast(state);
+      return;
+    }
+    int turn = structureModernizer$nextTurn(source);
+    structureModernizer$queuedTurns.put(state, turn);
+    Deque<Object> later = new ArrayDeque<>();
+    while (!placing.isEmpty() && structureModernizer$queuedTurns.getOrDefault(placing.peekLast(), 0) > turn) later.addFirst(placing.pollLast());
+    placing.addLast(state);
+    placing.addAll(later);
+  }
+  *///?}
+
+  private int structureModernizer$nextTurn(PoolElementStructurePiece source) {
     int turn = structureModernizer$turns.getOrDefault(source, 0) + 1 + (int) (-Math.log(1 - random.nextDouble()) * 1000000);
     structureModernizer$turns.put(pieces.get(pieces.size() - 1), turn);
-    placing.add(state, -turn);
+    return turn;
   }
 
   @WrapOperation(method = "tryPlacingChildren", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool;getShuffledTemplates(Lnet/minecraft/util/RandomSource;)Ljava/util/List;", ordinal = 0))

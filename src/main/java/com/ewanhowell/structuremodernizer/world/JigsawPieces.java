@@ -43,8 +43,11 @@ public final class JigsawPieces {
     VoxelShape free = Shapes.join(Shapes.create(reach), Shapes.create(AABB.of(start.getBoundingBox())), BooleanOp.ONLY_FIRST);
     //? if >=1.21 {
     JigsawPlacementInvoker.invokeAddPieces(context.randomState(), maxDepth, expansionHack, context.chunkGenerator(), context.structureTemplateManager(), context.heightAccessor(), context.random(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), start, pieces, free, aliases, liquidSettings);
-    //?} else
-    /*JigsawPlacementInvoker.invokeAddPieces(context.randomState(), maxDepth, expansionHack, context.chunkGenerator(), context.structureTemplateManager(), context.heightAccessor(), context.random(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), start, pieces, free, aliases);*/
+    //?} else if >=1.20.3 {
+    /*JigsawPlacementInvoker.invokeAddPieces(context.randomState(), maxDepth, expansionHack, context.chunkGenerator(), context.structureTemplateManager(), context.heightAccessor(), context.random(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), start, pieces, free, aliases);
+    *///?} else {
+    /*JigsawPlacementInvoker.invokeAddPieces(context.randomState(), maxDepth, expansionHack, context.chunkGenerator(), context.structureTemplateManager(), context.heightAccessor(), context.random(), context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL), start, pieces, free);
+    *///?}
   }
 
   public static LiquidSettings liquidSettings(JigsawStructureAccessor jigsaw) {

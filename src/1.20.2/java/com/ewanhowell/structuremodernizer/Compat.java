@@ -29,11 +29,35 @@ import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
+//? if <1.20.3 {
+/*import com.ewanhowell.structuremodernizer.mixin.JigsawStructureAccessor;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+*///?}
 
 public final class Compat {
   public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProvider.CODEC;
+  //? if >=1.20.5 {
+  public static final MapCodec<JigsawStructure> JIGSAW_CODEC = JigsawStructure.CODEC;
+  //?} else if >=1.20.3 {
+  /*public static final MapCodec<JigsawStructure> JIGSAW_CODEC = ((MapCodec.MapCodecCodec<JigsawStructure>) JigsawStructure.CODEC).codec();
+  *///?} else {
+  /*public static final MapCodec<JigsawStructure> JIGSAW_CODEC = validate(RecordCodecBuilder.<JigsawStructure>mapCodec(i -> i.group(
+    Structure.settingsCodec(i),
+    StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getStartPool()),
+    Identifier.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getStartJigsawName()),
+    Codec.intRange(0, 20).fieldOf("size").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getMaxDepth()),
+    HeightProvider.CODEC.fieldOf("start_height").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getStartHeight()),
+    Codec.BOOL.fieldOf("use_expansion_hack").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getUseExpansionHack()),
+    Heightmap.Types.CODEC.optionalFieldOf("project_start_to_heightmap").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getProjectStartToHeightmap()),
+    Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(s -> ((JigsawStructureAccessor) (Object) s).getMaxDistanceFromCenter())
+  ).apply(i, JigsawStructure::new)), s -> ((JigsawStructureAccessor) (Object) s).getMaxDistanceFromCenter() + (s.terrainAdaptation() == TerrainAdjustment.NONE ? 0 : 12) > 128 ? DataResult.error(() -> "Structure size including terrain adaptation must not exceed 128") : DataResult.success(s));
+  *///?}
 
   private Compat() {}
 
@@ -161,6 +185,12 @@ public final class Compat {
     Optional<DataResult.PartialResult<R>> failure = result.error();
     if (failure.isPresent()) throw error.apply(failure.get().message());
     return result.result().orElseThrow();
+  }
+  *///?}
+
+  //? if <1.20.3 {
+  /*public static <T> void shuffle(List<T> list, RandomSource random) {
+    for (int i = list.size(); i > 1; i--) list.set(i - 1, list.set(random.nextInt(i), list.get(i - 1)));
   }
   *///?}
 }

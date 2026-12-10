@@ -38,6 +38,7 @@ import net.minecraft.world.level.levelgen.VerticalAnchor;
 /*import net.minecraft.world.level.levelgen.WorldGenerationContext;*/
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 
@@ -46,6 +47,7 @@ public final class Compat {
   public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProviders.CODEC;
   //?} else
   /*public static final Codec<IntProvider> INT_PROVIDER_CODEC = IntProvider.CODEC;*/
+  public static final MapCodec<JigsawStructure> JIGSAW_CODEC = JigsawStructure.CODEC;
 
   private Compat() {}
 

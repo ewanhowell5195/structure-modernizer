@@ -56,7 +56,10 @@ public record Floor(List<Block> onto, Direction direction, Optional<VerticalAnch
     BlockPos floor = new BlockPos(x, y, z);
     //? if >=1.21 {
     return JigsawPlacement.addPieces(context, settings.getStartPool(), settings.getStartJigsawName(), settings.getMaxDepth(), floor, settings.getUseExpansionHack(), Optional.empty(), settings.getMaxDistanceFromCenter(), PoolAliasLookup.create(settings.getPoolAliases(), floor, context.seed()), settings.getDimensionPadding(), settings.getLiquidSettings());
-    //?} else
-    /*return JigsawPlacement.addPieces(context, settings.getStartPool(), settings.getStartJigsawName(), settings.getMaxDepth(), floor, settings.getUseExpansionHack(), Optional.empty(), settings.getMaxDistanceFromCenter(), PoolAliasLookup.create(settings.getPoolAliases(), floor, context.seed()));*/
+    //?} else if >=1.20.3 {
+    /*return JigsawPlacement.addPieces(context, settings.getStartPool(), settings.getStartJigsawName(), settings.getMaxDepth(), floor, settings.getUseExpansionHack(), Optional.empty(), settings.getMaxDistanceFromCenter(), PoolAliasLookup.create(settings.getPoolAliases(), floor, context.seed()));
+    *///?} else {
+    /*return JigsawPlacement.addPieces(context, settings.getStartPool(), settings.getStartJigsawName(), settings.getMaxDepth(), floor, settings.getUseExpansionHack(), Optional.empty(), settings.getMaxDistanceFromCenter());
+    *///?}
   }
 }

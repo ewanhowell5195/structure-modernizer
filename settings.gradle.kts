@@ -14,6 +14,12 @@ plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
+fun before(version: String, other: String): Boolean {
+	val a = version.split(".").map(String::toInt)
+	val b = other.split(".").map(String::toInt)
+	return ((0 until maxOf(a.size, b.size)).map { a.getOrElse(it) { 0 } - b.getOrElse(it) { 0 } }.firstOrNull { it != 0 } ?: 0) < 0
+}
+
 stonecutter {
 	create(rootProject) {
 		val node = Regex("""\[(\w+)\."([^"]+)"]""")
@@ -22,7 +28,8 @@ stonecutter {
 			val match = node.matchEntire(line)
 			if (match != null) {
 				val (loader, version) = match.destructured
-				version("$version-$loader", version).buildscript("build.$loader.gradle.kts")
+				val script = if (loader == "neoforge" && before(version, "1.20.4")) "neogradle" else loader
+				version("$version-$loader", version).buildscript("build.$script.gradle.kts")
 			} else if (!table.matches(line)) {
 				throw GradleException("stonecutter.properties.toml table $line is not [<loader>], [\"<minecraft>\"] or [<loader>.\"<minecraft>\"]")
 			}

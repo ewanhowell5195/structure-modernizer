@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public class ModernJigsawStructure extends Structure {
   public static final MapCodec<ModernJigsawStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-    JigsawStructure.CODEC.forGetter(s -> s.jigsaw),
+    Compat.JIGSAW_CODEC.forGetter(s -> s.jigsaw),
     LegacyPlacement.CODEC.optionalFieldOf("legacy_placement").forGetter(s -> s.legacyPlacement),
     Scatter.CODEC.optionalFieldOf("scatter").forGetter(s -> s.scatter),
     Floor.CODEC.optionalFieldOf("floor").forGetter(s -> s.floor),
@@ -139,7 +139,10 @@ public class ModernJigsawStructure extends Structure {
     /*int horizontal = settings.getMaxDistanceFromCenter();
     int vertical = horizontal;
     *///?}
+    //? if >=1.20.3 {
     PoolAliasLookup aliases = PoolAliasLookup.create(settings.getPoolAliases(), start, context.seed());
+    //?} else
+    /*PoolAliasLookup aliases = PoolAliasLookup.EMPTY;*/
     JigsawPieces.addPieces(context, settings.getMaxDepth(), settings.getUseExpansionHack(), centerPiece, pieces, JigsawPieces.reach(heightAccessor, centerX, centerY, centerZ, horizontal, vertical), aliases, JigsawPieces.liquidSettings(settings));
     return pieces;
   }
