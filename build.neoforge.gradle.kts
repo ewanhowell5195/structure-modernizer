@@ -6,7 +6,7 @@ plugins {
 }
 
 mod {
-	resourceProperties.put("neoforge", sc.properties["deps.neoforge"])
+	resourceProperties.put("neoforge", sc.properties.getOrNull("mod.neoforge_min") ?: sc.properties["deps.neoforge"])
 }
 
 neoForge {

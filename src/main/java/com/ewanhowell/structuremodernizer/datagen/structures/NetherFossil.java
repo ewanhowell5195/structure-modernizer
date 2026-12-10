@@ -23,7 +23,7 @@ public final class NetherFossil {
       Template fossil = new Template();
       fossil.size = vanilla.size.above();
       vanilla.blocks.forEach((pos, state) -> fossil.blocks.put(pos.above(), state));
-      //? if >=26.2 {
+      //? if >=26.1 {
       for (int x = 0; x < vanilla.size.getX(); x++) {
         for (int z = 0; z < vanilla.size.getZ(); z++) fossil.blocks.put(new BlockPos(x, 0, z), GHAST_MARKER);
       }
@@ -37,7 +37,7 @@ public final class NetherFossil {
 
     List<String> processors = new ArrayList<>();
     processors.add(Processors.IGNORE_AIR);
-    //? if >=26.2 {
+    //? if >=26.1 {
     processors.add("""
       {
         "processor_type": "structure_modernizer:random_marker_block",

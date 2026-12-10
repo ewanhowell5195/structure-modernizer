@@ -14,6 +14,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
+//? if <26.2
+/*import net.minecraft.resources.Identifier;*/
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
@@ -96,7 +98,12 @@ public final class Compat {
   }
 
   public static Block stainedGlass(DyeColor color) {
+    //? if >=26.2 {
     return Blocks.STAINED_GLASS.pick(color);
+    //?} else {
+    /*Identifier id = Identifier.withDefaultNamespace(color.getName() + "_stained_glass");
+    return BuiltInRegistries.BLOCK.getOptional(id).orElseThrow(() -> new IllegalStateException("no block " + id));
+    *///?}
   }
 
   //? if >=26.4 {

@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class Shipwreck {
-  //? if >=26.2 {
+  //? if >=26.1 {
   private static final String PER_CHUNK = "";
   //?} else
   /*private static final String PER_CHUNK = ", \"per_chunk\": true";*/

@@ -40,6 +40,7 @@ stonecutter parameters {
 		string(current.parsed < "26.2") {
 			replace("markPosForPostProcessing(", "markPosForPostprocessing(")
 			replace("EntityTypes.END_CRYSTAL", "EntityType.END_CRYSTAL")
+			replace("EntityTypes.ZOMBIE", "EntityType.ZOMBIE")
 			replace("import net.fabricmc.fabric.api.resource.v1.pack.ModPackResources;", "import net.fabricmc.fabric.api.resource.ModResourcePack;")
 			replace("instanceof ModPackResources", "instanceof ModResourcePack")
 		}

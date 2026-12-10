@@ -20,7 +20,7 @@ public class BuryProcessor extends ModProcessor {
   public static final MapCodec<BuryProcessor> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
     RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("blocks").forGetter(p -> p.blocks),
     BlockState.CODEC.fieldOf("otherwise").forGetter(p -> p.otherwise),
-    //? if >=26.2 {
+    //? if >=26.1 {
     RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("open").forGetter(p -> p.open)
     //?} else {
     /*BlockState.CODEC.listOf().fieldOf("open").forGetter(p -> p.open)
@@ -29,7 +29,7 @@ public class BuryProcessor extends ModProcessor {
 
   private final HolderSet<Block> blocks;
   private final BlockState otherwise;
-  //? if >=26.2 {
+  //? if >=26.1 {
   private final HolderSet<Block> open;
 
   public BuryProcessor(HolderSet<Block> blocks, BlockState otherwise, HolderSet<Block> open) {
@@ -45,7 +45,7 @@ public class BuryProcessor extends ModProcessor {
   }
 
   private boolean isOpen(BlockState state) {
-    //? if >=26.2 {
+    //? if >=26.1 {
     return state.is(open);
     //?} else
     /*return open.contains(state);*/

@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
-//? if >=26.2
+//? if >=26.1
 import net.minecraft.world.level.chunk.PalettedContainerFactory;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -125,7 +125,7 @@ public class Capture {
           return be != null && be.getType() == args[1] ? Optional.of(be) : Optional.empty();
         }
         case "isEmptyBlock" -> { return get((BlockPos) args[0]).isAir(); }
-        //? if >=26.2 {
+        //? if >=26.1 {
         case "getMinY" -> { return minY; }
         case "getMaxY" -> { return 319; }
         //?} else {
@@ -171,14 +171,14 @@ public class Capture {
     DummyChunk() {
       //? if >=26.4 {
       super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null, null, null), 0L, null, null);
-      //?} else if >=26.2 {
+      //?} else if >=26.1 {
       /*super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), new PalettedContainerFactory(null, null, null, null, null, null), 0L, null, null);
       *///?} else
       /*super(new ChunkPos(0, 0), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 0), null, 0L, null, null);*/
     }
 
     @Override public void markPosForPostProcessing(BlockPos pos) {}
-    //? if >=26.2 {
+    //? if >=26.1 {
     @Override public BlockState setBlockState(BlockPos pos, BlockState state, int flags) { return null; }
     //?} else
     /*@Override public BlockState setBlockState(BlockPos pos, BlockState state, boolean isMoving) { return null; }*/
@@ -189,7 +189,7 @@ public class Capture {
     @Override public CompoundTag getBlockEntityNbtForSaving(BlockPos pos, HolderLookup.Provider registries) { return null; }
     @Override public TickContainerAccess<Block> getBlockTicks() { return null; }
     @Override public TickContainerAccess<Fluid> getFluidTicks() { return null; }
-    //? if >=26.2 {
+    //? if >=26.1 {
     @Override public ChunkAccess.PackedTicks getTicksForSerialization(long tick) { return null; }
     //?} else
     /*@Override public ChunkAccess.TicksToSave getTicksForSerialization() { return null; }*/

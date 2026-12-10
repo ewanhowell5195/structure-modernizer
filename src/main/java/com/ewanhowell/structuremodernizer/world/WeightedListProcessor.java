@@ -8,7 +8,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
-//? if >=26.2 {
+//? if >=1.21.5 {
 import net.minecraft.util.random.WeightedList;
 //?} else {
 /*import com.mojang.serialization.Codec;
@@ -20,7 +20,7 @@ import net.minecraft.util.random.WeightedRandomList;
 *///?}
 
 public class WeightedListProcessor extends DelegatingProcessor {
-  //? if >=26.2 {
+  //? if >=1.21.5 {
   public static final MapCodec<WeightedListProcessor> CODEC = WeightedList.nonEmptyCodec(StructureProcessorType.LIST_CODEC.fieldOf("processors")).fieldOf("lists").xmap(WeightedListProcessor::new, p -> p.lists);
 
   private final WeightedList<Holder<StructureProcessorList>> lists;
