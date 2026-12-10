@@ -1,0 +1,274 @@
+{
+  "elements": [
+    {
+      "element": {
+        "allow_in_row": true,
+        "available_while_below": {
+          "bridge_crossing": 4,
+          "castle_entrance": 1,
+          "monster_throne": 2,
+          "room_crossing": 4,
+          "stairs_room": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/bridge_straight",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 60
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "bridge_crossing": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "bridge_crossing",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/bridge_crossing",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 20
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "room_crossing": 4
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "room_crossing",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/room_crossing",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 20
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "stairs_room": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "stairs_room",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/stairs_room",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "clockwise_90"
+        ]
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "stairs_room": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "stairs_room",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/stairs_room",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "monster_throne": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "monster_throne",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/monster_throne",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_entrance": 1
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_entrance",
+        "list": {
+          "name": "bridge",
+          "weight": 1
+        },
+        "location": "structure_modernizer:fortress/castle_entrance",
+        "processors": "structure_modernizer:fortress/pillars_and_lava",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": true,
+        "available_while_below": {
+          "castle_balcony": 2,
+          "castle_crossing": 5,
+          "castle_left_turn": 10,
+          "castle_right_turn": 10,
+          "castle_stairs": 3,
+          "castle_stalk_room": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_corridor",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 50
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_crossing": 5
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_crossing",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_crossing",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 30
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_right_turn": 10
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_right_turn",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_right_turn",
+        "processors": "structure_modernizer:fortress/pillars_and_chest",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_left_turn": 10
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_left_turn",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_left_turn",
+        "processors": "structure_modernizer:fortress/pillars_and_chest",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "allow_in_row": true,
+        "available_while_below": {
+          "castle_stairs": 3
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_stairs",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_stairs",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 20
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_balcony": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_balcony",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_balcony",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 14
+    },
+    {
+      "element": {
+        "allow_in_row": false,
+        "available_while_below": {
+          "castle_stalk_room": 2
+        },
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "castle_stalk_room",
+        "list": {
+          "name": "castle",
+          "weight": 7
+        },
+        "location": "structure_modernizer:fortress/castle_stalk_room",
+        "processors": "structure_modernizer:fortress/pillars",
+        "projection": "rigid"
+      },
+      "weight": 10
+    }
+  ],
+  "fallback": "structure_modernizer:fortress/end",
+  "name": "structure_modernizer:fortress/balcony_exit"
+}

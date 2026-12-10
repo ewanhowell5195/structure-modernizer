@@ -1,0 +1,90 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/room_5x5",
+            "processors": "structure_modernizer:dungeon/room",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/spawner_5x5",
+            "processors": "structure_modernizer:dungeon/spawner",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/room_5x7",
+            "processors": "structure_modernizer:dungeon/room",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/spawner_5x7",
+            "processors": "structure_modernizer:dungeon/spawner",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/room_7x5",
+            "processors": "structure_modernizer:dungeon/room",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/spawner_7x5",
+            "processors": "structure_modernizer:dungeon/spawner",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/room_7x7",
+            "processors": "structure_modernizer:dungeon/room",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:dungeon/spawner_7x7",
+            "processors": "structure_modernizer:dungeon/spawner",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:dungeon"
+}

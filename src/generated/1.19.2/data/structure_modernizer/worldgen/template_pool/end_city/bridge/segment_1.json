@@ -1,0 +1,60 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/piece_1",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/piece_last",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/steep_stairs_1",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/steep_stairs_last",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/gentle_stairs_1",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/bridge/gentle_stairs_last",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:end_city/bridge/segment_1"
+}

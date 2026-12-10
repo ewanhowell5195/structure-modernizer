@@ -64,11 +64,11 @@ public abstract class ModProcessor implements StructureProcessor {
     if (!(level instanceof ServerLevelAccessor server)) throw new IllegalStateException(this + " needs a server level, got " + level);
     long seed = server.getLevel().getSeed();
     Seeded current = seeded;
-    if (current == null || current.seed() != seed) seeded = current = new Seeded(seed, new XoroshiroRandomSource(seed).forkPositional().fromHashOf(identity(level)).forkPositional());
+    if (current == null || current.seed() != seed) seeded = current = new Seeded(seed, new XoroshiroRandomSource(seed).forkPositional().fromHashOf(identity(server)).forkPositional());
     return new XoroshiroRandomSource(current.factory().at(position).nextLong());
   }
 
-  private String identity(LevelReader level) {
+  private String identity(ServerLevelAccessor level) {
     Set<Map.Entry<ResourceKey<StructureProcessorList>, StructureProcessorList>> lists = level.registryAccess().lookupOrThrow(Registries.PROCESSOR_LIST).entrySet();
     for (Map.Entry<ResourceKey<StructureProcessorList>, StructureProcessorList> entry : lists) {
       String path = pathIn(entry.getValue().list(), entry.getKey().identifier() + "#", false);

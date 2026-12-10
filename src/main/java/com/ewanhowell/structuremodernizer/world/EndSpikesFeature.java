@@ -73,8 +73,10 @@ public record EndSpikesFeature(Config config) implements Feature {
   public static Optional<Config> configured(WorldGenLevel level) {
     //? if >=26.3 {
     return level.registryAccess().lookupOrThrow(Registries.FEATURE).getOptional(EndFeatures.END_SPIKE).filter(EndSpikesFeature.class::isInstance).map(feature -> ((EndSpikesFeature) feature).config());
-    //?} else
-    /*return level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOptional(EndFeatures.END_SPIKE).map(feature -> feature.config()).filter(Config.class::isInstance).map(Config.class::cast);*/
+    //?} else if >=1.19.3 {
+    /*return level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOptional(EndFeatures.END_SPIKE).map(feature -> feature.config()).filter(Config.class::isInstance).map(Config.class::cast);
+    *///?} else
+    /*return level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOptional(EndFeatures.END_SPIKE.unwrapKey().orElseThrow().location()).map(feature -> feature.config()).filter(Config.class::isInstance).map(Config.class::cast);*/
   }
 
   public static boolean fits(List<EndSpikeFeature.EndSpike> spikes) {

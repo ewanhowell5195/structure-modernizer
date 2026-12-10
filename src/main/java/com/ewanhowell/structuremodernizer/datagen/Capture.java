@@ -151,12 +151,14 @@ public class Capture {
         case "scheduleTick" -> { return null; }
         case "addFreshEntity" -> { return false; }
         case "getSeed" -> { return 0L; }
-        //? if <1.20
+        //? if >=1.19.3 && <1.20
         /*case "enabledFeatures" -> { return net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS; }*/
         //? if >=26.3 {
         case "registryAccess" -> { return new RegistryAccess.ImmutableRegistryAccess(List.of(new MappedRegistry<>(Registries.FEATURE, Lifecycle.stable()))); }
-        //?} else
-        /*case "registryAccess" -> { return new RegistryAccess.ImmutableRegistryAccess(List.of(new MappedRegistry<>(Registries.CONFIGURED_FEATURE, Lifecycle.stable()))); }*/
+        //?} else if >=1.19.3 {
+        /*case "registryAccess" -> { return new RegistryAccess.ImmutableRegistryAccess(List.of(new MappedRegistry<>(Registries.CONFIGURED_FEATURE, Lifecycle.stable()))); }
+        *///?} else
+        /*case "registryAccess" -> { return new RegistryAccess.ImmutableRegistryAccess(java.util.Map.of(Registries.CONFIGURED_FEATURE, new MappedRegistry<>(Registries.CONFIGURED_FEATURE, Lifecycle.stable(), null))); }*/
         default -> throw new UnsupportedOperationException("capture level does not handle " + method);
       }
     };

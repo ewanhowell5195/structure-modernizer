@@ -7,7 +7,7 @@ plugins {
 
 mod {
 	resourceProperties.put("loader", sc.properties["deps.fabric_loader"])
-	resourceProperties.put("fabric_mixins", if (sc.current.parsed < "26.3") "\"ChestBlockMixin\", \"StructureTemplateMixin\"" else "\"ChestBlockMixin\"")
+	resourceProperties.put("fabric_mixins", (if (sc.current.parsed < "26.3") "\"ChestBlockMixin\", \"StructureTemplateMixin\"" else "\"ChestBlockMixin\"") + (if (sc.current.parsed < "1.19.3") ", \"FabricModsPackMixin\", \"GroupResourcePackAccessor\"" else ""))
 }
 
 val harness = sourceSets.create("harness") {

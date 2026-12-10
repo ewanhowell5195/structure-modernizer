@@ -81,6 +81,8 @@ public class Gen {
   public void json(String folder, String id, JsonElement json) {
     //? if <1.20.5
     /*wrapProviders(json);*/
+    //? if <1.19.3
+    /*if (folder.equals("worldgen/template_pool")) json = named(json, id);*/
     byte[] data = format(json, "").getBytes(StandardCharsets.UTF_8);
     try {
       cache.writeIfNeeded(path(folder, id, ".json"), data, Hashing.sha1().hashBytes(data));
@@ -88,6 +90,15 @@ public class Gen {
       throw new UncheckedIOException(e);
     }
   }
+
+  //? if <1.19.3 {
+  /*private static JsonElement named(JsonElement json, String id) {
+    com.google.gson.JsonObject named = new com.google.gson.JsonObject();
+    named.addProperty("name", id);
+    json.getAsJsonObject().entrySet().forEach(entry -> named.add(entry.getKey(), entry.getValue()));
+    return named;
+  }
+  *///?}
 
   //? if <1.20.5 {
   /*private static final Map<String, String> WRAPPED_PROVIDERS = Map.of("minecraft:uniform", "min_inclusive", "minecraft:biased_to_bottom", "min_inclusive", "minecraft:clamped", "min_inclusive", "minecraft:clamped_normal", "mean", "minecraft:trapezoid", "min");

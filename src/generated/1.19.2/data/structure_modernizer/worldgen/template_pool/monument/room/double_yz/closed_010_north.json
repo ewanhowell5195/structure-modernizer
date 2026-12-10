@@ -1,0 +1,13 @@
+{
+  "elements": [{
+    "element": {
+      "element_type": "minecraft:single_pool_element",
+      "location": "structure_modernizer:monument/room/double_yz/closed_010_north",
+      "processors": "minecraft:empty",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:monument/room/double_yz/closed_010_north"
+}

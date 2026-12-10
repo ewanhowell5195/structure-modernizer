@@ -16,9 +16,15 @@ stonecutter parameters {
 		disable(current.parsed >= "1.21", "**/world/LiquidSettings.java")
 		disable(current.parsed >= "1.20.3", "**/world/PoolAliasLookup.java")
 		disable(current.parsed >= "1.20", "**/StructureTemplateFinalizeMixin.java", "**/RuleProcessorMixin.java")
+		disable(current.parsed >= "1.19.3", "**/registries/Registries.java", "**/registries/BuiltInRegistries.java", "**/HidingModResourcePack.java", "**/FabricModsPackMixin.java", "**/GroupResourcePackAccessor.java")
 	}
 
 	replacements {
+		string(current.parsed < "1.19.3") {
+			replace("import net.minecraft.core.registries.", "import com.ewanhowell.structuremodernizer.registries.")
+			replace("HolderLookup.Provider registries", "Object registries")
+			replace("array.asList().stream()", "java.util.stream.StreamSupport.stream(array.spliterator(), false)")
+		}
 		string(current.parsed < "1.19.4") {
 			replace("DataResult.error(() -> ", "DataResult.error(")
 		}

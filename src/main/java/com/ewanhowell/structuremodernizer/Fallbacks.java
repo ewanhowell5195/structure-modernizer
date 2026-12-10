@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
+//? if >=1.19.3
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackResources;
@@ -81,6 +82,7 @@ public final class Fallbacks {
   private static final Logger LOGGER = LogUtils.getLogger();
   private static final String MIXIN_MOD_ID = "fabric-modId";
   private static final String FEATURE_FOLDER = "worldgen/feature/";
+  //? if >=1.19.3
   private static final FileToIdConverter TEMPLATES = new FileToIdConverter("structure", ".nbt");
   private static final Identifier UNUSED_TEMPLATE = Identifier.withDefaultNamespace("end_city/tower_floor");
   private static final List<Group> GROUPS = List.of(
@@ -120,10 +122,10 @@ public final class Fallbacks {
   private Fallbacks() {}
 
   public static synchronized Set<Identifier> hiddenFiles(List<PackResources> packs, PackResources own) {
-    if (packs.stream().filter(Fallbacks::isOwnPack).count() != 1) throw new IllegalStateException("expected one " + StructureModernizer.MOD_ID + " pack in " + packs.stream().map(PackResources::packId).toList());
+    if (packs.stream().filter(Fallbacks::isOwnPack).count() != 1) throw new IllegalStateException("expected one " + StructureModernizer.MOD_ID + " pack in " + packs.stream().map(Packs::id).toList());
     checkOwnFiles(own);
     List<PackResources> vanilla = packs.stream().filter(Fallbacks::isVanilla).toList();
-    if (vanilla.isEmpty()) throw new IllegalStateException("no vanilla pack in " + packs.stream().map(PackResources::packId).toList());
+    if (vanilla.isEmpty()) throw new IllegalStateException("no vanilla pack in " + packs.stream().map(Packs::id).toList());
     Set<Identifier> references = ownReferences(own);
     Map<Group, Set<String>> mixins = mixinOwners();
     Map<String, Set<String>> lithostitched = lithostitchedLoaded ? OtherMods.lithostitchedLists(packs.stream().filter(pack -> pack != own && !isVanilla(pack)).toList()) : Map.of();
@@ -133,11 +135,14 @@ public final class Fallbacks {
       Set<String> causes = new TreeSet<>();
       Set<Identifier> customised = new HashSet<>();
       for (Identifier file : group.watchedFiles(vanilla, references)) {
-        if (file.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) && vanilla.stream().noneMatch(pack -> pack.getResource(PackType.SERVER_DATA, file) != null)) throw new IllegalStateException("vanilla has no " + file + " to watch for " + group.name());
+        //? if >=1.19.3 {
+        if (file.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) && vanilla.stream().noneMatch(pack -> Packs.has(pack, PackType.SERVER_DATA, file))) throw new IllegalStateException("vanilla has no " + file + " to watch for " + group.name());
+        //?} else
+        /*if (file.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) && !file.getPath().startsWith("worldgen/") && vanilla.stream().noneMatch(pack -> Packs.has(pack, PackType.SERVER_DATA, file))) throw new IllegalStateException("vanilla has no " + file + " to watch for " + group.name());*/
         for (PackResources pack : packs) {
-          if (pack == own || isVanilla(pack) || pack.getResource(PackType.SERVER_DATA, file) == null) continue;
+          if (pack == own || isVanilla(pack) || !Packs.has(pack, PackType.SERVER_DATA, file)) continue;
           if (group.files().contains(file) && usesOwnType(pack, file)) customised.add(file);
-          else causes.add("pack " + pack.packId());
+          else causes.add("pack " + Packs.id(pack));
         }
       }
       causes.addAll(mixins.getOrDefault(group, Set.of()));
@@ -155,13 +160,13 @@ public final class Fallbacks {
   }
 
   private static boolean usesOwnType(PackResources pack, Identifier file) {
-    try (InputStream in = pack.getResource(PackType.SERVER_DATA, file).get(); Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+    try (InputStream in = Packs.open(pack, PackType.SERVER_DATA, file); Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
       JsonElement json = JsonParser.parseReader(reader);
       if (!json.isJsonObject() || !json.getAsJsonObject().has("type")) return false;
       Identifier type = Identifier.tryParse(json.getAsJsonObject().get("type").getAsString());
       return type != null && type.getNamespace().equals(StructureModernizer.MOD_ID);
     } catch (IOException e) {
-      throw new UncheckedIOException("could not read " + file + " from " + pack.packId(), e);
+      throw new UncheckedIOException("could not read " + file + " from " + Packs.id(pack), e);
     }
   }
 
@@ -172,13 +177,15 @@ public final class Fallbacks {
   private static boolean isVanilla(PackResources pack) {
     //? if >=1.20.5 {
     return pack.knownPackInfo().map(KnownPack::isVanilla).orElse(false);
-    //?} else
-    /*return pack instanceof net.minecraft.server.packs.VanillaPackResources || pack.isBuiltin() && Set.of("bundle", "trade_rebalance", "update_1_21").contains(pack.packId());*/
+    //?} else if >=1.19.3 {
+    /*return pack instanceof net.minecraft.server.packs.VanillaPackResources || pack.isBuiltin() && Set.of("bundle", "trade_rebalance", "update_1_21").contains(Packs.id(pack));
+    *///?} else
+    /*return pack instanceof net.minecraft.server.packs.VanillaPackResources;*/
   }
 
   private static void checkOwnFiles(PackResources own) {
     Set<Identifier> files = new HashSet<>();
-    for (String folder : List.of("worldgen", "structure")) own.listResources(PackType.SERVER_DATA, Identifier.DEFAULT_NAMESPACE, folder, (id, supplier) -> files.add(id));
+    for (String folder : List.of("worldgen", "structure")) Packs.list(own, PackType.SERVER_DATA, Identifier.DEFAULT_NAMESPACE, folder, (id, supplier) -> files.add(id));
     Set<Identifier> grouped = GROUPS.stream().flatMap(group -> group.files().stream()).filter(file -> file.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)).collect(Collectors.toSet());
     if (!files.equals(grouped)) throw new IllegalStateException(StructureModernizer.MOD_ID + " overrides " + new TreeSet<>(files) + " but its fallback groups cover " + new TreeSet<>(grouped));
   }
@@ -187,12 +194,12 @@ public final class Fallbacks {
     if (ownReferences != null) return ownReferences;
     Set<Identifier> references = new HashSet<>();
     for (String namespace : own.getNamespaces(PackType.SERVER_DATA)) {
-      own.listResources(PackType.SERVER_DATA, namespace, "worldgen", (id, supplier) -> {
+      Packs.list(own, PackType.SERVER_DATA, namespace, "worldgen", (id, supplier) -> {
         if (!id.getPath().endsWith(".json")) return;
         try (InputStream in = supplier.get(); Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
           collectReferences(JsonParser.parseReader(reader), references);
         } catch (IOException e) {
-          throw new UncheckedIOException("could not read " + id + " from " + own.packId(), e);
+          throw new UncheckedIOException("could not read " + id + " from " + Packs.id(own), e);
         }
       });
     }
@@ -291,7 +298,7 @@ public final class Fallbacks {
 
   private static Group feature(List<String> names, List<String> folders, Class<?>... classes) {
     List<Identifier> ids = names.stream().map(Identifier::parse).toList();
-    return new Group(ids, ids.stream().flatMap(id -> folders.stream().map(folder -> id.withPath(folder + id.getPath() + ".json"))).toList(), null, List.of(classes));
+    return new Group(ids, ids.stream().flatMap(id -> folders.stream().map(folder -> Identifier.fromNamespaceAndPath(id.getNamespace(), folder + id.getPath() + ".json"))).toList(), null, List.of(classes));
   }
 
   private record Group(List<Identifier> ids, List<Identifier> files, String templates, List<Class<?>> classes) {
@@ -301,8 +308,11 @@ public final class Fallbacks {
 
     Set<Identifier> watchedFiles(List<PackResources> vanilla, Set<Identifier> ownReferences) {
       Set<Identifier> watched = new HashSet<>(files);
-      if (templates != null) for (PackResources pack : vanilla) pack.listResources(PackType.SERVER_DATA, Identifier.DEFAULT_NAMESPACE, "structure/" + templates, (file, supplier) -> {
+      if (templates != null) for (PackResources pack : vanilla) Packs.list(pack, PackType.SERVER_DATA, Identifier.DEFAULT_NAMESPACE, "structure/" + templates, (file, supplier) -> {
+        //? if >=1.19.3 {
         Identifier template = TEMPLATES.fileToId(file);
+        //?} else
+        /*Identifier template = Identifier.fromNamespaceAndPath(file.getNamespace(), file.getPath().substring(file.getPath().indexOf('/') + 1, file.getPath().length() - ".nbt".length()));*/
         if (!template.equals(UNUSED_TEMPLATE) && !ownReferences.contains(template)) watched.add(file);
       });
       return watched;

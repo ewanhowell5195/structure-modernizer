@@ -17,7 +17,10 @@ public class StructureModernizerForge {
     Registrar.register(modBus);
     modBus.addListener((GatherDataEvent event) -> {
       for (Block block : BuiltInRegistries.BLOCK) block.getStateDefinition().getPossibleStates().forEach(BlockState::initCache);
+      //? if >=1.19.3 {
       event.getGenerator().addProvider(event.includeServer(), new StructureProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+      //?} else
+      /*event.getGenerator().addProvider(event.includeServer(), new StructureProvider(event.getGenerator()));*/
     });
   }
 }

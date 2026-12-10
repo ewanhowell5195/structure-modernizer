@@ -66,17 +66,17 @@ final class OtherMods {
   static Map<String, Set<String>> lithostitchedLists(List<PackResources> packs) {
     Map<String, Set<String>> touched = new HashMap<>();
     for (PackResources pack : packs) {
-      String cause = "pack " + pack.packId();
+      String cause = "pack " + Packs.id(pack);
       if (!LITHOSTITCHED.equals(Platform.modId(pack))) {
-        pack.listResources(PackType.SERVER_DATA, LITHOSTITCHED, "worldgen/processor_list", (file, supplier) -> add(touched, file, "worldgen/processor_list/", cause));
-        pack.listResources(PackType.SERVER_DATA, LITHOSTITCHED, "lithostitched/template_list", (file, supplier) -> add(touched, file, "lithostitched/template_list/", cause));
+        Packs.list(pack, PackType.SERVER_DATA, LITHOSTITCHED, "worldgen/processor_list", (file, supplier) -> add(touched, file, "worldgen/processor_list/", cause));
+        Packs.list(pack, PackType.SERVER_DATA, LITHOSTITCHED, "lithostitched/template_list", (file, supplier) -> add(touched, file, "lithostitched/template_list/", cause));
       }
-      for (String namespace : pack.getNamespaces(PackType.SERVER_DATA)) pack.listResources(PackType.SERVER_DATA, namespace, "lithostitched/worldgen_modifier", (file, supplier) -> {
+      for (String namespace : pack.getNamespaces(PackType.SERVER_DATA)) Packs.list(pack, PackType.SERVER_DATA, namespace, "lithostitched/worldgen_modifier", (file, supplier) -> {
         if (!file.getPath().endsWith(".json")) return;
         try (InputStream in = supplier.get(); Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
           for (String target : modifierTargets(JsonParser.parseReader(reader))) touched.computeIfAbsent(target, key -> new TreeSet<>()).add(cause);
         } catch (IOException e) {
-          throw new UncheckedIOException("could not read " + file + " from " + pack.packId(), e);
+          throw new UncheckedIOException("could not read " + file + " from " + Packs.id(pack), e);
         }
       });
     }

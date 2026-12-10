@@ -1,0 +1,123 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_1",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_2",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_3",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_4",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_5",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_6",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_7",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_8",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_9",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/portal_10",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 57
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/giant_portal_1",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/giant_portal_2",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:ruined_portal/giant_portal_3",
+        "processors": "structure_modernizer:ruined_portal/surface",
+        "projection": "rigid"
+      },
+      "weight": 10
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:ruined_portal/surface"
+}

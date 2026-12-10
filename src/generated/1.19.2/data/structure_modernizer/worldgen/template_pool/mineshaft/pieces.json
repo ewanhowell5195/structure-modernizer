@@ -1,0 +1,874 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_straight",
+        "location": "structure_modernizer:mineshaft/corridor_2_straight",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 14
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_straight",
+        "location": "structure_modernizer:mineshaft/corridor_2_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_straight",
+        "location": "structure_modernizer:mineshaft/corridor_1_straight",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_straight",
+        "location": "structure_modernizer:mineshaft/corridor_1_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_left",
+        "location": "structure_modernizer:mineshaft/corridor_2_left",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_left",
+        "location": "structure_modernizer:mineshaft/corridor_2_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_left",
+        "location": "structure_modernizer:mineshaft/corridor_1_left",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_left",
+        "location": "structure_modernizer:mineshaft/corridor_1_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_right",
+        "location": "structure_modernizer:mineshaft/corridor_2_right",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_right",
+        "location": "structure_modernizer:mineshaft/corridor_2_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_right",
+        "location": "structure_modernizer:mineshaft/corridor_1_right",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_2_right",
+        "location": "structure_modernizer:mineshaft/corridor_1_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_straight",
+        "location": "structure_modernizer:mineshaft/corridor_3_straight",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 14
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_straight",
+        "location": "structure_modernizer:mineshaft/corridor_3_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_straight",
+        "location": "structure_modernizer:mineshaft/corridor_2_straight",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_straight",
+        "location": "structure_modernizer:mineshaft/corridor_2_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_straight",
+        "location": "structure_modernizer:mineshaft/corridor_1_straight",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_straight",
+        "location": "structure_modernizer:mineshaft/corridor_1_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_left",
+        "location": "structure_modernizer:mineshaft/corridor_3_left",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_left",
+        "location": "structure_modernizer:mineshaft/corridor_3_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_left",
+        "location": "structure_modernizer:mineshaft/corridor_2_left",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_left",
+        "location": "structure_modernizer:mineshaft/corridor_2_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_left",
+        "location": "structure_modernizer:mineshaft/corridor_1_left",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_left",
+        "location": "structure_modernizer:mineshaft/corridor_1_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_right",
+        "location": "structure_modernizer:mineshaft/corridor_3_right",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_right",
+        "location": "structure_modernizer:mineshaft/corridor_3_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_right",
+        "location": "structure_modernizer:mineshaft/corridor_2_right",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_right",
+        "location": "structure_modernizer:mineshaft/corridor_2_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_right",
+        "location": "structure_modernizer:mineshaft/corridor_1_right",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_3_right",
+        "location": "structure_modernizer:mineshaft/corridor_1_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_4_straight",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 14
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_4_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_3_straight",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_3_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_2_straight",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_2_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_1_straight",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_straight",
+        "location": "structure_modernizer:mineshaft/corridor_1_straight_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_4_left",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_4_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_3_left",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_3_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_2_left",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_2_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_1_left",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_left",
+        "location": "structure_modernizer:mineshaft/corridor_1_left_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_4_right",
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_4_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_3_right",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_3_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_2_right",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_2_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_1_right",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "corridor_4_right",
+        "location": "structure_modernizer:mineshaft/corridor_1_right_flush",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/corridor",
+        "projection": "rigid",
+        "rotations": [
+          "180",
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:mineshaft/stairs",
+        "processors": "structure_modernizer:mineshaft/carve",
+        "projection": "rigid"
+      },
+      "weight": 12
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "crossing",
+        "location": "structure_modernizer:mineshaft/crossing",
+        "processors": "structure_modernizer:mineshaft/crossing",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "180"
+        ]
+      },
+      "weight": 18
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "crossing",
+        "location": "structure_modernizer:mineshaft/crossing_sides_first",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/crossing",
+        "projection": "rigid",
+        "rotations": [
+          "clockwise_90",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "crossing_tall",
+        "location": "structure_modernizer:mineshaft/crossing_tall",
+        "processors": "structure_modernizer:mineshaft/crossing",
+        "projection": "rigid",
+        "rotations": [
+          "none",
+          "180"
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "group": "crossing_tall",
+        "location": "structure_modernizer:mineshaft/crossing_tall_sides_first",
+        "only_after_group_misfit": true,
+        "processors": "structure_modernizer:mineshaft/crossing",
+        "projection": "rigid",
+        "rotations": [
+          "clockwise_90",
+          "counterclockwise_90"
+        ]
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:mineshaft/pieces"
+}

@@ -1,0 +1,132 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_1",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_2",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_3",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_4",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_5",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_6",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_7",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_8",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_9",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_10",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_11",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_12",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_13",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:nether_fossil/fossil_14",
+        "processors": "structure_modernizer:nether_fossil",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:nether_fossil"
+}

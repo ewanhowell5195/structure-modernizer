@@ -1,0 +1,87 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/2_pieces",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 8
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/2_pieces_doors_1",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/3_pieces",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/3_pieces_doors_1",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/3_pieces_doors_2",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/4_pieces",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/4_pieces_doors_1",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/4_pieces_doors_2",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:branch_pool_element",
+        "location": "structure_modernizer:end_city/tower/4_pieces_doors_3",
+        "processors": "structure_modernizer:end_city",
+        "projection": "rigid"
+      },
+      "weight": 6
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:end_city/tower"
+}

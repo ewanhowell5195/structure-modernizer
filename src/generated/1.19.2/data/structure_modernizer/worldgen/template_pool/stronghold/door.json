@@ -1,0 +1,59 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "location": "structure_modernizer:stronghold/door/wood_door",
+        "processors": "structure_modernizer:stronghold/door",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "location": "structure_modernizer:stronghold/door/wood_door",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/door",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "location": "structure_modernizer:stronghold/door/grates",
+        "processors": "structure_modernizer:stronghold/door",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "location": "structure_modernizer:stronghold/door/iron_door",
+        "processors": "structure_modernizer:stronghold/door",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "structure_modernizer:limited_pool_element",
+        "location": "structure_modernizer:stronghold/door/iron_door",
+        "mirror": "front_back",
+        "processors": "structure_modernizer:stronghold/door",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:stronghold/door"
+}

@@ -1,0 +1,51 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/2x2_b1",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/2x2_b2",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:woodland_mansion/2x2_b3",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/2x2_b4",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "structure_modernizer:woodland_mansion/2x2_b5",
+        "processors": "structure_modernizer:update_shapes",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:woodland_mansion/upper_floors/rooms/2x2"
+}

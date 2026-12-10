@@ -1,6 +1,7 @@
 package com.ewanhowell.structuremodernizer.mixin;
 
 import java.util.List;
+//? if >=1.20.3
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.util.RandomSource;

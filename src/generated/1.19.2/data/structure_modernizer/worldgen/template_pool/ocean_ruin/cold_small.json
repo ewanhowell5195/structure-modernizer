@@ -1,0 +1,222 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_1",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_1",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_1",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_2",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_2",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_2",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_3",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_3",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_3",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_4",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_4",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_4",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_5",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_5",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_5",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_6",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_6",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_6",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_7",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_7",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_7",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/brick_8",
+            "processors": "structure_modernizer:ocean_ruin/cold_small",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/cracked_8",
+            "processors": "structure_modernizer:ocean_ruin/cold_cracked",
+            "projection": "rigid"
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "structure_modernizer:ocean_ruin/mossy_8",
+            "processors": "structure_modernizer:ocean_ruin/cold_mossy",
+            "projection": "rigid"
+          }
+        ],
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "structure_modernizer:ocean_ruin/cold_small"
+}
