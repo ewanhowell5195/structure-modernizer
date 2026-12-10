@@ -132,7 +132,7 @@ public class ModernJigsawStructure extends Structure {
     int centerX = (box.maxX() + box.minX()) / 2;
     int centerY = box.minY() + centerPiece.getGroundLevelDelta();
     int centerZ = (box.maxZ() + box.minZ()) / 2;
-    //? if >=26.3 {
+    //? if >=26.2 {
     int horizontal = settings.getMaxDistanceFromCenter().horizontal();
     int vertical = settings.getMaxDistanceFromCenter().vertical();
     //?} else {

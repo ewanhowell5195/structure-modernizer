@@ -1,0 +1,273 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:protected_blocks",
+      "value": "#structure_modernizer:mineshaft/supports"
+    },
+    {
+      "blocks": [
+        "minecraft:brown_stained_glass",
+        "minecraft:black_stained_glass"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "processor_type": "structure_modernizer:below_surface"
+    },
+    {
+      "blocks": [
+        "minecraft:cyan_stained_glass",
+        "minecraft:red_stained_glass",
+        "minecraft:magenta_stained_glass",
+        "minecraft:purple_stained_glass"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "otherwise": {
+        "Name": "minecraft:blue_stained_glass"
+      },
+      "processor_type": "structure_modernizer:below_surface"
+    },
+    {
+      "blocks": [
+        "minecraft:light_gray_stained_glass",
+        "minecraft:gray_stained_glass"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "otherwise": {
+        "Name": "minecraft:white_stained_glass"
+      },
+      "processor_type": "structure_modernizer:below_surface"
+    },
+    {
+      "blocks": [
+        "minecraft:yellow_stained_glass"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "otherwise": {
+        "Name": "minecraft:pink_stained_glass"
+      },
+      "processor_type": "structure_modernizer:below_surface"
+    },
+    {
+      "lists": [
+        {
+          "processors": "structure_modernizer:mineshaft/corridor_plain",
+          "weight": 132
+        },
+        {
+          "processors": "structure_modernizer:mineshaft/corridor_rails",
+          "weight": 69
+        },
+        {
+          "processors": "structure_modernizer:mineshaft/corridor_spider_0",
+          "weight": 2
+        },
+        {
+          "processors": "structure_modernizer:mineshaft/corridor_spider_1",
+          "weight": 2
+        },
+        {
+          "processors": "structure_modernizer:mineshaft/corridor_spider_2",
+          "weight": 2
+        }
+      ],
+      "processor_type": "structure_modernizer:weighted_list"
+    },
+    {
+      "blocks": [
+        "minecraft:cobweb"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:below_surface"
+    },
+    {
+      "blocks": [
+        {
+          "Name": "minecraft:white_stained_glass"
+        }
+      ],
+      "processor_type": "minecraft:block_ignore"
+    },
+    {
+      "biomes": "#minecraft:mineshaft_blocking",
+      "depth": 0,
+      "processor_type": "structure_modernizer:avoid_liquid"
+    },
+    {
+      "blocks": [
+        "minecraft:oak_planks",
+        "minecraft:oak_fence"
+      ],
+      "links": [
+        "minecraft:green_stained_glass",
+        "minecraft:light_blue_stained_glass"
+      ],
+      "min_span": 3,
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:require_ceiling"
+    },
+    {
+      "blocks": [
+        "minecraft:green_stained_glass"
+      ],
+      "processor_type": "structure_modernizer:require",
+      "state": {
+        "Name": "minecraft:cave_air"
+      },
+      "test": {
+        "type": "always"
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:light_blue_stained_glass"
+      ],
+      "processor_type": "structure_modernizer:require",
+      "test": {
+        "type": "not",
+        "test": {
+          "type": "always"
+        }
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:brown_stained_glass"
+      ],
+      "processor_type": "structure_modernizer:require",
+      "state": {
+        "Name": "minecraft:oak_planks"
+      },
+      "test": {
+        "type": "not",
+        "test": {
+          "type": "face_sturdy",
+          "face": "up"
+        }
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:rail"
+      ],
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:require",
+      "test": {
+        "type": "block",
+        "include_piece": true,
+        "predicate": "solid_render",
+        "side": "below"
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:yellow_stained_glass",
+        "minecraft:lime_stained_glass"
+      ],
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:require",
+      "test": {
+        "type": "block",
+        "predicate": "not_air",
+        "side": "below"
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:black_stained_glass"
+      ],
+      "cap": {
+        "Name": "minecraft:oak_planks"
+      },
+      "chain": {
+        "Name": "minecraft:iron_chain"
+      },
+      "max_chain_height": 50,
+      "max_pillar_height": 20,
+      "pillar": {
+        "Name": "minecraft:oak_log"
+      },
+      "pillar_avoids": [
+        "minecraft:lava"
+      ],
+      "post": {
+        "Name": "minecraft:oak_fence"
+      },
+      "processor_type": "structure_modernizer:support_column",
+      "replaceable": "#structure_modernizer:column_replaceable"
+    },
+    {
+      "blocks": [
+        "minecraft:light_gray_stained_glass",
+        "minecraft:gray_stained_glass"
+      ],
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:require",
+      "state": {
+        "Name": "minecraft:cobweb"
+      },
+      "test": {
+        "type": "sturdy_neighbors",
+        "min": 2
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:wall_torch"
+      ],
+      "otherwise": {
+        "Name": "minecraft:cave_air"
+      },
+      "processor_type": "structure_modernizer:require",
+      "test": {
+        "type": "attached",
+        "blocks": [
+          "minecraft:oak_planks"
+        ]
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:yellow_stained_glass"
+      ],
+      "entity": {
+        "LootTable": "minecraft:chests/abandoned_mineshaft",
+        "id": "minecraft:chest_minecart"
+      },
+      "processor_type": "structure_modernizer:spawn_entity",
+      "state": {
+        "Name": "minecraft:rail"
+      }
+    },
+    {
+      "blocks": [
+        "minecraft:lime_stained_glass"
+      ],
+      "entity": {
+        "LootTable": "minecraft:chests/abandoned_mineshaft",
+        "id": "minecraft:chest_minecart"
+      },
+      "processor_type": "structure_modernizer:spawn_entity",
+      "state": {
+        "Name": "minecraft:rail",
+        "Properties": {
+          "shape": "east_west",
+          "waterlogged": "false"
+        }
+      }
+    },
+    {
+      "processor_type": "structure_modernizer:post_process",
+      "update_shapes": "#structure_modernizer:shape_check"
+    }
+  ]
+}

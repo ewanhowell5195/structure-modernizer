@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-//? if >=26.3 {
+//? if >=26.2 {
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -57,13 +57,13 @@ public class SpawnEntityProcessor extends ModProcessor {
       BlockPos pos = info.pos();
       out.add(new StructureTemplate.StructureBlockInfo(pos, state.orElseGet(() -> pos.getY() > level.getSeaLevel() ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState()), null));
       if (chunkBB != null && !chunkBB.isInside(pos)) return;
-      //? if >=26.3 {
+      //? if >=1.21.3 {
       Entity spawned = type.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
       //?} else {
       /*Entity spawned = type.create(level.getLevel());
       *///?}
       if (spawned == null) throw new IllegalStateException("could not create " + BuiltInRegistries.ENTITY_TYPE.getKey(type) + " at " + pos);
-      //? if >=26.3 {
+      //? if >=1.21.5 {
       spawned.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
       //?} else {
       /*spawned.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
@@ -78,7 +78,7 @@ public class SpawnEntityProcessor extends ModProcessor {
   }
 
   private void applyData(ServerLevelAccessor level, Entity spawned) {
-    //? if >=26.3 {
+    //? if >=26.2 {
     TagValueOutput saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
     spawned.saveWithoutId(saved);
     spawned.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), saved.buildResult().merge(entity)));

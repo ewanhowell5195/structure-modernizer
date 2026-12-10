@@ -125,7 +125,7 @@ public class LimitedJigsawStructure extends Structure {
     List<StructurePiece> pieces = List.of();
     boolean complete = false;
     for (int layout = 0; layout < MAX_LAYOUTS && !complete; layout++) {
-      //? if >=26.3 {
+      //? if >=26.2 {
       context.random().setLargeFeatureSeed(context.seed() + layout, chunkPos.x(), chunkPos.z());
       //?} else
       /*context.random().setLargeFeatureSeed(context.seed() + layout, chunkPos.x, chunkPos.z);*/
@@ -140,7 +140,7 @@ public class LimitedJigsawStructure extends Structure {
 
   private Optional<Structure.GenerationStub> layOut(Structure.GenerationContext context) {
     BlockPos position = chunkOffset.at(context.chunkPos(), Compat.sample(startHeight, context.random(), context.chunkGenerator(), context.heightAccessor()));
-    //? if >=26.3 {
+    //? if >=26.2 {
     return JigsawPlacement.addPieces(context, startPool, startJigsawName, maxDepth, position, false, Optional.empty(), new JigsawStructure.MaxDistance(maxDistanceFromCenter, maxVerticalDistanceFromCenter.orElse(maxDistanceFromCenter)), PoolAliasLookup.EMPTY, DimensionPadding.ZERO, liquidSettings);
     //?} else {
     /*WorldgenRandom random = context.random();

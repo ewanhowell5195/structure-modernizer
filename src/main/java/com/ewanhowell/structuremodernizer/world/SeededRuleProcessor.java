@@ -22,7 +22,7 @@ public class SeededRuleProcessor extends ModProcessor {
     LevelReader level = placement.level();
     RandomSource random = random(level, processedBlockInfo.pos());
     for (ProcessorRule rule : rules) {
-      //? if >=26.3 {
+      //? if >=26.2 {
       boolean matches = rule.test(level, processedBlockInfo.state(), placement.templateRelativePos(), processedBlockInfo.pos(), placement.referencePos(), random);
       //?} else {
       /*boolean matches = rule.test(processedBlockInfo.state(), level.getBlockState(processedBlockInfo.pos()), placement.templateRelativePos(), processedBlockInfo.pos(), placement.referencePos(), random);

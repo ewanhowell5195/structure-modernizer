@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BuriedTreasure {
-  //? if >=26.3 {
+  //? if >=26.2 {
   private static final String OPEN = "[\"minecraft:air\", \"minecraft:cave_air\", \"minecraft:void_air\", \"minecraft:water\", \"minecraft:lava\"]";
   //?} else
   /*private static final String OPEN = "[{ \"Name\": \"minecraft:air\" }, { \"Name\": \"minecraft:cave_air\" }, { \"Name\": \"minecraft:void_air\" }, { \"Name\": \"minecraft:water\", \"Properties\": { \"level\": \"0\" } }, { \"Name\": \"minecraft:lava\", \"Properties\": { \"level\": \"0\" } }]";*/

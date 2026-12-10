@@ -26,7 +26,7 @@ neoForge {
 			programArgument("--nogui")
 		}
 		register("datagen") {
-			if (sc.current.parsed >= "26.3") serverData() else data()
+			if (sc.current.parsed >= "1.21.4") serverData() else data()
 			gameDirectory = file("run/data")
 			programArguments.addAll("--mod", sc.properties["mod.id"], "--server", "--output", mod.datagenOutput.get().asFile.absolutePath)
 		}

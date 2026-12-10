@@ -23,11 +23,11 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-//? if <26.3 {
+//? if <26.2 {
 /*import net.minecraft.core.registries.BuiltInRegistries;
 *///?}
 
-//? if >=26.3 {
+//? if >=26.2 {
 public abstract class ModProcessor implements StructureProcessor {
 //?} else {
 /*public abstract class ModProcessor extends StructureProcessor {
@@ -104,7 +104,7 @@ public abstract class ModProcessor implements StructureProcessor {
   public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, StructureTemplate template) {
     return processBlock(new Placement(level, targetPosition, referencePos, originalBlockInfo.pos(), originalBlockInfo, settings, template), processedBlockInfo);
   }
-  *///?} else if >=26.3 {
+  *///?} else if >=26.2 {
   @Override
   public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings) {
     return processBlock(new Placement(level, targetPosition, referencePos, templateRelativePos, null, settings, null), processedBlockInfo);
@@ -120,7 +120,7 @@ public abstract class ModProcessor implements StructureProcessor {
     public StructureTemplate.StructureBlockInfo apply(StructureProcessor processor, StructureTemplate.StructureBlockInfo processedBlockInfo) {
       //? if neoforge {
       /*return processor.process(level, targetPosition, referencePos, originalBlockInfo, processedBlockInfo, settings, template);
-      *///?} else if >=26.3 {
+      *///?} else if >=26.2 {
       return processor.processBlock(level, targetPosition, referencePos, templateRelativePos, processedBlockInfo, settings);
       //?} else {
       /*return processor.processBlock(level, targetPosition, referencePos, originalBlockInfo, processedBlockInfo, settings);

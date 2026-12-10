@@ -33,6 +33,14 @@ public final class Jigsaws {
     return nbt(jigsaw).getInt("selection_priority");
   }
 
+  public static BlockPos pos(StructureTemplate.StructureBlockInfo jigsaw) {
+    return jigsaw.pos();
+  }
+
+  public static BlockState state(StructureTemplate.StructureBlockInfo jigsaw) {
+    return jigsaw.state();
+  }
+
   public static StructureTemplate.StructureBlockInfo withInfo(StructureTemplate.StructureBlockInfo jigsaw, BlockPos pos, BlockState state) {
     return new StructureTemplate.StructureBlockInfo(pos, state, jigsaw.nbt());
   }

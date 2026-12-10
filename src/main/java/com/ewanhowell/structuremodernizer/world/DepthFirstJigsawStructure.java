@@ -133,7 +133,7 @@ public class DepthFirstJigsawStructure extends Structure {
     for (StructureTemplate.JigsawBlockInfo jigsaw : exits(layout, piece)) {
       int childDepth = depth + poolDepth.getOrDefault(Jigsaws.pool(jigsaw).identifier(), 1);
       if (childDepth > maxDepth) continue;
-      BlockPos target = jigsaw.pos().relative(JigsawBlock.getFrontFacing(jigsaw.state()));
+      BlockPos target = Jigsaws.pos(jigsaw).relative(JigsawBlock.getFrontFacing(Jigsaws.state(jigsaw)));
       if (Math.abs(target.getX() - originX) > maxDistanceFromCenter || Math.abs(target.getZ() - originZ) > maxDistanceFromCenter) continue;
       Optional<Holder.Reference<StructureTemplatePool>> pool = Compat.holder(layout.pools, Jigsaws.pool(jigsaw));
       if (pool.isEmpty()) continue;
@@ -177,10 +177,10 @@ public class DepthFirstJigsawStructure extends Structure {
   }
 
   private Entry entry(Layout layout, StructureTemplate.JigsawBlockInfo jigsaw, StructurePoolElement element, Entry previous) {
-    if (previous != null && !(element instanceof LimitedPoolElement limited && !limited.allowsRotation(previous.rotation))) for (StructureTemplate.JigsawBlockInfo entry : element.getShuffledJigsawBlocks(layout.templates, BlockPos.ZERO, previous.rotation, layout.random)) if (entry.pos().equals(previous.pos) && JigsawBlock.canAttach(jigsaw, entry)) return previous;
+    if (previous != null && !(element instanceof LimitedPoolElement limited && !limited.allowsRotation(previous.rotation))) for (StructureTemplate.JigsawBlockInfo entry : element.getShuffledJigsawBlocks(layout.templates, BlockPos.ZERO, previous.rotation, layout.random)) if (Jigsaws.pos(entry).equals(previous.pos) && JigsawBlock.canAttach(jigsaw, entry)) return previous;
     for (Rotation rotation : Rotation.getShuffled(layout.random)) {
       if (element instanceof LimitedPoolElement limited && !limited.allowsRotation(rotation)) continue;
-      for (StructureTemplate.JigsawBlockInfo entry : element.getShuffledJigsawBlocks(layout.templates, BlockPos.ZERO, rotation, layout.random)) if (JigsawBlock.canAttach(jigsaw, entry)) return new Entry(rotation, entry.pos());
+      for (StructureTemplate.JigsawBlockInfo entry : element.getShuffledJigsawBlocks(layout.templates, BlockPos.ZERO, rotation, layout.random)) if (JigsawBlock.canAttach(jigsaw, entry)) return new Entry(rotation, Jigsaws.pos(entry));
     }
     return null;
   }

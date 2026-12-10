@@ -46,7 +46,7 @@ public abstract class DelegatingProcessor extends ModProcessor {
 
   @Override
   public boolean evaluatesEntirePieceState() {
-    //? if >=26.3 {
+    //? if >=26.2 {
     return allProcessors().stream().anyMatch(StructureProcessor::evaluatesEntirePieceState);
     //?} else
     /*return allProcessors().stream().anyMatch(processor -> processor instanceof ModProcessor mod && mod.evaluatesEntirePieceState());*/

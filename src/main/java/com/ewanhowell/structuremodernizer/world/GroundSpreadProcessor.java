@@ -105,7 +105,9 @@ public class GroundSpreadProcessor extends ModProcessor {
   private BlockState pick(ServerLevelAccessor level, RandomSource random, BlockPos pos) {
     //? if >=26.3 {
     return state.getState(level, random, pos);
-    //?} else {
+    //?} else if >=26.1 {
+    /*return state.getState((net.minecraft.world.level.WorldGenLevel) level, random, pos);
+    *///?} else {
     /*return state.getState(random, pos);
     *///?}
   }

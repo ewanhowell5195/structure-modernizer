@@ -91,7 +91,7 @@ public final class StructureModernizer {
   }
 
   public static <P extends StructureProcessor> void processor(String name, MapCodec<P> codec) {
-    //? if >=26.3 {
+    //? if >=26.2 {
     Registrar.register(BuiltInRegistries.STRUCTURE_PROCESSOR, name, () -> codec);
     //?} else {
     /*Registrar.register(BuiltInRegistries.STRUCTURE_PROCESSOR, name, () -> (net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType<P>) () -> codec);

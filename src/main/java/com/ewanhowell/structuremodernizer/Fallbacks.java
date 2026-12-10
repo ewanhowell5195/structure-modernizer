@@ -104,7 +104,7 @@ public final class Fallbacks {
     feature(List.of("end_spike"), List.of(FEATURE_FOLDER), net.minecraft.world.level.levelgen.feature.EndSpikeFeature.class),
     feature(List.of("end_podium_active", "end_podium_inactive"), List.of(FEATURE_FOLDER), EndPodiumFeature.class)
     //?} else {
-    /*feature(List.of("end_spike"), List.of(FEATURE_FOLDER), net.minecraft.world.level.levelgen.feature.SpikeFeature.class),
+    /*feature(List.of("end_spike"), List.of(FEATURE_FOLDER), net.minecraft.world.level.levelgen.feature.EndSpikeFeature.class),
     feature(List.of(StructureModernizer.MOD_ID + ":end_podium_active", StructureModernizer.MOD_ID + ":end_podium_inactive"), List.of(FEATURE_FOLDER), EndPodiumFeature.class),
     feature(List.of("desert_well"), List.of(FEATURE_FOLDER, "worldgen/placed_feature/"), net.minecraft.world.level.levelgen.feature.DesertWellFeature.class)
     *///?}

@@ -50,12 +50,12 @@ public final class JigsawPieces {
   }
 
   public static BlockPos anchor(StructureTemplateManager templates, StructurePoolElement element, BlockPos position, Rotation rotation, RandomSource random, Identifier name) {
-    return element.getShuffledJigsawBlocks(templates, position, rotation, random).stream().filter(jigsaw -> name.equals(Jigsaws.name(jigsaw))).findFirst().orElseThrow(() -> new IllegalStateException("no start jigsaw " + name + " in " + element)).pos();
+    return element.getShuffledJigsawBlocks(templates, position, rotation, random).stream().filter(jigsaw -> name.equals(Jigsaws.name(jigsaw))).findFirst().map(Jigsaws::pos).orElseThrow(() -> new IllegalStateException("no start jigsaw " + name + " in " + element));
   }
 
   public static List<StructureTemplate.JigsawBlockInfo> mirrored(StructureTemplate template, BlockPos position, Rotation rotation, Mirror mirror, RandomSource random) {
     List<StructureTemplate.JigsawBlockInfo> jigsaws = new ArrayList<>();
-    for (StructureTemplate.JigsawBlockInfo jigsaw : Jigsaws.of(template, BlockPos.ZERO, Rotation.NONE)) jigsaws.add(Jigsaws.withInfo(jigsaw, StructureTemplate.transform(jigsaw.pos(), mirror, rotation, BlockPos.ZERO).offset(position), jigsaw.state().mirror(mirror).rotate(rotation)));
+    for (StructureTemplate.JigsawBlockInfo jigsaw : Jigsaws.of(template, BlockPos.ZERO, Rotation.NONE)) jigsaws.add(Jigsaws.withInfo(jigsaw, StructureTemplate.transform(Jigsaws.pos(jigsaw), mirror, rotation, BlockPos.ZERO).offset(position), Jigsaws.state(jigsaw).mirror(mirror).rotate(rotation)));
     Util.shuffle(jigsaws, random);
     jigsaws.sort(Comparator.comparingInt(Jigsaws::selectionPriority).reversed());
     return jigsaws;

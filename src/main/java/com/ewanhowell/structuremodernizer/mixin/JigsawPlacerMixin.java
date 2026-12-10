@@ -1,5 +1,6 @@
 package com.ewanhowell.structuremodernizer.mixin;
 
+import com.ewanhowell.structuremodernizer.world.Jigsaws;
 import com.ewanhowell.structuremodernizer.world.LimitedJigsawStructure;
 import com.ewanhowell.structuremodernizer.world.LimitedPoolElement;
 import com.ewanhowell.structuremodernizer.world.Weighted;
@@ -102,7 +103,7 @@ public abstract class JigsawPlacerMixin {
   private boolean structureModernizer$fillsGap(StructurePoolElement element, BlockPos exit, Direction direction, StructureTemplate.JigsawBlockInfo source, int reach) {
     for (Rotation rotation : Rotation.values()) for (StructureTemplate.JigsawBlockInfo target : element.getShuffledJigsawBlocks(structureTemplateManager, BlockPos.ZERO, rotation, random)) {
       if (!JigsawBlock.canAttach(source, target)) continue;
-      BoundingBox box = element.getBoundingBox(structureTemplateManager, exit.subtract(target.pos()), rotation);
+      BoundingBox box = element.getBoundingBox(structureTemplateManager, exit.subtract(Jigsaws.pos(target)), rotation);
       BoundingBox probe = BoundingBox.encapsulatingBoxes(List.of(box, box.moved(direction.getStepX() * reach, 0, direction.getStepZ() * reach))).orElseThrow();
       BoundingBox back = box.moved(-direction.getStepX(), 0, -direction.getStepZ());
       BoundingBox before = new BoundingBox(Math.max(box.minX(), back.minX()), box.minY(), Math.max(box.minZ(), back.minZ()), Math.min(box.maxX(), back.maxX()), box.maxY(), Math.min(box.maxZ(), back.maxZ()));

@@ -28,7 +28,7 @@ import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStr
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.storage.LevelResource;
-//? if >=26.3 {
+//? if >=26.2 {
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 //?}
@@ -58,7 +58,7 @@ public class WorldHarness implements ModInitializer {
   }
 
   private static List<Area> areas(MinecraftServer server, int wanted) {
-    //? if >=26.3 {
+    //? if >=26.2 {
     List<Holder.Reference<Structure>> structures = server.registryAccess().lookupOrThrow(Registries.STRUCTURE).listElements().filter(WorldHarness::ours).sorted(Comparator.comparing(h -> h.key().identifier().toString())).toList();
     //?} else
     /*List<Holder.Reference<Structure>> structures = server.registryAccess().lookupOrThrow(Registries.STRUCTURE).holders().filter(WorldHarness::ours).sorted(Comparator.comparing(h -> h.key().identifier().toString())).toList();*/
@@ -103,7 +103,7 @@ public class WorldHarness implements ModInitializer {
     Structure structure = holder.value();
     ChunkGenerator generator = level.getChunkSource().getGenerator();
     RandomState randomState = level.getChunkSource().randomState();
-    //? if >=26.3 {
+    //? if >=26.2 {
     Climate.Sampler sampler = randomState.createClimateSampler(SamplerContext.builder().enableCaches().build());
     return structure.generate(holder, level.dimension(), server.registryAccess(), generator, generator.getBiomeSource(), sampler, randomState, server.getStructureTemplateManager(), level.getSeed(), chunkPos, 0, level, structure.biomes()::contains);
     //?} else

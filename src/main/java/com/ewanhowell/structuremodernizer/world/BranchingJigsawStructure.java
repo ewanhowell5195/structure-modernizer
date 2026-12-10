@@ -121,11 +121,11 @@ public class BranchingJigsawStructure extends FootprintStructure {
 
     private boolean attach(StructureTemplate.JigsawBlockInfo jigsaw, StructurePoolElement element, boolean newBranch, boolean required, Branch branch, int depth) {
       if (newBranch && depth + 1 > maxDepth) return !required;
-      BlockPos target = jigsaw.pos().relative(JigsawBlock.getFrontFacing(jigsaw.state()));
+      BlockPos target = Jigsaws.pos(jigsaw).relative(JigsawBlock.getFrontFacing(Jigsaws.state(jigsaw)));
       for (Rotation rotation : Rotation.getShuffled(random)) {
         for (StructureTemplate.JigsawBlockInfo candidate : element.getShuffledJigsawBlocks(templates, BlockPos.ZERO, rotation, random)) {
           if (!JigsawBlock.canAttach(jigsaw, candidate)) continue;
-          PoolElementStructurePiece piece = piece(element, target.subtract(candidate.pos()), rotation);
+          PoolElementStructurePiece piece = piece(element, target.subtract(Jigsaws.pos(candidate)), rotation);
           if (!newBranch) {
             branch.add(piece);
             return grow(piece, branch, depth);

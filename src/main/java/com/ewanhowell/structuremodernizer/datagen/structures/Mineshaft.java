@@ -59,7 +59,7 @@ public final class Mineshaft {
   private static final BlockState CHEST_OPEN = Compat.stainedGlass(DyeColor.PINK).defaultBlockState();
   private static final BlockState CHEST_ACROSS = Compat.stainedGlass(DyeColor.LIME).defaultBlockState();
   private static final List<BlockState> SPAWNERS = List.of(Compat.stainedGlass(DyeColor.RED).defaultBlockState(), Compat.stainedGlass(DyeColor.MAGENTA).defaultBlockState(), Compat.stainedGlass(DyeColor.PURPLE).defaultBlockState());
-  //? if >=26.3 {
+  //? if >=26.2 {
   private static final String CHAIN = "minecraft:iron_chain";
   //?} else
   /*private static final String CHAIN = "minecraft:chain";*/

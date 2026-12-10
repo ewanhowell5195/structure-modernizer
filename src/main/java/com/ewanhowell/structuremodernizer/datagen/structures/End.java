@@ -16,17 +16,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.EndPodiumFeature;
+import net.minecraft.world.level.levelgen.feature.EndSpikeFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 //? if >=26.3 {
 import net.minecraft.world.level.levelgen.feature.EndGatewayFeature;
-import net.minecraft.world.level.levelgen.feature.EndSpikeFeature;
 //?} else {
 /*import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.SpikeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.EndGatewayConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.EndSpikeConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SpikeConfiguration;
 *///?}
 
 public final class End {
@@ -115,7 +114,7 @@ public final class End {
       //? if >=26.3 {
       new EndSpikeFeature(List.of(new EndSpikeFeature.EndSpike(0, 0, radius, height, guarded)), false, Optional.empty()).place(capture.level(), null, capture.random, BlockPos.ZERO);
       //?} else
-      /*Feature.END_SPIKE.place(new FeaturePlaceContext<>(Optional.empty(), capture.level(), null, capture.random, BlockPos.ZERO, new SpikeConfiguration(false, List.of(new SpikeFeature.EndSpike(0, 0, radius, height, guarded)), null)));*/
+      /*Feature.END_SPIKE.place(new FeaturePlaceContext<>(Optional.empty(), capture.level(), null, capture.random, BlockPos.ZERO, new EndSpikeConfiguration(false, List.of(new EndSpikeFeature.EndSpike(0, 0, radius, height, guarded)), null)));*/
       throw new IllegalStateException("end spike " + size + " never placed its crystal");
     } catch (Capture.LevelRequested e) {
       return Template.fromCapture(capture, gen.registries).inBox(new BoundingBox(-radius, 0, -radius, radius, height + 10, radius));
