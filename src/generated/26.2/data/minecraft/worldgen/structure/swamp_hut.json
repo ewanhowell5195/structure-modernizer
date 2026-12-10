@@ -34,25 +34,21 @@
   "spawn_overrides": {
     "creature": {
       "bounding_box": "piece",
-      "spawns": [
-        {
-          "type": "minecraft:cat",
-          "maxCount": 1,
-          "minCount": 1,
-          "weight": 1
-        }
-      ]
+      "spawns": [{
+        "type": "minecraft:cat",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }]
     },
     "monster": {
       "bounding_box": "piece",
-      "spawns": [
-        {
-          "type": "minecraft:witch",
-          "maxCount": 1,
-          "minCount": 1,
-          "weight": 1
-        }
-      ]
+      "spawns": [{
+        "type": "minecraft:witch",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }]
     }
   },
   "start_height": {

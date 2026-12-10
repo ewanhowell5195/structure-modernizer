@@ -3,21 +3,9 @@
   "biome_check_heightmap": "OCEAN_FLOOR_WG",
   "biomes": "#minecraft:has_structure/ocean_monument",
   "grid": {
-    "cell_size": [
-      8,
-      4,
-      8
-    ],
-    "offset": [
-      0,
-      0,
-      0
-    ],
-    "size": [
-      5,
-      3,
-      4
-    ]
+    "cell_size": [8, 4, 8],
+    "offset": [0, 0, 0],
+    "size": [5, 3, 4]
   },
   "jigsaws": {
     "max_distance": 1,
@@ -27,110 +15,56 @@
     {
       "type": "fill",
       "cell": "room",
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        4,
-        1,
-        3
-      ]
+      "from": [0, 0, 0],
+      "to": [4, 1, 3]
     },
     {
       "type": "fill",
       "cell": "room",
-      "from": [
-        1,
-        2,
-        0
-      ],
-      "to": [
-        3,
-        2,
-        1
-      ]
+      "from": [1, 2, 0],
+      "to": [3, 2, 1]
     },
     {
       "type": "fixed_room",
       "position": {
-        "from": [
-          2,
-          0,
-          0
-        ]
+        "from": [2, 0, 0]
       },
-      "size": [
-        1,
-        1,
-        1
-      ],
-      "variants": [
-        {
-          "pool": "structure_modernizer:monument/room/entry/open",
-          "sides": [
-            {
-              "cell": [
-                0,
-                0,
-                0
-              ],
-              "closed": "structure_modernizer:monument/room/entry/closed_south",
-              "side": "south"
-            },
-            {
-              "cell": [
-                0,
-                0,
-                0
-              ],
-              "closed": "structure_modernizer:monument/room/entry/closed_west",
-              "side": "west"
-            },
-            {
-              "cell": [
-                0,
-                0,
-                0
-              ],
-              "closed": "structure_modernizer:monument/room/entry/closed_east",
-              "side": "east"
-            }
-          ]
-        }
-      ]
+      "size": [1, 1, 1],
+      "variants": [{
+        "pool": "structure_modernizer:monument/room/entry/open",
+        "sides": [
+          {
+            "cell": [0, 0, 0],
+            "closed": "structure_modernizer:monument/room/entry/closed_south",
+            "side": "south"
+          },
+          {
+            "cell": [0, 0, 0],
+            "closed": "structure_modernizer:monument/room/entry/closed_west",
+            "side": "west"
+          },
+          {
+            "cell": [0, 0, 0],
+            "closed": "structure_modernizer:monument/room/entry/closed_east",
+            "side": "east"
+          }
+        ]
+      }]
     },
     {
       "type": "fixed_room",
       "position": {
-        "from": [
-          0,
-          0,
-          2
-        ],
-        "to": [
-          3,
-          0,
-          2
-        ]
+        "from": [0, 0, 2],
+        "to": [3, 0, 2]
       },
-      "size": [
-        2,
-        2,
-        2
-      ],
-      "variants": [
-        {
-          "extras": [
-            {
-              "pool": "structure_modernizer:monument/room/core/ceiling"
-            }
-          ],
-          "pool": "structure_modernizer:monument/room/core",
-          "sides": []
-        }
-      ]
+      "size": [2, 2, 2],
+      "variants": [{
+        "extras": [{
+          "pool": "structure_modernizer:monument/room/core/ceiling"
+        }],
+        "pool": "structure_modernizer:monument/room/core",
+        "sides": []
+      }]
     },
     {
       "type": "rooms",
@@ -139,1059 +73,589 @@
         "closes": 2,
         "exits": [
           {
-            "cell": [
-              2,
-              2,
-              0
-            ],
+            "cell": [2, 2, 0],
             "side": "up"
           },
           {
-            "cell": [
-              0,
-              1,
-              0
-            ],
+            "cell": [0, 1, 0],
             "side": "north"
           },
           {
-            "cell": [
-              4,
-              1,
-              0
-            ],
+            "cell": [4, 1, 0],
             "side": "north"
           }
         ],
-        "source": [
-          2,
-          0,
-          0
-        ]
+        "source": [2, 0, 0]
       },
       "fitters": [
         {
           "open": [
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "east"
             },
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "up"
             },
             {
-              "cell": [
-                1,
-                0,
-                0
-              ],
+              "cell": [1, 0, 0],
               "side": "up"
             }
           ],
-          "size": [
-            2,
-            2,
-            1
-          ],
-          "variants": [
-            {
-              "pool": "structure_modernizer:monument/room/double_xy/open",
-              "sides": [
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_000_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_000_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_000_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_000_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_100_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_100_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_100_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_100_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_010_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_010_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_010_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_010_up",
-                  "side": "up"
-                },
-                {
-                  "cell": [
-                    1,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_110_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    1,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_110_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    1,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_110_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    1,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_xy/closed_110_up",
-                  "side": "up"
-                }
-              ]
-            }
-          ]
+          "size": [2, 2, 1],
+          "variants": [{
+            "pool": "structure_modernizer:monument/room/double_xy/open",
+            "sides": [
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_000_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_000_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_000_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_000_down",
+                "side": "down"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_100_north",
+                "side": "north"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_100_south",
+                "side": "south"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_100_east",
+                "side": "east"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_100_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_010_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_010_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_010_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_010_up",
+                "side": "up"
+              },
+              {
+                "cell": [1, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_110_north",
+                "side": "north"
+              },
+              {
+                "cell": [1, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_110_south",
+                "side": "south"
+              },
+              {
+                "cell": [1, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_110_east",
+                "side": "east"
+              },
+              {
+                "cell": [1, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_xy/closed_110_up",
+                "side": "up"
+              }
+            ]
+          }]
         },
         {
           "open": [
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "south"
             },
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "up"
             },
             {
-              "cell": [
-                0,
-                0,
-                1
-              ],
+              "cell": [0, 0, 1],
               "side": "up"
             }
           ],
-          "size": [
-            1,
-            2,
-            2
-          ],
-          "variants": [
-            {
-              "pool": "structure_modernizer:monument/room/double_yz/open",
-              "sides": [
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_000_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_000_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_000_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_000_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_001_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_001_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_001_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_001_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_010_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_010_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_010_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_010_up",
-                  "side": "up"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_011_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_011_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_011_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_yz/closed_011_up",
-                  "side": "up"
-                }
-              ]
-            }
-          ]
+          "size": [1, 2, 2],
+          "variants": [{
+            "pool": "structure_modernizer:monument/room/double_yz/open",
+            "sides": [
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_000_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_000_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_000_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_000_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_001_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_001_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_001_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_001_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_010_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_010_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_010_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_010_up",
+                "side": "up"
+              },
+              {
+                "cell": [0, 1, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_011_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 1, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_011_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 1, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_011_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 1, 1],
+                "closed": "structure_modernizer:monument/room/double_yz/closed_011_up",
+                "side": "up"
+              }
+            ]
+          }]
         },
         {
-          "open": [
-            {
-              "cell": [
-                0,
-                0,
-                0
-              ],
-              "side": "south"
-            }
-          ],
-          "size": [
-            1,
-            1,
-            2
-          ],
-          "variants": [
-            {
-              "pool": "structure_modernizer:monument/room/double_z/open",
-              "sides": [
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_000_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_000_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_000_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_000_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_000_up",
-                  "side": "up"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_001_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_001_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_001_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_001_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    1
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_z/closed_001_up",
-                  "side": "up"
-                }
-              ]
-            }
-          ]
+          "open": [{
+            "cell": [0, 0, 0],
+            "side": "south"
+          }],
+          "size": [1, 1, 2],
+          "variants": [{
+            "pool": "structure_modernizer:monument/room/double_z/open",
+            "sides": [
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_z/closed_000_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_z/closed_000_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_z/closed_000_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_z/closed_000_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_z/closed_000_up",
+                "side": "up"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_z/closed_001_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_z/closed_001_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_z/closed_001_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_z/closed_001_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 0, 1],
+                "closed": "structure_modernizer:monument/room/double_z/closed_001_up",
+                "side": "up"
+              }
+            ]
+          }]
         },
         {
-          "open": [
-            {
-              "cell": [
-                0,
-                0,
-                0
-              ],
-              "side": "east"
-            }
-          ],
-          "size": [
-            2,
-            1,
-            1
-          ],
-          "variants": [
-            {
-              "pool": "structure_modernizer:monument/room/double_x/open",
-              "sides": [
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_000_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_000_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_000_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_000_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_000_up",
-                  "side": "up"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_100_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_100_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_100_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_100_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    1,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_x/closed_100_up",
-                  "side": "up"
-                }
-              ]
-            }
-          ]
+          "open": [{
+            "cell": [0, 0, 0],
+            "side": "east"
+          }],
+          "size": [2, 1, 1],
+          "variants": [{
+            "pool": "structure_modernizer:monument/room/double_x/open",
+            "sides": [
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_000_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_000_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_000_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_000_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_000_up",
+                "side": "up"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_100_north",
+                "side": "north"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_100_south",
+                "side": "south"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_100_east",
+                "side": "east"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_100_down",
+                "side": "down"
+              },
+              {
+                "cell": [1, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_x/closed_100_up",
+                "side": "up"
+              }
+            ]
+          }]
         },
         {
-          "open": [
-            {
-              "cell": [
-                0,
-                0,
-                0
-              ],
-              "side": "up"
-            }
-          ],
-          "size": [
-            1,
-            2,
-            1
-          ],
-          "variants": [
-            {
-              "pool": "structure_modernizer:monument/room/double_y/open",
-              "sides": [
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_000_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_000_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_000_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_000_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_000_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_010_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_010_south",
-                  "side": "south"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_010_west",
-                  "side": "west"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_010_east",
-                  "side": "east"
-                },
-                {
-                  "cell": [
-                    0,
-                    1,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/double_y/closed_010_up",
-                  "side": "up"
-                }
-              ]
-            }
-          ]
+          "open": [{
+            "cell": [0, 0, 0],
+            "side": "up"
+          }],
+          "size": [1, 2, 1],
+          "variants": [{
+            "pool": "structure_modernizer:monument/room/double_y/open",
+            "sides": [
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_000_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_000_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_000_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_000_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_000_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_010_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_010_south",
+                "side": "south"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_010_west",
+                "side": "west"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_010_east",
+                "side": "east"
+              },
+              {
+                "cell": [0, 1, 0],
+                "closed": "structure_modernizer:monument/room/double_y/closed_010_up",
+                "side": "up"
+              }
+            ]
+          }]
         },
         {
           "closed": [
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "west"
             },
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "east"
             },
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "north"
             },
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "south"
             },
             {
-              "cell": [
-                0,
-                0,
-                0
-              ],
+              "cell": [0, 0, 0],
               "side": "up"
             }
           ],
-          "size": [
-            1,
-            1,
-            1
-          ],
-          "variants": [
-            {
-              "pool": "structure_modernizer:monument/room/sponge/open",
-              "sides": [
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/sponge/closed_north",
-                  "side": "north"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/sponge/closed_down",
-                  "side": "down"
-                },
-                {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "closed": "structure_modernizer:monument/room/sponge/closed_up",
-                  "side": "up"
-                }
-              ]
-            }
-          ]
+          "size": [1, 1, 1],
+          "variants": [{
+            "pool": "structure_modernizer:monument/room/sponge/open",
+            "sides": [
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/sponge/closed_north",
+                "side": "north"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/sponge/closed_down",
+                "side": "down"
+              },
+              {
+                "cell": [0, 0, 0],
+                "closed": "structure_modernizer:monument/room/sponge/closed_up",
+                "side": "up"
+              }
+            ]
+          }]
         },
         {
-          "size": [
-            1,
-            1,
-            1
-          ],
+          "size": [1, 1, 1],
           "variants": [
             {
               "pool": "structure_modernizer:monument/room/simple_1/open",
               "sides": [
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_1/closed_north",
                   "side": "north"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_1/closed_south",
                   "side": "south"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_1/closed_west",
                   "side": "west"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_1/closed_east",
                   "side": "east"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_1/closed_down",
                   "side": "down"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_1/closed_up",
                   "side": "up"
                 }
               ]
             },
             {
-              "extras": [
-                {
-                  "chance": 0.5,
-                  "closed": [
-                    {
-                      "cell": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "side": "up"
-                    },
-                    {
-                      "cell": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "side": "down"
-                    }
-                  ],
-                  "min_openings": 2,
-                  "pool": "structure_modernizer:monument/room/simple_pillar"
-                }
-              ],
+              "extras": [{
+                "chance": 0.5,
+                "closed": [
+                  {
+                    "cell": [0, 0, 0],
+                    "side": "up"
+                  },
+                  {
+                    "cell": [0, 0, 0],
+                    "side": "down"
+                  }
+                ],
+                "min_openings": 2,
+                "pool": "structure_modernizer:monument/room/simple_pillar"
+              }],
               "pool": "structure_modernizer:monument/room/simple_2/open",
               "sides": [
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_2/closed_north",
                   "side": "north"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_2/closed_south",
                   "side": "south"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_2/closed_west",
                   "side": "west"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_2/closed_east",
                   "side": "east"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_2/closed_down",
                   "side": "down"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_2/closed_up",
                   "side": "up"
                 }
               ]
             },
             {
-              "extras": [
-                {
-                  "chance": 0.5,
-                  "closed": [
-                    {
-                      "cell": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "side": "up"
-                    },
-                    {
-                      "cell": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "side": "down"
-                    }
-                  ],
-                  "min_openings": 2,
-                  "pool": "structure_modernizer:monument/room/simple_pillar"
-                }
-              ],
+              "extras": [{
+                "chance": 0.5,
+                "closed": [
+                  {
+                    "cell": [0, 0, 0],
+                    "side": "up"
+                  },
+                  {
+                    "cell": [0, 0, 0],
+                    "side": "down"
+                  }
+                ],
+                "min_openings": 2,
+                "pool": "structure_modernizer:monument/room/simple_pillar"
+              }],
               "pool": "structure_modernizer:monument/room/simple_3/open",
               "sides": [
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_3/closed_north",
                   "side": "north"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_3/closed_south",
                   "side": "south"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_3/closed_west",
                   "side": "west"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_3/closed_east",
                   "side": "east"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_3/closed_down",
                   "side": "down"
                 },
                 {
-                  "cell": [
-                    0,
-                    0,
-                    0
-                  ],
+                  "cell": [0, 0, 0],
                   "closed": "structure_modernizer:monument/room/simple_3/closed_up",
                   "side": "up"
                 }
@@ -1204,27 +668,16 @@
   ],
   "liquid_settings": "ignore_waterlogging",
   "max_distance_from_center": 80,
-  "piece_bounds": [
-    -9,
-    0,
-    -22,
-    48,
-    22,
-    35
-  ],
+  "piece_bounds": [-9, 0, -22, 48, 22, 35],
   "piece_bounds_chunk_offset": {
     "x": -29,
     "z": -29
   },
-  "pieces": [
-    {
-      "rules": [
-        {
-          "room": true
-        }
-      ]
-    }
-  ],
+  "pieces": [{
+    "rules": [{
+      "room": true
+    }]
+  }],
   "size": 20,
   "spawn_overrides": {
     "axolotls": {
@@ -1233,17 +686,15 @@
     },
     "monster": {
       "bounding_box": "full",
-      "spawns": [
-        {
-          "type": "minecraft:guardian",
-          "count": {
-            "type": "minecraft:uniform",
-            "max_inclusive": 4,
-            "min_inclusive": 2
-          },
-          "weight": 1
-        }
-      ]
+      "spawns": [{
+        "type": "minecraft:guardian",
+        "count": {
+          "type": "minecraft:uniform",
+          "max_inclusive": 4,
+          "min_inclusive": 2
+        },
+        "weight": 1
+      }]
     },
     "underground_water_creature": {
       "bounding_box": "full",

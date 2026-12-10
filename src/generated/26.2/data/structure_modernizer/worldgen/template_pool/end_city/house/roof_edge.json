@@ -1,14 +1,12 @@
 {
-  "elements": [
-    {
-      "element": {
-        "element_type": "structure_modernizer:branch_pool_element",
-        "location": "structure_modernizer:end_city/house/roof_edge",
-        "processors": "structure_modernizer:end_city",
-        "projection": "rigid"
-      },
-      "weight": 1
-    }
-  ],
+  "elements": [{
+    "element": {
+      "element_type": "structure_modernizer:branch_pool_element",
+      "location": "structure_modernizer:end_city/house/roof_edge",
+      "processors": "structure_modernizer:end_city",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
   "fallback": "minecraft:empty"
 }

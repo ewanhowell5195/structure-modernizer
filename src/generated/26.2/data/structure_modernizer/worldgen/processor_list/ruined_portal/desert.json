@@ -1,11 +1,9 @@
 {
   "processors": [
     {
-      "blocks": [
-        {
-          "Name": "minecraft:air"
-        }
-      ],
+      "blocks": [{
+        "Name": "minecraft:air"
+      }],
       "processor_type": "minecraft:block_ignore"
     },
     {
@@ -64,22 +62,7 @@
       "processor_type": "minecraft:lava_submerged_block"
     },
     {
-      "chance_by_distance": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        0.9,
-        0.9,
-        0.8,
-        0.7,
-        0.6,
-        0.4,
-        0.2
-      ],
+      "chance_by_distance": [1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.8, 0.7, 0.6, 0.4, 0.2],
       "follow_surface": false,
       "full_width": 16,
       "heightmap": "WORLD_SURFACE_WG",

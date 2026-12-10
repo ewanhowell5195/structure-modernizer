@@ -1,13 +1,7 @@
 {
   "type": "structure_modernizer:anchored_template",
-  "anchor": [
-    1,
-    2,
-    1
-  ],
-  "layers": [
-    {
-      "template": "structure_modernizer:end_gateway/gateway"
-    }
-  ]
+  "anchor": [1, 2, 1],
+  "layers": [{
+    "template": "structure_modernizer:end_gateway/gateway"
+  }]
 }

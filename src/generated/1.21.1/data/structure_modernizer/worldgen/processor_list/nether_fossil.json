@@ -1,11 +1,9 @@
 {
   "processors": [
     {
-      "blocks": [
-        {
-          "Name": "minecraft:air"
-        }
-      ],
+      "blocks": [{
+        "Name": "minecraft:air"
+      }],
       "processor_type": "minecraft:block_ignore"
     },
     {

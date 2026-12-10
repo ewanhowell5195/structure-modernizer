@@ -1,16 +1,21 @@
 package com.ewanhowell.structuremodernizer.datagen;
 
 import com.google.common.hash.Hashing;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.stream.JsonWriter;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringWriter;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import java.util.Map;
+import java.util.stream.Collectors;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -24,7 +29,6 @@ public class Gen {
   public final HolderLookup.Provider registries;
   private final CachedOutput cache;
   private final Path dataRoot;
-  final List<CompletableFuture<?>> writes = new ArrayList<>();
 
   Gen(HolderLookup.Provider registries, CachedOutput cache, Path dataRoot) {
     this.registries = registries;
@@ -72,6 +76,42 @@ public class Gen {
   }
 
   public void json(String folder, String id, JsonElement json) {
-    writes.add(DataProvider.saveStable(cache, json, path(folder, id, ".json")));
+    byte[] data = format(json, "").getBytes(StandardCharsets.UTF_8);
+    try {
+      cache.writeIfNeeded(path(folder, id, ".json"), data, Hashing.sha1().hashBytes(data));
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  private static String format(JsonElement json, String indent) {
+    if (json.isJsonObject()) {
+      List<Map.Entry<String, JsonElement>> entries = json.getAsJsonObject().entrySet().stream().filter(entry -> !entry.getValue().isJsonNull()).sorted(Map.Entry.comparingByKey(DataProvider.KEY_COMPARATOR)).toList();
+      if (entries.isEmpty()) return "{}";
+      String inner = indent + "  ";
+      return entries.stream().map(entry -> inner + primitive(new JsonPrimitive(entry.getKey())) + ": " + format(entry.getValue(), inner)).collect(Collectors.joining(",\n", "{\n", "\n" + indent + "}"));
+    }
+    if (json.isJsonArray()) {
+      JsonArray array = json.getAsJsonArray();
+      if (array.isEmpty()) return "[]";
+      if (array.asList().stream().allMatch(element -> element.isJsonPrimitive() && element.getAsJsonPrimitive().isNumber())) return array.asList().stream().map(Gen::primitive).collect(Collectors.joining(", ", "[", "]"));
+      if (array.size() == 1 && array.get(0).isJsonObject()) return "[" + format(array.get(0), indent) + "]";
+      String inner = indent + "  ";
+      return array.asList().stream().map(element -> inner + format(element, inner)).collect(Collectors.joining(",\n", "[\n", "\n" + indent + "]"));
+    }
+    return primitive(json);
+  }
+
+  private static String primitive(JsonElement json) {
+    StringWriter out = new StringWriter();
+    try (JsonWriter writer = new JsonWriter(out)) {
+      JsonPrimitive value = json.getAsJsonPrimitive();
+      if (value.isString()) writer.value(value.getAsString());
+      else if (value.isBoolean()) writer.value(value.getAsBoolean());
+      else writer.value(value.getAsNumber());
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+    return out.toString();
   }
 }

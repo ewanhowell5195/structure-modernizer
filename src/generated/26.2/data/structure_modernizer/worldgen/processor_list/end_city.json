@@ -1,7 +1,5 @@
 {
-  "processors": [
-    {
-      "processor_type": "structure_modernizer:attach_entities"
-    }
-  ]
+  "processors": [{
+    "processor_type": "structure_modernizer:attach_entities"
+  }]
 }

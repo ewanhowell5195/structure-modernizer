@@ -1,14 +1,12 @@
 {
-  "elements": [
-    {
-      "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "structure_modernizer:woodland_mansion/ground_floor/wall_corner",
-        "processors": "structure_modernizer:woodland_mansion/foundation",
-        "projection": "rigid"
-      },
-      "weight": 1
-    }
-  ],
+  "elements": [{
+    "element": {
+      "element_type": "minecraft:single_pool_element",
+      "location": "structure_modernizer:woodland_mansion/ground_floor/wall_corner",
+      "processors": "structure_modernizer:woodland_mansion/foundation",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
   "fallback": "minecraft:empty"
 }

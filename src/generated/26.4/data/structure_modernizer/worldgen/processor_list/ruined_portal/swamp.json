@@ -55,22 +55,7 @@
       "processor_type": "minecraft:lava_submerged_block"
     },
     {
-      "chance_by_distance": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        0.9,
-        0.9,
-        0.8,
-        0.7,
-        0.6,
-        0.4,
-        0.2
-      ],
+      "chance_by_distance": [1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.8, 0.7, 0.6, 0.4, 0.2],
       "follow_surface": true,
       "full_width": 16,
       "heightmap": "OCEAN_FLOOR_WG",

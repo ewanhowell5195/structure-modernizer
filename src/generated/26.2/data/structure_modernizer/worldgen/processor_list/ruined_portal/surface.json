@@ -1,85 +1,75 @@
 {
   "processors": [
     {
-      "blocks": [
-        {
-          "Name": "minecraft:air"
-        }
-      ],
+      "blocks": [{
+        "Name": "minecraft:air"
+      }],
       "processor_type": "minecraft:block_ignore"
     },
     {
       "processor_type": "minecraft:rule",
-      "rules": [
-        {
+      "rules": [{
+        "input_predicate": {
+          "block": "minecraft:gold_block",
+          "predicate_type": "minecraft:random_block_match",
+          "probability": 0.3
+        },
+        "location_predicate": {
+          "predicate_type": "minecraft:always_true"
+        },
+        "output_state": {
+          "Name": "minecraft:air"
+        }
+      }]
+    },
+    {
+      "cold": [{
+        "processor_type": "minecraft:rule",
+        "rules": [{
           "input_predicate": {
-            "block": "minecraft:gold_block",
-            "predicate_type": "minecraft:random_block_match",
-            "probability": 0.3
+            "block": "minecraft:lava",
+            "predicate_type": "minecraft:block_match"
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:air"
+            "Name": "minecraft:netherrack"
           }
-        }
-      ]
-    },
-    {
-      "cold": [
-        {
-          "processor_type": "minecraft:rule",
-          "rules": [
-            {
-              "input_predicate": {
-                "block": "minecraft:lava",
-                "predicate_type": "minecraft:block_match"
-              },
-              "location_predicate": {
-                "predicate_type": "minecraft:always_true"
-              },
-              "output_state": {
-                "Name": "minecraft:netherrack"
-              }
-            }
-          ]
-        }
-      ],
+        }]
+      }],
       "processor_type": "structure_modernizer:temperature",
-      "warm": [
-        {
-          "processor_type": "minecraft:rule",
-          "rules": [
-            {
-              "input_predicate": {
-                "block": "minecraft:lava",
-                "predicate_type": "minecraft:random_block_match",
-                "probability": 0.2
-              },
-              "location_predicate": {
-                "predicate_type": "minecraft:always_true"
-              },
-              "output_state": {
-                "Name": "minecraft:magma_block"
-              }
+      "warm": [{
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "block": "minecraft:lava",
+              "predicate_type": "minecraft:random_block_match",
+              "probability": 0.2
             },
-            {
-              "input_predicate": {
-                "block": "minecraft:netherrack",
-                "predicate_type": "minecraft:random_block_match",
-                "probability": 0.07
-              },
-              "location_predicate": {
-                "predicate_type": "minecraft:always_true"
-              },
-              "output_state": {
-                "Name": "minecraft:magma_block"
-              }
+            "location_predicate": {
+              "predicate_type": "minecraft:always_true"
+            },
+            "output_state": {
+              "Name": "minecraft:magma_block"
             }
-          ]
-        }
-      ]
+          },
+          {
+            "input_predicate": {
+              "block": "minecraft:netherrack",
+              "predicate_type": "minecraft:random_block_match",
+              "probability": 0.07
+            },
+            "location_predicate": {
+              "predicate_type": "minecraft:always_true"
+            },
+            "output_state": {
+              "Name": "minecraft:magma_block"
+            }
+          }
+        ]
+      }]
     },
     {
       "mossiness": 0.2,
@@ -93,94 +83,60 @@
       "processor_type": "minecraft:lava_submerged_block"
     },
     {
-      "cold": [
-        {
-          "chance_by_distance": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.9,
-            0.9,
-            0.8,
-            0.7,
-            0.6,
-            0.4,
-            0.2
-          ],
-          "follow_surface": true,
-          "full_width": 16,
-          "heightmap": "WORLD_SURFACE_WG",
-          "immune": "#structure_modernizer:ruined_portal/spread_immune",
-          "max_height_difference": 3,
-          "processor_type": "structure_modernizer:ground_spread",
-          "roots": {
-            "chance": 0.5,
-            "from": "minecraft:netherrack",
-            "max_depth": 8,
-            "replace_all": true
-          },
+      "cold": [{
+        "chance_by_distance": [1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.8, 0.7, 0.6, 0.4, 0.2],
+        "follow_surface": true,
+        "full_width": 16,
+        "heightmap": "WORLD_SURFACE_WG",
+        "immune": "#structure_modernizer:ruined_portal/spread_immune",
+        "max_height_difference": 3,
+        "processor_type": "structure_modernizer:ground_spread",
+        "roots": {
+          "chance": 0.5,
+          "from": "minecraft:netherrack",
+          "max_depth": 8,
+          "replace_all": true
+        },
+        "state": {
+          "type": "minecraft:simple_state_provider",
           "state": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "minecraft:netherrack"
-            }
+            "Name": "minecraft:netherrack"
           }
         }
-      ],
+      }],
       "processor_type": "structure_modernizer:temperature",
-      "warm": [
-        {
-          "chance_by_distance": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.9,
-            0.9,
-            0.8,
-            0.7,
-            0.6,
-            0.4,
-            0.2
-          ],
-          "follow_surface": true,
-          "full_width": 16,
-          "heightmap": "WORLD_SURFACE_WG",
-          "immune": "#structure_modernizer:ruined_portal/spread_immune",
-          "max_height_difference": 3,
-          "processor_type": "structure_modernizer:ground_spread",
-          "roots": {
-            "chance": 0.5,
-            "from": "minecraft:netherrack",
-            "max_depth": 8,
-            "replace_all": true
-          },
-          "state": {
-            "type": "minecraft:weighted_state_provider",
-            "entries": [
-              {
-                "data": {
-                  "Name": "minecraft:netherrack"
-                },
-                "weight": 93
+      "warm": [{
+        "chance_by_distance": [1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.8, 0.7, 0.6, 0.4, 0.2],
+        "follow_surface": true,
+        "full_width": 16,
+        "heightmap": "WORLD_SURFACE_WG",
+        "immune": "#structure_modernizer:ruined_portal/spread_immune",
+        "max_height_difference": 3,
+        "processor_type": "structure_modernizer:ground_spread",
+        "roots": {
+          "chance": 0.5,
+          "from": "minecraft:netherrack",
+          "max_depth": 8,
+          "replace_all": true
+        },
+        "state": {
+          "type": "minecraft:weighted_state_provider",
+          "entries": [
+            {
+              "data": {
+                "Name": "minecraft:netherrack"
               },
-              {
-                "data": {
-                  "Name": "minecraft:magma_block"
-                },
-                "weight": 7
-              }
-            ]
-          }
+              "weight": 93
+            },
+            {
+              "data": {
+                "Name": "minecraft:magma_block"
+              },
+              "weight": 7
+            }
+          ]
         }
-      ]
+      }]
     },
     {
       "processor_type": "structure_modernizer:update_shapes"

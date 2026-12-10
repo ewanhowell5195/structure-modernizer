@@ -4,30 +4,9 @@
       "element": {
         "branch": true,
         "collision_boxes": [
-          [
-            1,
-            1,
-            1,
-            10,
-            4,
-            10
-          ],
-          [
-            0,
-            5,
-            0,
-            11,
-            6,
-            11
-          ],
-          [
-            4,
-            0,
-            11,
-            8,
-            5,
-            12
-          ]
+          [1, 1, 1, 10, 4, 10],
+          [0, 5, 0, 11, 6, 11],
+          [4, 0, 11, 8, 5, 12]
         ],
         "element_type": "structure_modernizer:branch_pool_element",
         "location": "structure_modernizer:end_city/house/one_floor",
@@ -41,38 +20,10 @@
       "element": {
         "branch": true,
         "collision_boxes": [
-          [
-            2,
-            1,
-            2,
-            11,
-            4,
-            11
-          ],
-          [
-            1,
-            1,
-            1,
-            12,
-            8,
-            12
-          ],
-          [
-            0,
-            9,
-            0,
-            13,
-            10,
-            13
-          ],
-          [
-            5,
-            0,
-            12,
-            9,
-            5,
-            13
-          ]
+          [2, 1, 2, 11, 4, 11],
+          [1, 1, 1, 12, 8, 12],
+          [0, 9, 0, 13, 10, 13],
+          [5, 0, 12, 9, 5, 13]
         ],
         "element_type": "structure_modernizer:branch_pool_element",
         "location": "structure_modernizer:end_city/house/two_floors",
@@ -86,46 +37,11 @@
       "element": {
         "branch": true,
         "collision_boxes": [
-          [
-            3,
-            1,
-            3,
-            12,
-            4,
-            12
-          ],
-          [
-            2,
-            1,
-            2,
-            13,
-            8,
-            13
-          ],
-          [
-            1,
-            5,
-            1,
-            14,
-            12,
-            14
-          ],
-          [
-            0,
-            13,
-            0,
-            15,
-            14,
-            15
-          ],
-          [
-            6,
-            0,
-            13,
-            10,
-            5,
-            14
-          ]
+          [3, 1, 3, 12, 4, 12],
+          [2, 1, 2, 13, 8, 13],
+          [1, 5, 1, 14, 12, 14],
+          [0, 13, 0, 15, 14, 15],
+          [6, 0, 13, 10, 5, 14]
         ],
         "element_type": "structure_modernizer:branch_pool_element",
         "location": "structure_modernizer:end_city/house/three_floors",
@@ -138,17 +54,7 @@
     {
       "element": {
         "element_type": "structure_modernizer:branch_pool_element",
-        "first_pick_chance_by_depth": [
-          0.1,
-          0.1111111111111111,
-          0.125,
-          0.14285714285714285,
-          0.16666666666666666,
-          0.2,
-          0.25,
-          0.3333333333333333,
-          0.5
-        ],
+        "first_pick_chance_by_depth": [0.1, 0.1111111111111111, 0.125, 0.14285714285714285, 0.16666666666666666, 0.2, 0.25, 0.3333333333333333, 0.5],
         "location": "structure_modernizer:end_city/ship/dock",
         "max_per_structure": 1,
         "processors": "structure_modernizer:end_city",

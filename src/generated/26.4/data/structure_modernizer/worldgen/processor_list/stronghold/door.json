@@ -1,8 +1,6 @@
 {
-  "processors": [
-    {
-      "processor_type": "structure_modernizer:post_process",
-      "update_shapes": "#structure_modernizer:shape_check"
-    }
-  ]
+  "processors": [{
+    "processor_type": "structure_modernizer:post_process",
+    "update_shapes": "#structure_modernizer:shape_check"
+  }]
 }

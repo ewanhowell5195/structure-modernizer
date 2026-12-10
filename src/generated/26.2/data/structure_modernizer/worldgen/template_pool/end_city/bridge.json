@@ -1,16 +1,14 @@
 {
-  "elements": [
-    {
-      "element": {
-        "blocks_branch": true,
-        "branch": true,
-        "element_type": "structure_modernizer:branch_pool_element",
-        "location": "structure_modernizer:end_city/bridge/start",
-        "processors": "structure_modernizer:end_city",
-        "projection": "rigid"
-      },
-      "weight": 1
-    }
-  ],
+  "elements": [{
+    "element": {
+      "blocks_branch": true,
+      "branch": true,
+      "element_type": "structure_modernizer:branch_pool_element",
+      "location": "structure_modernizer:end_city/bridge/start",
+      "processors": "structure_modernizer:end_city",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
   "fallback": "minecraft:empty"
 }

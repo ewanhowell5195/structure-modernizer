@@ -7,11 +7,7 @@
       "heightmap": "OCEAN_FLOOR_WG",
       "otherwise": "minecraft:cyan_stained_glass",
       "processor_type": "structure_modernizer:first_below_terrain",
-      "step": [
-        0,
-        0,
-        5
-      ]
+      "step": [0, 0, 5]
     },
     {
       "processor_type": "structure_modernizer:seeded_rule",

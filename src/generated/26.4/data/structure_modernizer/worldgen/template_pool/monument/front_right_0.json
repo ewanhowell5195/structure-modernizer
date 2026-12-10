@@ -1,14 +1,12 @@
 {
-  "elements": [
-    {
-      "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "structure_modernizer:monument/front_right_0",
-        "processors": "structure_modernizer:monument/shell",
-        "projection": "rigid"
-      },
-      "weight": 1
-    }
-  ],
+  "elements": [{
+    "element": {
+      "element_type": "minecraft:single_pool_element",
+      "location": "structure_modernizer:monument/front_right_0",
+      "processors": "structure_modernizer:monument/shell",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
   "fallback": "minecraft:empty"
 }

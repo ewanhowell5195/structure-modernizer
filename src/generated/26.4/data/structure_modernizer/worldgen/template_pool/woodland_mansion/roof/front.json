@@ -1,14 +1,12 @@
 {
-  "elements": [
-    {
-      "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "minecraft:woodland_mansion/roof_front",
-        "processors": "structure_modernizer:update_shapes",
-        "projection": "rigid"
-      },
-      "weight": 1
-    }
-  ],
+  "elements": [{
+    "element": {
+      "element_type": "minecraft:single_pool_element",
+      "location": "minecraft:woodland_mansion/roof_front",
+      "processors": "structure_modernizer:update_shapes",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
   "fallback": "minecraft:empty"
 }

@@ -82,11 +82,9 @@
       "processor_type": "structure_modernizer:below_surface"
     },
     {
-      "blocks": [
-        {
-          "Name": "minecraft:white_stained_glass"
-        }
-      ],
+      "blocks": [{
+        "Name": "minecraft:white_stained_glass"
+      }],
       "processor_type": "minecraft:block_ignore"
     },
     {

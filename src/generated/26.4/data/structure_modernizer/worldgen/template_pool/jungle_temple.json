@@ -1,14 +1,12 @@
 {
-  "elements": [
-    {
-      "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "structure_modernizer:jungle_temple",
-        "processors": "structure_modernizer:jungle_temple",
-        "projection": "rigid"
-      },
-      "weight": 1
-    }
-  ],
+  "elements": [{
+    "element": {
+      "element_type": "minecraft:single_pool_element",
+      "location": "structure_modernizer:jungle_temple",
+      "processors": "structure_modernizer:jungle_temple",
+      "projection": "rigid"
+    },
+    "weight": 1
+  }],
   "fallback": "minecraft:empty"
 }

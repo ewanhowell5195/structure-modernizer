@@ -31,34 +31,30 @@
       ]
     },
     {
-      "blocks": [
-        {
-          "Name": "minecraft:air"
-        }
-      ],
+      "blocks": [{
+        "Name": "minecraft:air"
+      }],
       "processor_type": "minecraft:block_ignore"
     },
     {
       "delegate": {
         "processor_type": "minecraft:rule",
-        "rules": [
-          {
-            "block_entity_modifier": {
-              "type": "minecraft:append_loot",
-              "loot_table": "minecraft:archaeology/ocean_ruin_cold"
-            },
-            "input_predicate": {
-              "block": "minecraft:gravel",
-              "predicate_type": "minecraft:block_match"
-            },
-            "location_predicate": {
-              "predicate_type": "minecraft:always_true"
-            },
-            "output_state": {
-              "Name": "minecraft:suspicious_gravel"
-            }
+        "rules": [{
+          "block_entity_modifier": {
+            "type": "minecraft:append_loot",
+            "loot_table": "minecraft:archaeology/ocean_ruin_cold"
+          },
+          "input_predicate": {
+            "block": "minecraft:gravel",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:suspicious_gravel"
           }
-        ]
+        }]
       },
       "limit": 5,
       "processor_type": "minecraft:capped"

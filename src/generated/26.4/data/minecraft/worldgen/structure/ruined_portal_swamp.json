@@ -2,19 +2,17 @@
   "type": "structure_modernizer:settled_template",
   "biomes": "#minecraft:has_structure/ruined_portal_swamp",
   "mirror_chance": 0.5,
-  "setups": [
-    {
-      "placement": {
-        "corners_on_ground": 3,
-        "floor": {
-          "above_bottom": 15
-        },
-        "heightmap": "OCEAN_FLOOR_WG"
+  "setups": [{
+    "placement": {
+      "corners_on_ground": 3,
+      "floor": {
+        "above_bottom": 15
       },
-      "start_pool": "structure_modernizer:ruined_portal/swamp",
-      "weight": 1
-    }
-  ],
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    "start_pool": "structure_modernizer:ruined_portal/swamp",
+    "weight": 1
+  }],
   "spawn_overrides": {},
   "step": "surface_structures"
 }

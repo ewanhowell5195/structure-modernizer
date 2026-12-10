@@ -9,11 +9,7 @@
     {
       "blocks": "minecraft:structure_void",
       "chance": 0.5,
-      "offset": [
-        0,
-        1,
-        0
-      ],
+      "offset": [0, 1, 0],
       "processor_type": "structure_modernizer:random_marker_block",
       "random_rotation": true,
       "state": "minecraft:dried_ghast"

@@ -29,7 +29,7 @@ import net.minecraft.data.PackOutput;
 public record StructureProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) implements DataProvider {
   @Override
   public CompletableFuture<?> run(CachedOutput cache) {
-    return registries.thenCompose(lookup -> {
+    return registries.thenAccept(lookup -> {
       Gen gen = new Gen(lookup, cache, output.getOutputFolder(PackOutput.Target.DATA_PACK));
       Tags.generate(gen);
       Processors.generate(gen);
@@ -53,7 +53,6 @@ public record StructureProvider(PackOutput output, CompletableFuture<HolderLooku
       //? if <26.3 {
       /*DesertWell.generate(gen);
       *///?}
-      return CompletableFuture.allOf(gen.writes.toArray(CompletableFuture[]::new));
     });
   }
 
