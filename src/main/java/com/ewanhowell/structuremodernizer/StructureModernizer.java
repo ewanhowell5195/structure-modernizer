@@ -9,6 +9,7 @@ import com.ewanhowell.structuremodernizer.world.BuryProcessor;
 import com.ewanhowell.structuremodernizer.world.DepthFirstJigsawStructure;
 import com.ewanhowell.structuremodernizer.world.FillColumnProcessor;
 import com.ewanhowell.structuremodernizer.world.FirstBelowTerrainProcessor;
+import com.ewanhowell.structuremodernizer.world.FloorMatchingProcessor;
 import com.ewanhowell.structuremodernizer.world.GroundSpreadProcessor;
 import com.ewanhowell.structuremodernizer.world.GrowAboveProcessor;
 import com.ewanhowell.structuremodernizer.world.LegacyTemplatePiece;
@@ -65,6 +66,7 @@ public final class StructureModernizer {
     processor("bury", BuryProcessor.CODEC);
     processor("fill_column", FillColumnProcessor.CODEC);
     processor("first_below_terrain", FirstBelowTerrainProcessor.CODEC);
+    processor("floor_matching", FloorMatchingProcessor.CODEC);
     processor("ground_spread", GroundSpreadProcessor.CODEC);
     processor("grow_above", GrowAboveProcessor.CODEC);
     processor("post_process", PostProcessProcessor.CODEC);

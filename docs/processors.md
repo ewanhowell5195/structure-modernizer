@@ -5,6 +5,7 @@ Every processor here is in the `structure_modernizer` namespace. A lot of them r
 | Processor | What it does |
 |---|---|
 | [`fill_column`](#fill_column) | Builds a column down from each marker to the ground |
+| [`floor_matching`](#floor_matching) | Moves each column of a piece onto the floor, such as an uneven cave floor |
 | [`bury`](#bury) | Covers a template with the terrain around it |
 | [`ground_spread`](#ground_spread) | Spreads blocks over the ground around a template |
 | [`grow_above`](#grow_above) | Places a block above some of the template's blocks |
@@ -53,6 +54,33 @@ Used by: swamp hut, desert pyramid, nether fortress, ocean monument, woodland ma
   "start_below": true,
   "pillar": "minecraft:nether_bricks",
   "replaceable": "#structure_modernizer:column_replaceable"
+}
+```
+
+### `floor_matching`
+
+Moves each column of a piece up or down so it sits on the floor at that column. Unlike `minecraft:terrain_matching`, it reads the blocks in the world, so it follows cave floors.
+
+The template's bottom layer lines up with the floor block, and the layer above it sits on the floor. For each column, it checks the world at the piece's bottom layer:
+
+- If that block is open, it searches down for the first block that is not.
+- Otherwise, it searches up for the last block below an open one.
+
+Open blocks are air, and replaceable blocks without liquid, such as grass and glow lichen. The block found must have a sturdy top face, or be in `onto`. If it is not, or nothing is found within `max_distance`, the column is removed.
+
+With `jigsaw` set, the whole piece moves together instead, by the amount found under the jigsaw block with that name. If no floor is found there, the whole piece is removed. The jigsaw can have pool `minecraft:empty`, so it only marks the column.
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `max_distance` | integer, 1 to 64 | required | How far a column can move up or down |
+| `offset` | integer | `0` | Blocks added to the height of every column |
+| `onto` | list of block ids | `[]` | Extra blocks that count as a floor |
+| `jigsaw` | id | none | Name of the jigsaw block that the whole piece is measured under. The template must have exactly one jigsaw with this name |
+
+```json
+{
+  "processor_type": "structure_modernizer:floor_matching",
+  "max_distance": 8
 }
 ```
 
