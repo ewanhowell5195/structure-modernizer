@@ -15,7 +15,9 @@ Each structure is rebuilt from templates, template pools and processor lists, an
 
 | Minecraft | Loaders | Java |
 |---|---|---|
-| 26.1 to 26.4 | Fabric, NeoForge | 25 |
+| 26.4.1 | Fabric, NeoForge | 25 |
+| 26.4 | Fabric | 25 |
+| 26.1 to 26.3 | Fabric, NeoForge | 25 |
 | 1.20.6 to 1.21.11 | Fabric, NeoForge | 21 |
 | 1.20.5 | Fabric | 21 |
 | 1.20.4 | Fabric, NeoForge | 17 |

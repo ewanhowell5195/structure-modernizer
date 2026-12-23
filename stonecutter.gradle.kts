@@ -1,4 +1,4 @@
-stonecutter active "26.4-fabric"
+stonecutter active "26.4.1-fabric"
 
 stonecutter parameters {
 	val (version, loader) = current.project.split('-', limit = 2)
