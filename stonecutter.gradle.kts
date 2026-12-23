@@ -45,6 +45,7 @@ stonecutter parameters {
 		string(current.parsed < "1.20.5") {
 			replace("type -> type.codec);", "type -> type.codec.codec());")
 			replace("StructureProcessorType<P>) () -> codec);", "StructureProcessorType<P>) () -> codec.codec());")
+			replace("filter(type -> type.codec() == codec())", "filter(type -> type.codec() instanceof MapCodec.MapCodecCodec<?> wrapped && wrapped.codec() == codec())")
 			replace("HolderSet.empty()", "HolderSet.direct()")
 			replace("ResourceKey<LootTable>", "net.minecraft.resources.ResourceLocation")
 			replace("block.getRegisteredName()", "block.unwrapKey().map(key -> key.location().toString()).orElse(\"[unregistered]\")")
